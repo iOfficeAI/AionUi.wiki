@@ -2,7 +2,7 @@
 
 欢迎来到 AionUi AI实用案例库！这里收集了各种用AI解决日常问题的实用案例，助你轻松驾驭AI，将繁琐的日常工作变得简单高效。
 
-[English](./Home.md) | **[简体中文](./Home_ch.md)**
+[English](./Home.md) | **[简体中文](./Home_ch)**
 
 ## 🌟 什么是AionUi？
 

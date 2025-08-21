@@ -24,7 +24,7 @@ AionUi的文件管理功能让你轻松整理电脑文件，告别混乱的文�
 ```
 
 **操作演示**：
-![文件整理与分类演示](../assets/gifs/file-management/file-organization.gif)
+![文件整理与分类演示](assets/gifs/file-management/file-organization.gif)
 
 ---
 
@@ -42,7 +42,7 @@ AionUi的文件管理功能让你轻松整理电脑文件，告别混乱的文�
 ```
 
 **操作演示**：
-![批量处理文件演示](../assets/gifs/file-management/batch-rename.gif)
+![批量处理文件演示](assets/gifs/file-management/batch-rename.gif)
 
 ---
 
@@ -59,7 +59,7 @@ AionUi的文件管理功能让你轻松整理电脑文件，告别混乱的文�
 ```
 
 **操作演示**：
-![清理重复文件演示](../assets/gifs/file-management/duplicate-cleanup.gif)
+![清理重复文件演示](assets/gifs/file-management/duplicate-cleanup.gif)
 
 ---
 
@@ -77,7 +77,7 @@ AionUi的文件管理功能让你轻松整理电脑文件，告别混乱的文�
 ```
 
 **操作演示**：
-![智能搜索文件演示](../assets/gifs/file-management/smart-search.gif)
+![智能搜索文件演示](assets/gifs/file-management/smart-search.gif)
 
 ---
 

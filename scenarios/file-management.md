@@ -24,7 +24,7 @@ Help me classify by file size, put files over 100MB in large files, 10-100MB in 
 ```
 
 **Operation Demo**:
-![File Organization Demo](../assets/gifs/file-management/file-organization.gif)
+![File Organization Demo](assets/gifs/file-management/file-organization.gif)
 
 
 ---
@@ -43,7 +43,7 @@ Help me rename photos in "2024-08-21_Tokyo_Tower_001.jpg" format
 ```
 
 **Operation Demo**:
-![Batch File Processing Demo](../assets/gifs/file-management/batch-rename.gif)
+![Batch File Processing Demo](assets/gifs/file-management/batch-rename.gif)
 
 
 ---
@@ -61,7 +61,7 @@ Help me check if there are duplicate files in this folder, delete duplicates
 ```
 
 **Operation Demo**:
-![Duplicate File Cleanup Demo](../assets/gifs/file-management/duplicate-cleanup.gif)
+![Duplicate File Cleanup Demo](assets/gifs/file-management/duplicate-cleanup.gif)
 
 
 ---
@@ -80,7 +80,7 @@ Help me find this month's work documents, classified by type
 ```
 
 **Operation Demo**:
-![Smart File Search Demo](../assets/gifs/file-management/smart-search.gif)
+![Smart File Search Demo](assets/gifs/file-management/smart-search.gif)
 
 
 ---

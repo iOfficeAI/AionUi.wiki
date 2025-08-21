@@ -2,7 +2,7 @@
 
 Welcome to the AionUi AI Use Case Library! This collection shows you how to use AI to solve everyday work problems, making complex tasks simple and efficient.
 
-**[English](./Home.md)** | [简体中文](./Home_ch.md)
+**[English](./Home.md)** | [简体中文](./Home_ch)
 
 ## 🌟 What is AionUi?
 AionUi is a free AI assistant that works right on your computer. Think of it as having a smart helper that can chat with you and get things done - from organizing files to analyzing data, all through simple conversation.
