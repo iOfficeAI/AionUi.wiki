@@ -95,20 +95,20 @@ AionUi is a free AI assistant that works right on your computer. Think of it as 
 <td>"Organize my project documents and generate a product feature onboarding guide for new employees"</td>
 </tr>
 <tr>
-<td rowspan="4">❓ <a href="qa-support">Q&A Support</a></td>
-<td><a href="qa-support#technical-problem-solving">Technical Problem Solving</a></td>
+<td rowspan="4">❓ <a href="ai-learning-assistant">AI Learning Assistant</a></td>
+<td><a href="ai-learning-assistant#technical-problem-solving">Technical Problem Solving</a></td>
 <td>"My Python code has an error, help me see what's wrong"</td>
 </tr>
 <tr>
-<td><a href="qa-support#concept-explanation">Concept Explanation</a></td>
+<td><a href="ai-learning-assistant#concept-explanation">Concept Explanation</a></td>
 <td>"Explain what blockchain is in simple terms for a 10-year-old child"</td>
 </tr>
 <tr>
-<td><a href="qa-support#learning-guidance">Learning Guidance</a></td>
+<td><a href="ai-learning-assistant#learning-guidance">Learning Guidance</a></td>
 <td>"I want to learn machine learning, help me plan a three-month learning roadmap"</td>
 </tr>
 <tr>
-<td><a href="qa-support#problem-diagnosis-and-analysis">Problem Diagnosis & Analysis</a></td>
+<td><a href="ai-learning-assistant#problem-diagnosis-and-analysis">Problem Diagnosis & Analysis</a></td>
 <td>"My project's user growth has stalled, help me analyze the reasons and give suggestions"</td>
 </tr>
 <tr>

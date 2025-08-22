@@ -100,20 +100,20 @@ AionUi 是一款免费的AI助手工具，就像给你的电脑装了一个聪�
 <td>"梳理我的项目文档，为新员工生成一份产品功能上手指南"</td>
 </tr>
 <tr>
-<td rowspan="4">❓ <a href="qa-support">问答解惑</a></td>
-<td><a href="qa-support#技术问题解决">技术问题解决</a></td>
+<td rowspan="4">❓ <a href="ai-learning-assistant">AI学习助手</a></td>
+<td><a href="ai-learning-assistant#技术问题解决">技术问题解决</a></td>
 <td>"我的Python代码报错了，帮我看看问题出在哪"</td>
 </tr>
 <tr>
-<td><a href="qa-support#概念解释">概念解释</a></td>
+<td><a href="ai-learning-assistant#概念解释">概念解释</a></td>
 <td>"用简单的话给10岁孩子解释什么是区块链"</td>
 </tr>
 <tr>
-<td><a href="qa-support#学习指导">学习指导</a></td>
+<td><a href="ai-learning-assistant#学习指导">学习指导</a></td>
 <td>"我想学机器学习，帮我规划三个月的学习路线"</td>
 </tr>
 <tr>
-<td><a href="qa-support#问题诊断分析">问题诊断分析</a></td>
+<td><a href="ai-learning-assistant#问题诊断分析">问题诊断分析</a></td>
 <td>"我的项目用户增长停滞了，帮我分析原因并给出建议"</td>
 </tr>
 <tr>
