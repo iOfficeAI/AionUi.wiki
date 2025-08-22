@@ -1,4 +1,5 @@
 # 🚀 AionUi AI Use Case Library
+Welcome to the AionUi AI Use Case Library! This collection shows you how to use AI to solve everyday work problems, making complex tasks simple and efficient.
 
 ---
 
@@ -68,9 +69,3 @@
 1. [🌟 What is AionUi](Home#what-is-aionui)
 2. [🚀 Getting Started](Home#getting-started)
 3. [💡 Pro Tips](Home#pro-tips)
-
----
-
-## 📖 About This Sidebar
-
-This custom sidebar completely replaces the default Pages list on the right side of GitHub Wiki, providing a more beautiful and practical navigation experience.
