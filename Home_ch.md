@@ -2,7 +2,7 @@
 
 欢迎来到 AionUi AI实用案例库！这里收集了各种用AI解决日常问题的实用案例，助你轻松驾驭AI，将繁琐的日常工作变得简单高效。
 
-[English](./Home.md) | **[简体中文](./Home_ch)**
+[English](Home) | **[简体中文](Home_ch)**
 
 ## 🌟 什么是AionUi？
 
@@ -24,113 +24,113 @@ AionUi 是一款免费的AI助手工具，就像给你的电脑装了一个聪�
 </thead>
 <tbody>
 <tr>
-<td rowspan="4">📁 <a href="file-management">文件管理</a></td>
-<td><a href="file-management#文件整理与分类">文件整理与分类</a></td>
+<td rowspan="4">📁 <a href="文件管理">文件管理</a></td>
+<td><a href="文件管理#文件整理与分类">文件整理与分类</a></td>
 <td>"帮我整理下载文件夹，把图片、文档、压缩包分别放到对应文件夹里"</td>
 </tr>
 <tr>
-<td><a href="file-management#批量处理文件">批量处理文件</a></td>
+<td><a href="文件管理#批量处理文件">批量处理文件</a></td>
 <td>"帮我给这100张照片按日期重命名"</td>
 </tr>
 <tr>
-<td><a href="file-management#清理重复文件">清理重复文件</a></td>
+<td><a href="文件管理#清理重复文件">清理重复文件</a></td>
 <td>"帮我找出电脑里的重复文件，列个清单给我"</td>
 </tr>
 <tr>
-<td><a href="file-management#智能搜索文件">智能搜索文件</a></td>
+<td><a href="文件管理#智能搜索文件">智能搜索文件</a></td>
 <td>"帮我找最近三个月修改过的项目总结文档"</td>
 </tr>
 <tr>
-<td rowspan="6">📊 <a href="excel-processing">Excel智能处理</a></td>
-<td><a href="excel-processing#自动填数据">自动填数据</a></td>
+<td rowspan="6">📊 <a href="Excel智能处理">Excel智能处理</a></td>
+<td><a href="Excel智能处理#自动填数据">自动填数据</a></td>
 <td>"帮我检查员工表，把空的部门列自动填上"</td>
 </tr>
 <tr>
-<td><a href="excel-processing#智能数据查询">智能数据查询</a></td>
+<td><a href="Excel智能处理#智能数据查询">智能数据查询</a></td>
 <td>"帮我找出销售额最高的前5名销售员"</td>
 </tr>
 <tr>
-<td><a href="excel-processing#数据清理">数据清理</a></td>
+<td><a href="Excel智能处理#数据清理">数据清理</a></td>
 <td>"帮我清理客户数据，删除重复行，统一电话格式"</td>
 </tr>
 <tr>
-<td><a href="excel-processing#智能做图表">智能做图表</a></td>
+<td><a href="Excel智能处理#智能做图表">智能做图表</a></td>
 <td>"帮我用月度收支表做个柱状图和饼图"</td>
 </tr>
 <tr>
-<td><a href="excel-processing#自动写公式">自动写公式</a></td>
+<td><a href="Excel智能处理#自动写公式">自动写公式</a></td>
 <td>"帮我写个公式计算销售额超过5000的订单平均利润率"</td>
 </tr>
 <tr>
-<td><a href="excel-processing#数据分析和预测">数据分析和预测</a></td>
+<td><a href="Excel智能处理#数据分析和预测">数据分析和预测</a></td>
 <td>"帮我分析用户数据，找出流失原因，预测下季度留存率"</td>
 </tr>
 <tr>
-<td rowspan="4">🔍 <a href="smart-information-gathering">智能信息搜集</a></td>
-<td><a href="smart-information-gathering#信息搜索和记录">信息搜索和记录</a></td>
+<td rowspan="4">🔍 <a href="智能信息搜集">智能信息搜集</a></td>
+<td><a href="智能信息搜集#信息搜索和记录">信息搜索和记录</a></td>
 <td>"去网上搜一下最热门的项目管理软件，整理成表格保存"</td>
 </tr>
 <tr>
-<td><a href="smart-information-gathering#数据自动提取">数据自动提取</a></td>
+<td><a href="智能信息搜集#数据自动提取">数据自动提取</a></td>
 <td>"去网上搜一下这个网页，提取里面的图表数据和核心观点"</td>
 </tr>
 <tr>
-<td><a href="smart-information-gathering#实时信息更新">实时信息更新</a></td>
+<td><a href="智能信息搜集#实时信息更新">实时信息更新</a></td>
 <td>"去网上搜一下竞品的最新价格，更新到我的表格里"</td>
 </tr>
 <tr>
-<td><a href="smart-information-gathering#多源信息整合">多源信息整合</a></td>
+<td><a href="智能信息搜集#多源信息整合">多源信息整合</a></td>
 <td>"去网上搜一下市场营销策略的文章，整合出10个最有效的方法"</td>
 </tr>
 <tr>
-<td rowspan="4">📚 <a href="local-knowledge-base-application">本地知识库应用</a></td>
-<td><a href="local-knowledge-base-application#风格学习与创作">风格学习与创作</a></td>
+<td rowspan="4">📚 <a href="本地知识库应用">本地知识库应用</a></td>
+<td><a href="本地知识库应用#风格学习与创作">风格学习与创作</a></td>
 <td>"学习我的博客文章风格，用这种风格写一篇关于AI教育的文章"</td>
 </tr>
 <tr>
-<td><a href="local-knowledge-base-application#多文档信息提炼">多文档信息提炼</a></td>
+<td><a href="本地知识库应用#多文档信息提炼">多文档信息提炼</a></td>
 <td>"阅读我的会议纪要，提炼出关于新功能A的关键决策和未解决问题"</td>
 </tr>
 <tr>
-<td><a href="local-knowledge-base-application#本地知识库问答">本地知识库问答</a></td>
+<td><a href="本地知识库应用#本地知识库问答">本地知识库问答</a></td>
 <td>"基于我的产品资料，回答我们和竞品X相比的优势是什么"</td>
 </tr>
 <tr>
-<td><a href="local-knowledge-base-application#内容生成与整理">内容生成与整理</a></td>
+<td><a href="本地知识库应用#内容生成与整理">内容生成与整理</a></td>
 <td>"梳理我的项目文档，为新员工生成一份产品功能上手指南"</td>
 </tr>
 <tr>
-<td rowspan="4">❓ <a href="ai-learning-assistant">AI学习助手</a></td>
-<td><a href="ai-learning-assistant#技术问题解决">技术问题解决</a></td>
+<td rowspan="4">❓ <a href="AI学习助手">AI学习助手</a></td>
+<td><a href="AI学习助手#技术问题解决">技术问题解决</a></td>
 <td>"我的Python代码报错了，帮我看看问题出在哪"</td>
 </tr>
 <tr>
-<td><a href="ai-learning-assistant#概念解释">概念解释</a></td>
+<td><a href="AI学习助手#概念解释">概念解释</a></td>
 <td>"用简单的话给10岁孩子解释什么是区块链"</td>
 </tr>
 <tr>
-<td><a href="ai-learning-assistant#学习指导">学习指导</a></td>
+<td><a href="AI学习助手#学习指导">学习指导</a></td>
 <td>"我想学机器学习，帮我规划三个月的学习路线"</td>
 </tr>
 <tr>
-<td><a href="ai-learning-assistant#问题诊断分析">问题诊断分析</a></td>
+<td><a href="AI学习助手#问题诊断分析">问题诊断分析</a></td>
 <td>"我的项目用户增长停滞了，帮我分析原因并给出建议"</td>
 </tr>
 <tr>
-<td rowspan="4">✍️ <a href="writing-content-creation">写作与内容创作</a></td>
-<td><a href="writing-content-creation#邮件草拟回复">邮件草拟回复</a></td>
+<td rowspan="4">✍️ <a href="写作与内容创作">写作与内容创作</a></td>
+<td><a href="写作与内容创作#邮件草拟回复">邮件草拟回复</a></td>
 <td>"帮我写一封项目延期的道歉邮件给客户"</td>
 </tr>
 <tr>
-<td><a href="writing-content-creation#报告文章大纲">报告文章大纲</a></td>
+<td><a href="写作与内容创作#报告文章大纲">报告文章大纲</a></td>
 <td>"帮我写一篇关于未来城市的博客文章大纲"</td>
 </tr>
 <tr>
-<td><a href="writing-content-creation#内容润色续写">内容润色续写</a></td>
+<td><a href="写作与内容创作#内容润色续写">内容润色续写</a></td>
 <td>"帮我润色这段产品介绍，让语气更活泼"</td>
 </tr>
 <tr>
-<td><a href="writing-content-creation#社交媒体内容">社交媒体内容</a></td>
+<td><a href="写作与内容创作#社交媒体内容">社交媒体内容</a></td>
 <td>"帮我写三条小红书推广文案，分别强调口感、健康和优惠"</td>
 </tr>
 </tbody>
