@@ -3,7 +3,7 @@ Welcome to the AionUi AI Use Case Library! This collection shows you how to use 
 
 ---
 
-## 🎯 Main Features
+## 🎯 Main Scenarios
 
 ### 📁 File Management
 - [📂 File Organization](file-management)
