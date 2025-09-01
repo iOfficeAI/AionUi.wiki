@@ -52,18 +52,6 @@ Welcome to the AionUi AI Use Case Library! This collection shows you how to use 
 
 ---
 
-## 💡 Pro Tips
-
-> 💡 **Be Specific**: Instead of "help me organize files," say "help me organize the download folder by file type"
-
-> ⭐ **Give Context**: Share relevant background information - more context = better results
-
-> 🚀 **Start Simple**: Begin with basic requests and refine from there
-
-> 💬 **Chat Naturally**: Talk to AI like you would to a coworker
-
----
-
 ## 🔗 Quick Start
 
 1. [🌟 What is AionUi](Home#what-is-aionui)
