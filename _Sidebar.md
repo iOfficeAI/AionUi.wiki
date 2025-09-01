@@ -5,7 +5,6 @@ Welcome to the AionUi AI Use Case Library! This collection shows you how to use 
 
 ## ⚙️ Setup & Integration
 
-- [OpenRouter 接入与生图配置](OpenRouter接入与生图配置)
 - [OpenRouter Setup and Image Generation](OpenRouter-Setup-and-Image-Generation)
 
 ---
