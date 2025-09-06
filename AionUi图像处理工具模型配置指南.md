@@ -5,7 +5,7 @@
 > 2) OpenRouter 平台付费图像模型配置
 > 3) 模型选择与使用建议
 
-[English](OpenRouter-Setup-and-Image-Generation) | **[简体中文](OpenRouter接入与生图配置)**
+[English](AionUi-Image-Generation-Tool-Model-Configuration-Guide) | **[简体中文](AionUi图像处理工具模型配置指南)**
 
 ---
 

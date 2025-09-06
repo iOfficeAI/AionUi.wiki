@@ -5,7 +5,7 @@ Welcome to the AionUi AI Use Case Library! This collection shows you how to use 
 
 ## ⚙️ Setup & Integration
 
-- [OpenRouter Setup and Image Generation](OpenRouter-Setup-and-Image-Generation)
+- [AionUi Image Generation Tool Model Configuration Guide](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
 
 ---
 

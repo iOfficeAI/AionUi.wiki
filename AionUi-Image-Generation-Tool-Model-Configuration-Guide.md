@@ -5,7 +5,7 @@
 > 2) OpenRouter Platform Paid Image Model Configuration
 > 3) Model Selection and Usage Recommendations
 
-**[English](OpenRouter-Setup-and-Image-Generation)** | [简体中文](OpenRouter接入与生图配置)
+**[English](AionUi-Image-Generation-Tool-Model-Configuration-Guide)** | [简体中文](AionUi图像处理工具模型配置指南)
 
 ---
 
