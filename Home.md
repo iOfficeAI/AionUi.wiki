@@ -12,7 +12,6 @@ AionUi is a desktop GUI application based on Google Gemini CLI, a free AI assist
 - **Multi-Agent Mode**: Seamlessly integrate multiple terminal AI agents (Gemini CLI, Claude Code, Qwen Code, CodeX, iFlow CLI, etc.)
 - **AI Image Generation & Editing**: Intelligent image generation, editing, and recognition powered by Gemini 2.5 Flash Image Preview
 - **File Management**: Batch renaming, auto organization, smart classification, file merging
-- **Excel Smart Processing**: AI helps you create, organize, analyze, and beautify Excel files
 - **Multi-Task Processing**: Multiple conversations, no task confusion, independent memory, double efficiency
 - **Multi-API Key Rotation Service**: Multi-key automatic rotation, intelligent error recovery, high availability
 
