@@ -2,7 +2,7 @@
 
 AionUi's file management features help you easily organize your computer files and say goodbye to messy folders. Through simple conversations, AI can help you complete various file operations.
 
-**[English](scenarios/file-management)** | [简体中文](scenarios_ch/File-Management-Chinese)
+**[English](file-management)** | [简体中文](File-Management-Chinese)
 
 ## 🚀 Operation Path
 

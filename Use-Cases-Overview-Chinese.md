@@ -4,12 +4,12 @@
 
 | 案例 | 描述 | 适用场景 |
 |------|------|----------|
-| [文件管理](file-management) | 智能文件整理、批量处理、重复文件清理 | 日常文件管理 |
-| [Excel 智能处理 (Coming Soon)](excel-processing) | 自动数据填充、智能查询、图表制作 | 数据处理分析 |
-| [智能信息搜集 (Coming Soon)](smart-information-gathering) | 信息搜索记录、数据提取、多源整合 | 信息收集整理 |
-| [本地知识库应用 (Coming Soon)](local-knowledge-base-application) | 风格学习、文档提取、知识问答 | 知识管理 |
-| [AI 学习助手 (Coming Soon)](ai-learning-assistant) | 技术问题解决、概念解释、学习指导 | 学习辅助 |
-| [写作与内容创作 (Coming Soon)](writing-content-creation) | 邮件起草、报告大纲、内容润色 | 内容创作 |
+| [文件管理](File-Management-Chinese) | 智能文件整理、批量处理、重复文件清理 | 日常文件管理 |
+| [Excel 智能处理 (Coming Soon)](Excel-Smart-Processing-Chinese) | 自动数据填充、智能查询、图表制作 | 数据处理分析 |
+| [智能信息搜集 (Coming Soon)](Smart-Information-Gathering-Chinese) | 信息搜索记录、数据提取、多源整合 | 信息收集整理 |
+| [本地知识库应用 (Coming Soon)](Local-Knowledge-Base-Application-Chinese) | 风格学习、文档提取、知识问答 | 知识管理 |
+| [AI 学习助手 (Coming Soon)](AI-Learning-Assistant-Chinese) | 技术问题解决、概念解释、学习指导 | 学习辅助 |
+| [写作与内容创作 (Coming Soon)](Writing-Content-Creation-Chinese) | 邮件起草、报告大纲、内容润色 | 内容创作 |
 
 ---
 
