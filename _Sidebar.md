@@ -12,6 +12,9 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 
 ## 📚 Configuration & Usage Guides
 
+### Overview
+- [📚 Configuration Guides](Configuration-Guides)
+
 ### Getting Started
 - [🚀 Quick Start Guide](Getting-Started)
 
@@ -20,12 +23,8 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [🤖 Multi-Agent Mode Setup](ACP-Setup)
 - [🎨 Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
 
-
 ### Support
 - [❓ FAQ](FAQ)
-
-### Overview
-- [📚 Configuration Guides](Configuration-Guides)
 
 ---
 
@@ -35,12 +34,12 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [🎯 Use Cases Overview](Use-Cases-Overview)
 
 ### Featured Use Cases
-- [📁 File Management](scenarios/file-management)
-- [📊 Excel Smart Processing](scenarios/excel-processing)
-- [🔍 Smart Information Gathering](scenarios/smart-information-gathering)
-- [📚 Local Knowledge Base Application](scenarios/local-knowledge-base-application)
-- [❓ AI Learning Assistant](scenarios/ai-learning-assistant)
-- [✍️ Writing & Content Creation](scenarios/writing-content-creation)
+- [📁 File Management](scenarios/file-management.md)
+- [📊 Excel Smart Processing](scenarios/excel-processing.md)
+- [🔍 Smart Information Gathering](scenarios/smart-information-gathering.md)
+- [📚 Local Knowledge Base Application](scenarios/local-knowledge-base-application.md)
+- [❓ AI Learning Assistant](scenarios/ai-learning-assistant.md)
+- [✍️ Writing & Content Creation](scenarios/writing-content-creation.md)
 
 ---
 
