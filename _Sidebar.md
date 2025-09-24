@@ -34,12 +34,12 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [🎯 Use Cases Overview](Use-Cases-Overview)
 
 ### Featured Use Cases
-- [📁 File Management](scenarios/file-management)
-- [📊 Excel Smart Processing](scenarios/excel-processing)
-- [🔍 Smart Information Gathering](scenarios/smart-information-gathering)
-- [📚 Local Knowledge Base Application](scenarios/local-knowledge-base-application)
-- [❓ AI Learning Assistant](scenarios/ai-learning-assistant)
-- [✍️ Writing & Content Creation](scenarios/writing-content-creation)
+- [📁 File Management](scenarios-file-management)
+- [📊 Excel Smart Processing](scenarios-excel-processing)
+- [🔍 Smart Information Gathering](scenarios-smart-information-gathering)
+- [📚 Local Knowledge Base Application](scenarios-local-knowledge-base-application)
+- [❓ AI Learning Assistant](scenarios-ai-learning-assistant)
+- [✍️ Writing & Content Creation](scenarios-writing-content-creation)
 
 ---
 

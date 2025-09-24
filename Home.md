@@ -33,12 +33,12 @@ AionUi is a desktop GUI application based on Google Gemini CLI, a free AI assist
 
 | Case | Description | Use Cases |
 |------|-------------|-----------|
-| [File Management](scenarios/file-management.md) | Smart file organization, batch processing, duplicate cleanup | Daily file management |
-| [Excel Smart Processing (Coming Soon)](scenarios/excel-processing.md) | Auto data fill, smart queries, chart creation | Data processing analysis |
-| [Smart Information Gathering (Coming Soon)](scenarios/smart-information-gathering.md) | Information search recording, data extraction, multi-source integration | Information collection |
-| [Local Knowledge Base Application (Coming Soon)](scenarios/local-knowledge-base-application.md) | Style learning, document extraction, knowledge Q&A | Knowledge management |
-| [AI Learning Assistant (Coming Soon)](scenarios/ai-learning-assistant.md) | Technical problem solving, concept explanation, learning guidance | Learning assistance |
-| [Writing & Content Creation (Coming Soon)](scenarios/writing-content-creation.md) | Email drafting, report outlines, content polishing | Content creation |
+| [File Management](scenarios-file-management) | Smart file organization, batch processing, duplicate cleanup | Daily file management |
+| [Excel Smart Processing (Coming Soon)](scenarios-excel-processing) | Auto data fill, smart queries, chart creation | Data processing analysis |
+| [Smart Information Gathering (Coming Soon)](scenarios-smart-information-gathering) | Information search recording, data extraction, multi-source integration | Information collection |
+| [Local Knowledge Base Application (Coming Soon)](scenarios-local-knowledge-base-application) | Style learning, document extraction, knowledge Q&A | Knowledge management |
+| [AI Learning Assistant (Coming Soon)](scenarios-ai-learning-assistant) | Technical problem solving, concept explanation, learning guidance | Learning assistance |
+| [Writing & Content Creation (Coming Soon)](scenarios-writing-content-creation) | Email drafting, report outlines, content polishing | Content creation |
 
 ---
 
