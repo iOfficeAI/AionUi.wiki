@@ -4,12 +4,12 @@
 
 | Case | Description | Use Cases |
 |------|-------------|-----------|
-| [File Management](scenarios-file-management) | Smart file organization, batch processing, duplicate cleanup | Daily file management |
-| [Excel Smart Processing (Coming Soon)](scenarios-excel-processing) | Auto data fill, smart queries, chart creation | Data processing analysis |
-| [Smart Information Gathering (Coming Soon)](scenarios-smart-information-gathering) | Information search recording, data extraction, multi-source integration | Information collection |
-| [Local Knowledge Base Application (Coming Soon)](scenarios-local-knowledge-base-application) | Style learning, document extraction, knowledge Q&A | Knowledge management |
-| [AI Learning Assistant (Coming Soon)](scenarios-ai-learning-assistant) | Technical problem solving, concept explanation, learning guidance | Learning assistance |
-| [Writing & Content Creation (Coming Soon)](scenarios-writing-content-creation) | Email drafting, report outlines, content polishing | Content creation |
+| [File Management](file-management) | Smart file organization, batch processing, duplicate cleanup | Daily file management |
+| [Excel Smart Processing (Coming Soon)](excel-processing) | Auto data fill, smart queries, chart creation | Data processing analysis |
+| [Smart Information Gathering (Coming Soon)](smart-information-gathering) | Information search recording, data extraction, multi-source integration | Information collection |
+| [Local Knowledge Base Application (Coming Soon)](local-knowledge-base-application) | Style learning, document extraction, knowledge Q&A | Knowledge management |
+| [AI Learning Assistant (Coming Soon)](ai-learning-assistant) | Technical problem solving, concept explanation, learning guidance | Learning assistance |
+| [Writing & Content Creation (Coming Soon)](writing-content-creation) | Email drafting, report outlines, content polishing | Content creation |
 
 ---
 
