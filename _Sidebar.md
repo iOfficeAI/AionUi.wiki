@@ -1,65 +1,68 @@
-# 🚀 AionUi AI Use Case Library
-Welcome to the AionUi AI Use Case Library! This collection shows you how to use AI to solve everyday work problems, making complex tasks simple and efficient.
+# 🚀 AionUi Wiki
+
+Welcome to the comprehensive AionUi documentation! Find everything you need to configure, use, and master AionUi.
 
 ---
 
-## ⚙️ Setup & Integration
+## 🏠 Home
 
-- [AionUi Image Generation Tool Model Configuration Guide](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
+- [🏠 Home](Home)
 
 ---
 
-## 🎯 Main Scenarios
+## 📚 Configuration & Usage Guides
 
-### 📁 File Management
-- [📂 File Organization](file-management)
-- [🔄 Batch Processing](file-management#batch-file-processing)
-- [🧹 Duplicate Cleanup](file-management#duplicate-file-cleanup)
-- [🔍 Smart Search](file-management#smart-file-search)
+### Getting Started
+- [🚀 Quick Start Guide](Getting-Started)
 
-### 📊 Excel Smart Processing
-- [📈 Data Analysis](excel-processing)
-- [📊 Smart Charting](excel-processing#smart-charting)
-- [🧮 Auto Formula Generation](excel-processing#auto-formula-generation)
-- [🧽 Data Cleaning](excel-processing#data-cleaning)
-- [🔍 Smart Data Query](excel-processing#smart-data-query)
-- [📊 Data Analysis & Prediction](excel-processing#data-analysis-and-prediction)
+### Core Configuration
+- [⚙️ LLM Configuration](LLM-Configuration)
+- [🤖 Multi-Agent Mode Setup](ACP-Setup)
+- [🎨 Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
 
-### 🔍 Smart Information Gathering
-- [🌐 Information Search & Recording](smart-information-gathering)
-- [📋 Data Auto Extraction](smart-information-gathering#data-auto-extraction)
-- [⏰ Real-time Information Update](smart-information-gathering#real-time-information-update)
-- [🔗 Multi-source Information Integration](smart-information-gathering#multi-source-information-integration)
 
-### 📚 Local Knowledge Base Application
-- [✍️ Style Learning & Creation](local-knowledge-base-application)
-- [📝 Content Generation & Organization](local-knowledge-base-application#content-generation-and-organization)
-- [❓ Local Knowledge Base Q&A](local-knowledge-base-application#local-knowledge-base-qa)
-- [📄 Multi-document Information Extraction](local-knowledge-base-application#multi-document-information-extraction)
+### Support
+- [❓ FAQ](FAQ)
 
-### ❓ AI Learning Assistant
-- [🔧 Technical Problem Solving](ai-learning-assistant)
-- [📚 Learning Guidance](ai-learning-assistant#learning-guidance)
-- [🔍 Problem Diagnosis & Analysis](ai-learning-assistant#problem-diagnosis-and-analysis)
-- [💡 Concept Explanation](ai-learning-assistant#concept-explanation)
+### Overview
+- [📚 Configuration Guides](Configuration-Guides)
 
-### ✍️ Writing & Content Creation
-- [📝 Email Drafting & Reply](writing-content-creation)
-- [📋 Report & Article Outline](writing-content-creation#report-article-outline)
-- [✨ Content Polishing & Continuation](writing-content-creation#content-polishing-and-continuation)
-- [📱 Social Media Content](writing-content-creation#social-media-content)
+---
+
+## 🎯 Application Use Cases
+
+### Overview
+- [🎯 Use Cases Overview](Use-Cases-Overview)
+
+### Featured Use Cases
+- [📁 File Management](scenarios/file-management)
+- [📊 Excel Smart Processing](scenarios/excel-processing)
+- [🔍 Smart Information Gathering](scenarios/smart-information-gathering)
+- [📚 Local Knowledge Base Application](scenarios/local-knowledge-base-application)
+- [❓ AI Learning Assistant](scenarios/ai-learning-assistant)
+- [✍️ Writing & Content Creation](scenarios/writing-content-creation)
 
 ---
 
 ## 🌍 Language Switch
 
 - [🇺🇸 **English**](Home)
-- [🇨🇳 简体中文](Home_ch)
+- [🇨🇳 简体中文](Home-Chinese)
 
 ---
 
-## 🔗 Quick Start
+## 🔗 Quick Links
 
-1. [🌟 What is AionUi](Home#what-is-aionui)
-2. [🚀 Getting Started](Home#getting-started)
-3. [💡 Pro Tips](Home#pro-tips)
+- [🚀 Getting Started](Getting-Started)
+- [⚙️ LLM Configuration](LLM-Configuration)
+- [🤖 Multi-Agent Mode Setup](ACP-Setup)
+- [🎨 Image Generation](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
+- [❓ FAQ](FAQ)
+
+---
+
+## 🤝 Community
+
+- [💬 GitHub Discussions](https://github.com/iOfficeAI/AionUi/discussions)
+- [🐛 Report Issues](https://github.com/iOfficeAI/AionUi/issues)
+- [📦 Releases](https://github.com/iOfficeAI/AionUi/releases)

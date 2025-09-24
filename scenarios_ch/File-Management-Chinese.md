@@ -2,6 +2,8 @@
 
 AionUi的文件管理功能让你轻松整理电脑文件，告别混乱的文件夹。通过简单的对话，AI就能帮你完成各种文件操作。
 
+[English](scenarios/file-management) | **[简体中文](scenarios_ch/File-Management-Chinese)**
+
 ## 🚀 操作路径
 
 **标准操作流程**：

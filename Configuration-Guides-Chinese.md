@@ -1,0 +1,72 @@
+# 📚 AionUi 配置与使用教程
+
+欢迎来到 AionUi 的全面配置和使用教程！本部分提供详细的教程，帮助您设置和使用 AionUi 的所有功能。
+
+[English](Configuration-Guides) | **[简体中文](Configuration-Guides-Chinese)**
+
+## 🚀 快速入门
+
+### [快速入门指南](Getting-Started-Chinese)
+**如果您是 AionUi 的新用户，请从这里开始**
+- 下载和安装
+- 首次启动配置
+- 基本设置和认证
+- 第一次对话
+
+## ⚙️ 核心配置
+
+### [大模型配置](LLM-Configuration-Chinese)
+**配置您的 AI 模型和平台**
+- Google 账号登录设置
+- 多平台 API Key 配置
+- 多 API Key 轮换
+- 模型能力配置
+- 高级设置（代理、自定义 URL）
+
+### [多Agent模式配置](ACP-Setup-Chinese)
+**连接外部 CLI 工具**
+- Claude Code 安装和配置
+- CodeX 安装和配置
+- Qwen Code 设置
+- iFlow CLI 集成
+- 多Agent模式管理
+- 故障排除指南
+
+### [图像生成配置](AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese)
+**配置 AI 图像生成**
+- 启用图像生成工具
+- 图像生成模型选择
+- 平台配置
+- 使用示例和最佳实践
+
+
+## ❓ 支持与故障排除
+
+### [常见问题](FAQ-Chinese)
+**常见问题和解决方案**
+- 安装问题
+- 配置问题
+- 性能故障排除
+- 功能特定问题
+
+---
+
+## 🔗 相关资源
+
+- **应用案例**: [应用案例库](Use-Cases-Overview-Chinese) - 查看 AionUi 的实际应用
+- **社区**: [GitHub 讨论](https://github.com/iOfficeAI/AionUi/discussions)
+- **问题反馈**: [报告问题](https://github.com/iOfficeAI/AionUi/issues)
+- **更新**: [GitHub 发布](https://github.com/iOfficeAI/AionUi/releases)
+
+---
+
+## 💡 专业提示
+
+1. **从简单开始**: 从 Google 登录 Gemini 开始 - 这是最简单的入门方式
+2. **阅读前置条件**: 每个教程都列出了开始前需要准备的内容
+3. **查看故障排除**: 如果遇到问题，先查看常见问题
+4. **加入社区**: 在 GitHub 讨论中从其他用户那里获得帮助
+
+---
+
+*需要帮助？查看我们的[常见问题](FAQ-Chinese)或[报告问题](https://github.com/iOfficeAI/AionUi/issues)！*

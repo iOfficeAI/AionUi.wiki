@@ -5,7 +5,7 @@
 > 2) OpenRouter 平台付费图像模型配置
 > 3) 模型选择与使用建议
 
-[English](AionUi-Image-Generation-Tool-Model-Configuration-Guide) | **[简体中文](AionUi图像处理工具模型配置指南)**
+[English](AionUi-Image-Generation-Tool-Model-Configuration-Guide) | **[简体中文](AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese)**
 
 ---
 
@@ -17,7 +17,6 @@
 2. 使用 Google 账号登录。
 3. 在 API Keys 页面创建新的 API Key。
 
-**重要提示**：Gemini 2.5 Flash Image Preview 提供免费使用额度，具体次数请查看 Google AI Studio 的最新政策。
 
 ### 1.2 在 AionUi 绑定 Gemini
 
@@ -81,12 +80,12 @@
 
 在生图工具设置中，您需要选择一个图像模型。根据您的需求选择合适的模型：
 
-- **免费使用**：推荐 Gemini 2.5 Flash Image Preview
+- **高质量**：推荐 Gemini 2.5 Flash Image Preview
 - **创意设计**：选择支持高质量图像生成的模型（如 DALL-E 系列、Midjourney 等）
 - **快速生成**：选择生成速度较快的模型（如 Flux 系列、Gemini 图像模型等）
 
 **成本考虑**：
-- **完全免费**：选择 Gemini 官方模型
+- **官方模型**：选择 Gemini 官方模型
 - **预算充足**：选择商业图像生成模型获得最佳质量
 - **平衡性价比**：选择性价比高的图像生成模型
 

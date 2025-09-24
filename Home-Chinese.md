@@ -1,0 +1,74 @@
+# AionUi Wiki
+
+欢迎来到 AionUi Wiki！这是安装、配置和使用 AionUi 的全面指南 - 一个在您电脑上运行的强大 AI 助手。
+
+[English](Home) | **[简体中文](Home-Chinese)**
+
+## 🌟 什么是 AionUi？
+
+AionUi 是基于 Google Gemini CLI 改造而来的桌面 GUI 应用，是一个在您电脑上运行的免费 AI 助手。把它想象成一个智能助手，可以与您聊天并完成任务 - 从整理文件到分析数据，都通过简单的对话完成。
+
+### 核心功能
+- **多代理模式**: 无缝集成多个终端 AI 代理（Gemini CLI、Claude Code、Qwen Code、CodeX、iFlow CLI 等）
+- **AI 图像生成与编辑**: 由 Gemini 2.5 Flash Image Preview 驱动的智能图像生成、编辑和识别
+- **文件管理**: 批量重命名、自动整理、智能分类、文件合并
+- **Excel 智能处理**: AI 帮助创建、整理、分析和美化 Excel 文件
+- **多任务处理**: 多会话管理，无任务混淆，独立记忆，双倍效率
+- **多 API Key 轮换服务**: 多密钥自动轮换，智能错误恢复，高可用性
+
+---
+
+## 📚 [配置与使用教程](Configuration-Guides-Chinese)
+
+| 教程 | 描述 | 难度 | 时间 |
+|------|------|------|------|
+| [快速入门指南](Getting-Started-Chinese) | 新用户从这里开始，包含下载安装和首次配置 | 初级 | 5分钟 |
+| [图像生成配置](AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese) | 配置AI图像生成功能和模型选择 | 中级 | 5-10分钟 |
+| [大模型配置](LLM-Configuration-Chinese) | 配置AI模型和平台，包括Google登录和API Key设置 | 中级 | 10-15分钟 |
+| [多Agent模式配置](ACP-Setup-Chinese) | 连接外部CLI工具（Claude Code、Qwen Code、CodeX、iFlow CLI等） | 高级 | 15-20分钟 |
+| [常见问题](FAQ-Chinese) | 常见问题和解决方案，故障排除指南 | - | - |
+
+---
+
+## 🎯 [应用案例库](Use-Cases-Overview-Chinese)
+
+| 案例 | 描述 | 适用场景 |
+|------|------|----------|
+| [文件管理](scenarios/file-management) | 智能文件整理、批量处理、重复文件清理 | 日常文件管理 |
+| [Excel 智能处理 (Coming Soon)](scenarios/excel-processing) | 自动数据填充、智能查询、图表制作 | 数据处理分析 |
+| [智能信息搜集 (Coming Soon)](scenarios/smart-information-gathering) | 信息搜索记录、数据提取、多源整合 | 信息收集整理 |
+| [本地知识库应用 (Coming Soon)](scenarios/local-knowledge-base-application) | 风格学习、文档提取、知识问答 | 知识管理 |
+| [AI 学习助手 (Coming Soon)](scenarios/ai-learning-assistant) | 技术问题解决、概念解释、学习指导 | 学习辅助 |
+| [写作与内容创作 (Coming Soon)](scenarios/writing-content-creation) | 邮件起草、报告大纲、内容润色 | 内容创作 |
+
+---
+
+## 🤝 加入社区
+
+发现了使用 AionUi 的新方法？与大家分享！我们很乐意让您为这个不断增长的 AI 用例集合做出贡献。
+
+### 如何贡献
+- 提交包含新用例的 Pull Request
+- 您将自动被添加为贡献者
+
+### 分享您的想法
+- 通过 GitHub Issues 报告错误或建议功能
+- 与社区分享您的技巧和窍门
+
+### 让我们一起成长
+- 帮助他人发现 AI 能做什么
+- 构建终极 AI 用例库
+
+---
+
+## 🔗 快速链接
+
+- **配置教程**: [配置与使用](Configuration-Guides-Chinese)
+- **应用案例**: [应用案例库](Use-Cases-Overview-Chinese)
+- **社区**: [GitHub 讨论](https://github.com/iOfficeAI/AionUi/discussions)
+- **问题反馈**: [报告问题](https://github.com/iOfficeAI/AionUi/issues)
+- **更新**: [GitHub 发布](https://github.com/iOfficeAI/AionUi/releases)
+
+---
+
+*这个 Wiki 随着每一次贡献而成长。加入我们，帮助每个人都能使用 AI！*

@@ -1,0 +1,72 @@
+# 📚 AionUi Configuration & Usage Guides
+
+Welcome to AionUi's comprehensive configuration and usage guides! This section provides detailed tutorials for setting up and using all AionUi features.
+
+**[English](Configuration-Guides)** | [简体中文](Configuration-Guides-Chinese)
+
+## 🚀 Getting Started
+
+### [Quick Start Guide](Getting-Started)
+**Start here if you're new to AionUi**
+- Download and installation
+- First launch configuration
+- Basic setup and authentication
+- Your first conversation
+
+## ⚙️ Core Configuration
+
+### [LLM Configuration](LLM-Configuration)
+**Configure your AI models and platforms**
+- Google account login setup
+- API key configuration for multiple platforms
+- Multi-API key rotation
+- Model capability configuration
+- Advanced settings (proxy, custom URLs)
+
+### [Multi-Agent Mode Setup](ACP-Setup)
+**Connect external CLI tools**
+- Claude Code installation and configuration
+- CodeX installation and configuration
+- Qwen Code setup
+- iFlow CLI integration
+- Multi-Agent mode management
+- Troubleshooting guide
+
+### [Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
+**Configure AI image generation**
+- Enable image generation tools
+- Model selection for image generation
+- Platform configuration
+- Usage examples and best practices
+
+
+## ❓ Support & Troubleshooting
+
+### [FAQ](FAQ)
+**Common issues and solutions**
+- Installation problems
+- Configuration issues
+- Performance troubleshooting
+- Feature-specific questions
+
+---
+
+## 🔗 Related Resources
+
+- **Application Cases**: [Use Cases Overview](Use-Cases-Overview) - See AionUi in action
+- **Community**: [GitHub Discussions](https://github.com/iOfficeAI/AionUi/discussions)
+- **Issues**: [Report Problems](https://github.com/iOfficeAI/AionUi/issues)
+- **Updates**: [GitHub Releases](https://github.com/iOfficeAI/AionUi/releases)
+
+---
+
+## 💡 Pro Tips
+
+1. **Start Simple**: Begin with Google login for Gemini - it's the easiest way to get started
+2. **Read the Prerequisites**: Each guide lists what you need before starting
+3. **Check Troubleshooting**: If something doesn't work, check the FAQ first
+4. **Join the Community**: Get help from other users in GitHub Discussions
+
+---
+
+*Need help? Check our [FAQ](FAQ) or [report an issue](https://github.com/iOfficeAI/AionUi/issues)!*
