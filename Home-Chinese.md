@@ -33,12 +33,12 @@ AionUi 是基于 Google Gemini CLI 改造而来的桌面 GUI 应用，是一个�
 
 | 案例 | 描述 | 适用场景 |
 |------|------|----------|
-| [文件管理](scenarios/file-management.md) | 智能文件整理、批量处理、重复文件清理 | 日常文件管理 |
-| [Excel 智能处理 (Coming Soon)](scenarios/excel-processing.md) | 自动数据填充、智能查询、图表制作 | 数据处理分析 |
-| [智能信息搜集 (Coming Soon)](scenarios/smart-information-gathering.md) | 信息搜索记录、数据提取、多源整合 | 信息收集整理 |
-| [本地知识库应用 (Coming Soon)](scenarios/local-knowledge-base-application.md) | 风格学习、文档提取、知识问答 | 知识管理 |
-| [AI 学习助手 (Coming Soon)](scenarios/ai-learning-assistant.md) | 技术问题解决、概念解释、学习指导 | 学习辅助 |
-| [写作与内容创作 (Coming Soon)](scenarios/writing-content-creation.md) | 邮件起草、报告大纲、内容润色 | 内容创作 |
+| [文件管理](scenarios/file-management) | 智能文件整理、批量处理、重复文件清理 | 日常文件管理 |
+| [Excel 智能处理 (Coming Soon)](scenarios/excel-processing) | 自动数据填充、智能查询、图表制作 | 数据处理分析 |
+| [智能信息搜集 (Coming Soon)](scenarios/smart-information-gathering) | 信息搜索记录、数据提取、多源整合 | 信息收集整理 |
+| [本地知识库应用 (Coming Soon)](scenarios/local-knowledge-base-application) | 风格学习、文档提取、知识问答 | 知识管理 |
+| [AI 学习助手 (Coming Soon)](scenarios/ai-learning-assistant) | 技术问题解决、概念解释、学习指导 | 学习辅助 |
+| [写作与内容创作 (Coming Soon)](scenarios/writing-content-creation) | 邮件起草、报告大纲、内容润色 | 内容创作 |
 
 ---
 
