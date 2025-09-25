@@ -13,18 +13,6 @@ Multi-Agent Mode is one of AionUi's core features, allowing you to use different
 - **Protocol Standardization**: Standardized communication through ACP protocol
 - **Flexible Extension**: Supports integration of more CLI tools that comply with ACP protocol
 
-### Important Notes
-
-**Multi-Agent Mode vs Built-in Gemini CLI**:
-- **Built-in Gemini CLI**: Built into AionUi, users get Gemini CLI by default after downloading, supports all configuration features
-- **Multi-Agent Mode**: External CLI tools, require users to download and install themselves, then AionUi recognizes and integrates them, currently relatively simple functionality
-- **Future Trends**: Will gradually develop unified management capabilities, such as MCP unified management
-
-**Selection Recommendations**:
-- **New Users**: Recommended to start with built-in Gemini CLI mode for complete functionality experience
-- **Professional Users**: Can configure Multi-Agent Mode if specific CLI tools are needed
-
-> 💡 **Detailed Comparison**: The table below provides a detailed comparison of both modes to help you make the best choice.
 
 ### Supported External Agents
 
@@ -40,11 +28,11 @@ Multi-Agent Mode is one of AionUi's core features, allowing you to use different
 
 | Feature | Gemini CLI Mode | Multi-Agent Mode |
 |---------|-----------------|----------------|
+| **Installation Requirements** | **Built into AionUi, users get it by default after downloading** | **Requires users to download and install themselves, then AionUi recognizes and integrates** |
 | **Technical Architecture** | AionUi built-in Agent, based on Google Gemini CLI | External CLI tools integrated via ACP protocol |
 | **Feature Completeness** | Complete features (image generation, tool scheduling, multi-API key rotation, etc.) | Currently relatively simple, mainly GUI management of conversations and workspaces |
-| **Installation Requirements** | **Built into AionUi, users get it by default after downloading** | **Requires users to download and install themselves, then AionUi recognizes and integrates** |
 | **Configuration Integration** | Direct access to all AionUi configuration features | Currently cannot directly use AionUi's LLM configuration, image generation, and other built-in features |
-| **Future Development** | Relatively fixed functionality | Will gradually develop unified management capabilities, such as MCP unified management |
+| **Future Development** | Most complete functionality, continuous optimization | ACP-integrated tools will gradually catch up, unified management features planned |
 | **Use Cases** | Daily use, complete AI functionality experience | Professional users, specific CLI tool requirements |
 
 ---
