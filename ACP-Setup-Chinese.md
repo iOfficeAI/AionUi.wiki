@@ -31,7 +31,7 @@
 | 代理 | CLI 命令 | 认证要求 | 状态 |
 |------|----------|----------|------|
 | **Claude Code** | `claude` | ✅ | ✅ 已支持 |
-| **Qwen Code** | `qwen` 或 `npx @qwen-code/qwen-code` | ✅ | ✅ 已支持 |
+| **Qwen Code** | `qwen` | ✅ | ✅ 已支持 |
 | **CodeX** | `codex` | ✅ | ✅ 已支持 |
 | **iFlow CLI** | `iflow` | ✅ | ✅ 已支持 |
 | **Gemini CLI** | 内置在 AionUi 中 | ✅ | ✅ 默认启用 |
@@ -59,9 +59,6 @@
    ```bash
    # 使用 npm 全局安装
    npm install -g @anthropic-ai/claude-code
-   
-   # 或使用 yarn
-   yarn global add @anthropic-ai/claude-code
    ```
 
 2. **验证安装**
@@ -75,6 +72,8 @@
    claude login
    ```
 
+> 📖 **官方文档**: [Claude Code GitHub](https://github.com/anthropics/claude-code)
+
 
 ### Qwen Code 安装
 
@@ -82,27 +81,20 @@
    ```bash
    # 使用 npm 全局安装
    npm install -g @qwen-code/qwen-code
-   
-   # 或使用 npx（推荐，无需全局安装）
-   npx @qwen-code/qwen-code --version
    ```
 
 2. **验证安装**
    ```bash
-   # 全局安装方式
    qwen --version
-   
-   # 或 npx 方式
-   npx @qwen-code/qwen-code --version
    ```
 
 3. **认证配置**
    ```bash
    # 登录 Qwen 账号
    qwen login
-   # 或使用 npx
-   npx @qwen-code/qwen-code login
    ```
+
+> 📖 **官方文档**: [Qwen Code GitHub](https://github.com/QwenLM/qwen-code)
 
 
 ### CodeX 安装
@@ -110,7 +102,7 @@
 1. **安装 CodeX CLI**
    ```bash
    # 使用 npm 全局安装
-   npm install -g @codex/cli
+   npm install -g @openai/codex
    ```
 
 2. **验证安装**
@@ -121,9 +113,11 @@
 
 3. **认证配置**
    ```bash
-   # 登录 CodeX 账号
+   # 登录 OpenAI 账号
    codex login
    ```
+
+> 📖 **官方文档**: [OpenAI Codex CLI](https://developers.openai.com/codex/cli/)
 
 
 ### iFlow CLI 安装
@@ -131,7 +125,7 @@
 1. **安装 iFlow CLI**
    ```bash
    # 使用 npm 全局安装
-   npm install -g @iflow/cli
+   npm install -g @iflow-ai/iflow-cli
    ```
 
 2. **验证安装**
@@ -144,6 +138,8 @@
    # 登录 iFlow 账号
    iflow login
    ```
+
+> 📖 **官方文档**: [iFlow CLI GitHub](https://github.com/iflow-ai/iflow-cli)
 
 
 ---

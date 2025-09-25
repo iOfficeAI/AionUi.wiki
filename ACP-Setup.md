@@ -31,7 +31,7 @@ Multi-Agent Mode is one of AionUi's core features, allowing you to use different
 | Agent | CLI Command | Authentication Required | Status |
 |-------|-------------|------------------------|--------|
 | **Claude Code** | `claude` | ✅ | ✅ Supported |
-| **Qwen Code** | `qwen` or `npx @qwen-code/qwen-code` | ✅ | ✅ Supported |
+| **Qwen Code** | `qwen` | ✅ | ✅ Supported |
 | **CodeX** | `codex` | ✅ | ✅ Supported |
 | **iFlow CLI** | `iflow` | ✅ | ✅ Supported |
 | **Gemini CLI** | Built into AionUi | ✅ | ✅ Enabled by default |
@@ -59,9 +59,6 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
    ```bash
    # Install globally with npm
    npm install -g @anthropic-ai/claude-code
-   
-   # Or with yarn
-   yarn global add @anthropic-ai/claude-code
    ```
 
 2. **Verify Installation**
@@ -75,6 +72,8 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
    claude login
    ```
 
+> 📖 **Official Documentation**: [Claude Code GitHub](https://github.com/anthropics/claude-code)
+
 
 ### Qwen Code Installation
 
@@ -82,27 +81,20 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
    ```bash
    # Install globally with npm
    npm install -g @qwen-code/qwen-code
-   
-   # Or use npx (recommended, no global installation needed)
-   npx @qwen-code/qwen-code --version
    ```
 
 2. **Verify Installation**
    ```bash
-   # Global installation method
    qwen --version
-   
-   # Or npx method
-   npx @qwen-code/qwen-code --version
    ```
 
 3. **Authentication Configuration**
    ```bash
    # Login to Qwen account
    qwen login
-   # Or use npx
-   npx @qwen-code/qwen-code login
    ```
+
+> 📖 **Official Documentation**: [Qwen Code GitHub](https://github.com/QwenLM/qwen-code)
 
 
 ### CodeX Installation
@@ -110,7 +102,7 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
 1. **Install CodeX CLI**
    ```bash
    # Install globally with npm
-   npm install -g @codex/cli
+   npm install -g @openai/codex
    ```
 
 2. **Verify Installation**
@@ -121,9 +113,11 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
 
 3. **Authentication Configuration**
    ```bash
-   # Login to CodeX account
+   # Login to OpenAI account
    codex login
    ```
+
+> 📖 **Official Documentation**: [OpenAI Codex CLI](https://developers.openai.com/codex/cli/)
 
 
 ### iFlow CLI Installation
@@ -131,7 +125,7 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
 1. **Install iFlow CLI**
    ```bash
    # Install globally with npm
-   npm install -g @iflow/cli
+   npm install -g @iflow-ai/iflow-cli
    ```
 
 2. **Verify Installation**
@@ -144,6 +138,8 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
    # Login to iFlow account
    iflow login
    ```
+
+> 📖 **Official Documentation**: [iFlow CLI GitHub](https://github.com/iflow-ai/iflow-cli)
 
 
 ---
