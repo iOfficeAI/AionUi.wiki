@@ -55,10 +55,45 @@ If you encounter problems with Google login, try the following solutions:
 - **Network Check**: Ensure stable network connection and normal access to Google services
 
 #### 2. Cloud Project ID Issues
-- **Register Project**: Go to [AI Studio](https://aistudio.google.com/) to register a new project
-- **Get Project ID**: Find Project ID in project settings
-- **Fill Configuration**: Enter Project ID in AionUi's Gemini settings
+- **Register Project**: Need to create Google Cloud Project, see detailed tutorial below
 
+### 📋 Google Cloud Project ID Creation Detailed Tutorial
+
+If you encounter Project ID issues, follow these steps to create a Google Cloud Project:
+
+#### Step 1: Access Google Cloud Console
+1. Open your browser and visit [Google Cloud Console](https://console.cloud.google.com/)
+2. Sign in with your Google account
+
+#### Step 2: Create New Project
+1. At the top of the page, click the project selector (dropdown menu showing current project name)
+2. Click **"New Project"** button
+3. Fill in project information:
+   - **Project Name**: Enter a descriptive name (e.g., "AionUi-Gemini-Project")
+   - **Organization**: Select your organization (if any)
+   - **Location**: Choose project location
+4. Click **"Create"** button
+
+#### Step 3: Get Project ID
+1. After project creation, you can see the newly created project in the project selector
+2. Click the project name to enter the project details page
+3. In the project information card, find **"Project ID"** (format like: `my-project-123456`)
+4. Copy this Project ID
+
+#### Step 4: Configure in AionUi
+1. Return to AionUi's Gemini settings page
+2. Paste the copied Project ID in the Project ID input box
+3. Click save configuration
+
+#### Step 5: Enable Required APIs (Optional)
+To ensure complete functionality, it's recommended to enable the following APIs:
+1. In Google Cloud Console, click **"APIs & Services"** > **"Library"** in the left menu
+2. Search and enable:
+   - **Generative Language API**
+   - **AI Platform API**
+   - **Vertex AI API**
+
+**Reference Documentation**: [Gemini CLI Authentication Documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/authentication.md#workspace-gca)
 
 ---
 
