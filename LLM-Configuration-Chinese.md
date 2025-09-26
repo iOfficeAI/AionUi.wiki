@@ -55,45 +55,7 @@ AionUi 支持多种大模型平台，每种平台都有不同的配置方式：
 - **网络检查**：确保网络连接稳定，可以正常访问 Google 服务
 
 #### 2. Cloud Project ID 问题
-- **注册项目**：需要创建 Google Cloud Project，详见下方详细教程
-
-### 📋 Google Cloud Project ID 创建详细教程
-
-如果遇到 Project ID 问题，请按照以下步骤创建 Google Cloud Project：
-
-#### 步骤 1：访问 Google Cloud Console
-1. 打开浏览器，访问 [Google Cloud Console](https://console.cloud.google.com/)
-2. 使用你的 Google 账号登录
-
-#### 步骤 2：创建新项目
-1. 在页面顶部，点击项目选择器（显示当前项目名称的下拉菜单）
-2. 点击 **"新建项目"** 按钮
-3. 填写项目信息：
-   - **项目名称**：输入一个描述性的名称（如 "AionUi-Gemini-Project"）
-   - **组织**：选择你的组织（如果有）
-   - **位置**：选择项目位置
-4. 点击 **"创建"** 按钮
-
-#### 步骤 3：获取 Project ID
-1. 项目创建完成后，在项目选择器中可以看到新创建的项目
-2. 点击项目名称进入项目详情页
-3. 在项目信息卡片中，找到 **"项目 ID"**（格式类似：`my-project-123456`）
-4. 复制这个 Project ID
-
-#### 步骤 4：在 AionUi 中配置
-1. 返回 AionUi 的 Gemini 设置页面
-2. 在 Project ID 输入框中粘贴刚才复制的 Project ID
-3. 点击保存配置
-
-#### 步骤 5：启用必要的 API（可选）
-为了确保功能完整，建议启用以下 API：
-1. 在 Google Cloud Console 中，点击左侧菜单的 **"API 和服务"** > **"库"**
-2. 搜索并启用：
-   - **Generative Language API**
-   - **AI Platform API**
-   - **Vertex AI API**
-
-**参考文档**：[Gemini CLI 认证文档](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/authentication.md#workspace-gca)
+- **解决方案**：需要创建 Google Cloud Project，详细步骤请参考 [快速开始指南 - Google Cloud Project ID 创建教程](Getting-Started-Chinese#google-cloud-project-id-创建详细教程)
 
 ---
 
