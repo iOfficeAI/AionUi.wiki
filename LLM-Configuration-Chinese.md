@@ -55,7 +55,7 @@ AionUi 支持多种大模型平台，每种平台都有不同的配置方式：
 - **网络检查**：确保网络连接稳定，可以正常访问 Google 服务
 
 #### 2. Cloud Project ID 问题
-- **解决方案**：需要创建 Google Cloud Project，详细步骤请参考 [快速开始指南 - Google Cloud Project ID 创建教程](Getting-Started-Chinese#google-cloud-project-id-创建详细教程)
+- **解决方案**：需要创建 Google Cloud Project，详细步骤请参考 [快速开始指南](Getting-Started-Chinese) 中的 "📋 Google Cloud Project ID 创建详细教程" 章节
 
 ---
 

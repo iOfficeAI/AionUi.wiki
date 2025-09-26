@@ -55,7 +55,7 @@ If you encounter problems with Google login, try the following solutions:
 - **Network Check**: Ensure stable network connection and normal access to Google services
 
 #### 2. Cloud Project ID Issues
-- **Solution**: Need to create Google Cloud Project, detailed steps please refer to [Getting Started Guide - Google Cloud Project ID Creation Tutorial](Getting-Started#google-cloud-project-id-creation-detailed-tutorial)
+- **Solution**: Need to create Google Cloud Project, detailed steps please refer to the "📋 Google Cloud Project ID Creation Detailed Tutorial" section in [Getting Started Guide](Getting-Started)
 
 ---
 
