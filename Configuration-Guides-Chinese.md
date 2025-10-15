@@ -39,6 +39,13 @@
 - 平台配置
 - 使用示例和最佳实践
 
+### [MCP 配置](MCP-Configuration-Guide-Chinese)
+**配置 Model Context Protocol 服务**
+- MCP 服务添加和管理
+- JSON 配置和一键导入
+- 连接测试和状态监控
+- 工具发现和使用示例
+
 
 ## ❓ 支持与故障排除
 

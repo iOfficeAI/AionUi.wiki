@@ -39,6 +39,13 @@ Welcome to AionUi's comprehensive configuration and usage guides! This section p
 - Platform configuration
 - Usage examples and best practices
 
+### [MCP Configuration](MCP-Configuration-Guide)
+**Configure Model Context Protocol services**
+- MCP service addition and management
+- JSON configuration and one-click import
+- Connection testing and status monitoring
+- Tool discovery and usage examples
+
 
 ## ❓ Support & Troubleshooting
 

@@ -22,6 +22,7 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [⚙️ LLM Configuration](LLM-Configuration)
 - [🤖 Multi-Agent Mode Setup](ACP-Setup)
 - [🎨 Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
+- [🔌 MCP Configuration](MCP-Configuration-Guide)
 
 ### Support
 - [❓ FAQ](FAQ)
@@ -56,6 +57,7 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [⚙️ LLM Configuration](LLM-Configuration)
 - [🤖 Multi-Agent Mode Setup](ACP-Setup)
 - [🎨 Image Generation](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
+- [🔌 MCP Configuration](MCP-Configuration-Guide)
 - [❓ FAQ](FAQ)
 
 ---

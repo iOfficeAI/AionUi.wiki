@@ -25,6 +25,7 @@ AionUi 是基于 Google Gemini CLI 改造而来的桌面 GUI 应用，是一个�
 | [图像生成配置](AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese) | 配置AI图像生成功能和模型选择 | 中级 | 5-10分钟 |
 | [大模型配置](LLM-Configuration-Chinese) | 配置AI模型和平台，包括Google登录和API Key设置 | 中级 | 10-15分钟 |
 | [多Agent模式配置](ACP-Setup-Chinese) | 连接外部CLI工具（Claude Code、Qwen Code、CodeX、iFlow CLI等） | 高级 | 15-20分钟 |
+| [MCP配置](MCP-Configuration-Guide-Chinese) | 配置Model Context Protocol服务，扩展AI助手功能 | 高级 | 10-15分钟 |
 | [常见问题](FAQ-Chinese) | 常见问题和解决方案，故障排除指南 | - | - |
 
 ---

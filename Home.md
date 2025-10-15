@@ -25,6 +25,7 @@ AionUi is a desktop GUI application based on Google Gemini CLI, a free AI assist
 | [Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide) | Configure AI image generation features and model selection | Intermediate | 5-10 minutes |
 | [LLM Configuration](LLM-Configuration) | Configure AI models and platforms, including Google login and API key setup | Intermediate | 10-15 minutes |
 | [Multi-Agent Mode Setup](ACP-Setup) | Connect external CLI tools (Claude Code, Qwen Code, CodeX, iFlow CLI, etc.) | Advanced | 15-20 minutes |
+| [MCP Configuration](MCP-Configuration-Guide) | Configure Model Context Protocol services to extend AI assistant capabilities | Advanced | 10-15 minutes |
 | [FAQ](FAQ) | Common questions and solutions, troubleshooting guide | - | - |
 
 ---
