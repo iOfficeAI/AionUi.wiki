@@ -84,13 +84,13 @@ AionUi --webui --remote
 使用系统路径：
 
 ```bash
-aionui --webui
+AionUi --webui
 ```
 
 使用完整路径：
 
 ```bash
-/opt/AionUi/aionui --webui
+/usr/bin/AionUi --webui
 ```
 
 使用 AppImage：
@@ -117,6 +117,8 @@ sudo AionUi --webui --no-sandbox
 sudo AionUi --webui --remote --no-sandbox
 ```
 
+---
+
 ### 第二步：访问 Web 界面
 
 启动后，您会看到类似输出：
@@ -126,6 +128,8 @@ sudo AionUi --webui --remote --no-sandbox
 ```
 
 只需在浏览器中打开此 URL。应用程序启动时会自动打开默认浏览器。
+
+---
 
 ### 第三步：首次登录
 
@@ -201,7 +205,7 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 打开 **终端**，运行：
 
 ```bash
-aionui --webui --remote
+AionUi --webui --remote
 ```
 
 如果使用 root 用户：
@@ -324,7 +328,7 @@ After=network.target
 Type=simple
 User=YOUR_USERNAME
 WorkingDirectory=/home/YOUR_USERNAME
-ExecStart=/opt/AionUi/aionui --webui --remote
+ExecStart=/usr/bin/AionUi --webui --remote
 Restart=on-failure
 RestartSec=10
 
@@ -332,7 +336,7 @@ RestartSec=10
 WantedBy=multi-user.target
 ```
 
-**重要**：请将 `YOUR_USERNAME` 替换为您的实际用户名，将 `/opt/AionUi/aionui` 替换为 AionUi 的实际安装路径。
+**重要**：请将 `YOUR_USERNAME` 替换为您的实际用户名，将 `/usr/bin/AionUi` 替换为 AionUi 的实际安装路径。
 
 #### 3. 启用并启动服务
 
@@ -411,7 +415,7 @@ Type=simple
 User=YOUR_USERNAME
 WorkingDirectory=/home/YOUR_USERNAME
 Environment="AIONUI_PORT=8080"
-ExecStart=/opt/AionUi/aionui --webui --remote
+ExecStart=/usr/bin/AionUi --webui --remote
 Restart=on-failure
 RestartSec=10
 ```
@@ -470,13 +474,13 @@ sudo systemctl restart aionui-webui.service
 **重置 admin 密码：**
 
 ```bash
-aionui --resetpass
+AionUi --resetpass
 ```
 
 **或指定用户：**
 
 ```bash
-aionui --resetpass username
+AionUi --resetpass username
 ```
 
 **运行 `--resetpass` 时会发生什么：**
@@ -551,9 +555,9 @@ mdfind -name "AionUi.app"
 **Linux:**
 
 ```bash
-which aionui
+which AionUi
 # 或
-find /opt -name "aionui" 2>/dev/null
+find /usr/bin -name "AionUi" 2>/dev/null
 ```
 
 ### 查看日志
@@ -567,7 +571,7 @@ find /opt -name "aionui" 2>/dev/null
 **macOS/Linux:**
 
 ```bash
-aionui --webui 2>&1 | tee aionui.log
+AionUi --webui 2>&1 | tee aionui.log
 ```
 
 ---

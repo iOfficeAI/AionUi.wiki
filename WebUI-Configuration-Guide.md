@@ -84,13 +84,13 @@ Alternative Methods:
 Using system path:
 
 ```bash
-aionui --webui
+AionUi --webui
 ```
 
 Or using full path:
 
 ```bash
-/opt/AionUi/aionui --webui
+/usr/bin/AionUi --webui
 ```
 
 For AppImage:
@@ -117,6 +117,8 @@ Network Access (LAN):
 sudo AionUi --webui --remote --no-sandbox
 ```
 
+---
+
 ### Step 2: Access the Web Interface
 
 After starting with the `--webui` flag, you'll see output like:
@@ -126,6 +128,8 @@ After starting with the `--webui` flag, you'll see output like:
 ```
 
 Simply open this URL in your browser. The application will automatically open your default browser when started.
+
+---
 
 ### Step 3: First Login
 
@@ -201,7 +205,7 @@ Open **Terminal**, and run:
 Open **Terminal**, and run:
 
 ```bash
-aionui --webui --remote
+AionUi --webui --remote
 ```
 
 If using root user:
@@ -324,7 +328,7 @@ After=network.target
 Type=simple
 User=YOUR_USERNAME
 WorkingDirectory=/home/YOUR_USERNAME
-ExecStart=/opt/AionUi/aionui --webui --remote
+ExecStart=/usr/bin/AionUi --webui --remote
 Restart=on-failure
 RestartSec=10
 
@@ -332,7 +336,7 @@ RestartSec=10
 WantedBy=multi-user.target
 ```
 
-**Important**: Replace `YOUR_USERNAME` with your actual username, and `/opt/AionUi/aionui` with the actual installation path of AionUi.
+**Important**: Replace `YOUR_USERNAME` with your actual username, and `/usr/bin/AionUi` with the actual installation path of AionUi.
 
 **3. Enable and Start the Service:**
 
@@ -411,7 +415,7 @@ Type=simple
 User=YOUR_USERNAME
 WorkingDirectory=/home/YOUR_USERNAME
 Environment="AIONUI_PORT=8080"
-ExecStart=/opt/AionUi/aionui --webui --remote
+ExecStart=/usr/bin/AionUi --webui --remote
 Restart=on-failure
 RestartSec=10
 ```
@@ -470,13 +474,13 @@ Open **Terminal**, and run:
 **Reset admin password:**
 
 ```bash
-aionui --resetpass
+AionUi --resetpass
 ```
 
 **Or for a specific user:**
 
 ```bash
-aionui --resetpass username
+AionUi --resetpass username
 ```
 
 **What happens when you run `--resetpass`:**
@@ -551,9 +555,9 @@ mdfind -name "AionUi.app"
 **Linux:**
 
 ```bash
-which aionui
+which AionUi
 # or
-find /opt -name "aionui" 2>/dev/null
+find /usr/bin -name "AionUi" 2>/dev/null
 ```
 
 ### View Logs
@@ -567,7 +571,7 @@ find /opt -name "aionui" 2>/dev/null
 **macOS/Linux:**
 
 ```bash
-aionui --webui 2>&1 | tee aionui.log
+AionUi --webui 2>&1 | tee aionui.log
 ```
 
 ---
