@@ -23,6 +23,7 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [🤖 Multi-Agent Mode Setup](ACP-Setup)
 - [🎨 Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
 - [🔌 MCP Configuration](MCP-Configuration-Guide)
+- [🌐 WebUI Configuration](WebUI-Configuration-Guide)
 
 ### Support
 - [❓ FAQ](FAQ)
@@ -58,6 +59,7 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [🤖 Multi-Agent Mode Setup](ACP-Setup)
 - [🎨 Image Generation](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
 - [🔌 MCP Configuration](MCP-Configuration-Guide)
+- [🌐 WebUI Configuration](WebUI-Configuration-Guide)
 - [❓ FAQ](FAQ)
 
 ---

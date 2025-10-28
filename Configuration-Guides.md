@@ -46,6 +46,14 @@ Welcome to AionUi's comprehensive configuration and usage guides! This section p
 - Connection testing and status monitoring
 - Tool discovery and usage examples
 
+### [WebUI Configuration](WebUI-Configuration-Guide)
+**Access AionUi through web browsers**
+- Start WebUI mode
+- Remote access configuration
+- Authentication and security setup
+- Background service deployment
+- Password management
+
 
 ## ❓ Support & Troubleshooting
 
