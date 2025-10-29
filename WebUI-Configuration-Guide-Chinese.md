@@ -15,7 +15,7 @@ WebUI 模式将 AionUi 转换为可通过浏览器访问的应用，允许您：
 - **智能网络检测**：系统自动检测并显示最佳网络地址供您连接。在服务器上，它显示您的公网 IP；在本地机器上，它显示您的局域网地址
 - **数据安全存储**：所有对话、设置和配置都安全地存储在本地 SQLite 数据库中。您的数据永远不会离开您的机器，除非您选择共享它
 
-默认访问地址：`http://localhost:3000`（端口可能不同）
+默认访问地址：`http://localhost:25808`（端口可能不同）
 
 ---
 
@@ -124,7 +124,7 @@ sudo AionUi --webui --remote --no-sandbox
 启动后，您会看到类似输出：
 
 ```
-🚀 WebUI started / WebUI 已启动: http://localhost:3000
+🚀 WebUI started / WebUI 已启动: http://localhost:25808
 ```
 
 只需在浏览器中打开此 URL。应用程序启动时会自动打开默认浏览器。
@@ -143,7 +143,7 @@ sudo AionUi --webui --remote --no-sandbox
   Username: admin
   Password: [随机密码]
   
-  🌐 Access URL: http://localhost:3000
+  🌐 Access URL: http://localhost:25808
   
 ========================================
 ```
@@ -219,8 +219,8 @@ sudo AionUi --webui --remote --no-sandbox
 启用远程模式后，AionUi 将显示本地和网络访问 URL：
 
 ```
-🚀 Local access / 本地访问: http://localhost:3000
-🚀 Network access / 网络访问: http://192.168.1.100:3000
+🚀 Local access / 本地访问: http://localhost:25808
+🚀 Network access / 网络访问: http://192.168.1.100:25808
 ```
 
 #### 查找您的 IP 地址
@@ -249,7 +249,7 @@ ip addr show
 
 1. 记下服务器的 IP 地址和端口
 2. 在手机、平板电脑或另一台电脑上，打开浏览器
-3. 导航到 `http://您的IP地址:3000`
+3. 导航到 `http://您的IP地址:25808`
 4. 使用您的凭证登录
 
 ### 安全考虑
@@ -391,15 +391,15 @@ sudo journalctl -u aionui-webui.service | grep "WebUI"
 您应该会看到类似这样的输出：
 
 ```
-🚀 Local access / 本地访问: http://localhost:3000
-🚀 Network access / 网络访问: http://YOUR_SERVER_IP:3000
+🚀 Local access / 本地访问: http://localhost:25808
+🚀 Network access / 网络访问: http://YOUR_SERVER_IP:25808
 ```
 
 使用网络访问地址即可从其他设备访问您的 AI 助手。
 
 ### 自定义端口配置（systemd 方式）
 
-如果服务器上 3000 端口已被占用，可以修改为其他端口。
+如果服务器上 25808 端口已被占用，可以修改为其他端口。
 
 编辑服务文件：
 
@@ -505,7 +505,7 @@ AionUi --resetpass username
 
 ### 端口已被占用
 
-如果端口 3000 已被占用，AionUi 将自动尝试下一个可用端口。请检查控制台输出以了解实际端口号。
+如果端口 25808 已被占用，AionUi 将自动尝试下一个可用端口。请检查控制台输出以了解实际端口号。
 
 ### 无法从浏览器访问
 

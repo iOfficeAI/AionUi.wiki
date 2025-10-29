@@ -15,7 +15,7 @@ WebUI mode transforms AionUi into a web-accessible application, allowing you to:
 - **Smart Network Detection**: The system automatically detects and displays the best network address for you to connect. On servers, it shows your public IP; on local machines, it shows your local network address
 - **Your Data Stays Safe**: All your conversations, settings, and configurations are securely stored locally using SQLite database. Your data never leaves your machine unless you choose to share it
 
-Default access URL: `http://localhost:3000` (port may vary)
+Default access URL: `http://localhost:25808` (port may vary)
 
 ---
 
@@ -124,7 +124,7 @@ sudo AionUi --webui --remote --no-sandbox
 After starting with the `--webui` flag, you'll see output like:
 
 ```
-🚀 WebUI started / WebUI 已启动: http://localhost:3000
+🚀 WebUI started / WebUI 已启动: http://localhost:25808
 ```
 
 Simply open this URL in your browser. The application will automatically open your default browser when started.
@@ -143,7 +143,7 @@ On first launch, you'll see your initial credentials:
   Username: admin
   Password: [random-password]
   
-  🌐 Access URL: http://localhost:3000
+  🌐 Access URL: http://localhost:25808
   
 ========================================
 ```
@@ -219,8 +219,8 @@ sudo AionUi --webui --remote --no-sandbox
 When remote mode is enabled, AionUi will display both local and network access URLs:
 
 ```
-🚀 Local access / 本地访问: http://localhost:3000
-🚀 Network access / 网络访问: http://192.168.1.100:3000
+🚀 Local access / 本地访问: http://localhost:25808
+🚀 Network access / 网络访问: http://192.168.1.100:25808
 ```
 
 #### Find Your IP Address
@@ -249,7 +249,7 @@ Once remote mode is enabled, you can access AionUi from any device on your local
 
 1. Note your server's IP address and port
 2. On your phone, tablet, or another computer, open a browser
-3. Navigate to `http://YOUR_IP_ADDRESS:3000`
+3. Navigate to `http://YOUR_IP_ADDRESS:25808`
 4. Log in with your credentials
 
 ### Security Considerations
@@ -391,15 +391,15 @@ sudo journalctl -u aionui-webui.service | grep "WebUI"
 You should see output like:
 
 ```
-🚀 Local access / 本地访问: http://localhost:3000
-🚀 Network access / 网络访问: http://YOUR_SERVER_IP:3000
+🚀 Local access / 本地访问: http://localhost:25808
+🚀 Network access / 网络访问: http://YOUR_SERVER_IP:25808
 ```
 
 Use the network access address to access your AI assistant from other devices.
 
 ### Custom Port Configuration (systemd method)
 
-By default, AionUi uses port 3000. If port 3000 is already in use on your server, you can change it to another port.
+By default, AionUi uses port 25808. If port 25808 is already in use on your server, you can change it to another port.
 
 Edit the service file:
 
@@ -505,7 +505,7 @@ AionUi --resetpass username
 
 ### Port Already in Use
 
-If port 3000 is already in use, AionUi will automatically try the next available port. Check the console output for the actual port number.
+If port 25808 is already in use, AionUi will automatically try the next available port. Check the console output for the actual port number.
 
 ### Cannot Access from Browser
 
