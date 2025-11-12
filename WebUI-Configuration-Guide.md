@@ -116,6 +116,127 @@ Network Access (LAN):
 ```bash
 sudo AionUi --webui --remote --no-sandbox
 ```
+#### Android (Termux)
+
+> **Community Contribution**: Special thanks to [@Manamama](https://github.com/Manamama) for creating this guide! 
+> **Original Tutorial**: [Running AionUi WebUI on Android via Termux + Proot Ubuntu](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd)  
+> **Related Issues**: [#217 - Android Support Discussion](https://github.com/iOfficeAI/AionUi/issues/217)
+
+**Important Note**: Electron desktop mode is **NOT supported** on Android. Use WebUI mode via Termux + Proot Linux environment.
+
+**Prerequisites:**
+
+- **Termux** from [F-Droid](https://f-droid.org/en/packages/com.termux/) (Google Play version is outdated and NOT recommended)
+- **~5 GB free storage**
+- **Internet connection**
+- **Android 7.0+** (tested on Android 14)
+
+**Quick Setup Steps:**
+
+**1. Install Termux and Proot:**
+
+\```bash
+# Update package list
+pkg update -y
+
+# Install proot-distro
+pkg install proot-distro -y
+
+# Install Ubuntu rootfs
+proot-distro install ubuntu
+
+# Login to Ubuntu environment
+proot-distro login ubuntu
+\```
+
+**2. Install System Dependencies:**
+
+\```bash
+# Update Ubuntu package list
+apt update
+
+# Install required dependencies
+apt install -y wget libgtk-3-0 libnss3 libasound2 libgbm1 libxshmfence1 ca-certificates
+\```
+
+**3. Download and Install AionUi:**
+
+\```bash
+# Download ARM64 .deb package (check latest version at GitHub releases)
+wget https://github.com/iOfficeAI/AionUi/releases/download/v1.5.2/AionUi_1.5.2_arm64.deb
+
+# Install the package
+apt install -y ./AionUi_*.deb
+
+# Verify installation
+which AionUi
+\```
+
+**4. Launch AionUi:**
+
+Local Access:
+
+\```bash
+AionUi --no-sandbox --webui
+\```
+
+Network Access (LAN):
+
+\```bash
+AionUi --no-sandbox --webui --remote
+\```
+
+**Important**: The `--no-sandbox` flag is required in Termux/proot environments.
+
+**5. Access the WebUI:**
+
+Open your browser and navigate to:
+
+\```
+http://localhost:25808
+\```
+
+**One-liner Quick Start** (from Termux main shell):
+
+\```bash
+proot-distro login ubuntu -- bash -c "AionUi --no-sandbox --webui --remote"
+\```
+
+**Expected Warnings (Safe to Ignore):**
+
+You may see these warnings - they are normal and don't affect WebUI functionality:
+
+\```
+[WARNING] Could not connect to session bus...
+[ERROR] Failed to connect to the bus...
+[WARNING] Multiple instances of the app detected...
+\```
+
+These errors are related to D-Bus and X server, which are not needed for WebUI mode.
+
+**Performance Tips:**
+
+1. **Use lightweight browsers** - Chrome or Firefox Focus recommended
+2. **Close background apps** - Free up RAM for better performance
+3. **Use WiFi** - More stable than mobile data for remote access
+4. **Keep device charged** - Running AionUi consumes battery
+
+**Tested Environment:**
+
+- **Device**: Android 14
+- **Termux Version**: 0.118.0
+- **AionUi Version**: 1.5.2
+- **Proot-distro**: Ubuntu (latest)
+
+**Troubleshooting:**
+
+- **Port Already in Use**: Add `--port 8080` flag to use a different port
+- **Permission Denied**: Run `chmod +x /opt/AionUi/aionui`
+- **Out of Memory**: Close other apps to free RAM
+- **Cannot Access from Browser**: Check if AionUi is running and try clearing browser cache
+
+**Need Help?**  
+Check the [full detailed tutorial](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd) or report issues at [GitHub Issue #217](https://github.com/iOfficeAI/AionUi/issues/217)
 
 ---
 
