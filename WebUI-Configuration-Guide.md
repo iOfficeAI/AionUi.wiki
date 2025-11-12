@@ -117,55 +117,6 @@ Network Access (LAN):
 sudo AionUi --webui --remote --no-sandbox
 ```
 
-#### Android (Termux)
-
-> **Community Contribution**: Special thanks to [@Manamama](https://github.com/Manamama) for this guide! 
-> **Original Tutorial**: [Running AionUi WebUI on Android](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd)  
-> **Related Issues**: [#217](https://github.com/iOfficeAI/AionUi/issues/217)
-
-**Important**: Electron desktop mode is NOT supported on Android. Use WebUI mode via Termux + Proot Linux.
-
-**Prerequisites:**
-- Termux from [F-Droid](https://f-droid.org/en/packages/com.termux/) (NOT Google Play)
-- ~5 GB free storage
-- Android 7.0+ (tested on Android 14)
-
-**Quick Setup:**
-
-1. **Install Termux and Proot:**
-```bash
-pkg update -y
-pkg install proot-distro -y
-proot-distro install ubuntu
-proot-distro login ubuntu
-Install Dependencies:
-apt update
-apt install -y wget libgtk-3-0 libnss3 libasound2 libgbm1 libxshmfence1 ca-certificates
-Install AionUi:
-# Check latest version at https://github.com/iOfficeAI/AionUi/releases
-wget https://github.com/iOfficeAI/AionUi/releases/download/v1.5.2/AionUi_1.5.2_arm64.deb
-apt install -y ./AionUi_*.deb
-Launch:
-# Local access
-AionUi --no-sandbox --webui
-
-# Remote access (LAN)
-AionUi --no-sandbox --webui --remote
-Access: Open browser and navigate to http://localhost:25808
-One-liner from Termux main shell:
-proot-distro login ubuntu -- bash -c "AionUi --no-sandbox --webui --remote"
-Expected Warnings (Safe to Ignore):
-[WARNING] Could not connect to session bus...
-[ERROR] Failed to connect to the bus...
-These D-Bus/X server warnings are normal in Termux and don't affect WebUI functionality. Performance Tips:
-Use lightweight browsers (Chrome/Firefox Focus)
-Close background apps to free RAM
-Use WiFi for better stability
-Keep device charged
-Tested Environment:
-Android 14, Termux 0.118.0, AionUi 1.5.2
-Need Help? Check the [full tutorial](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd) or report issues at [#217](https://github.com/iOfficeAI/AionUi/issues/217)
-
 ---
 
 ### Step 2: Access the Web Interface
