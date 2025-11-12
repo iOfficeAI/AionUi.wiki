@@ -135,7 +135,7 @@ sudo AionUi --webui --remote --no-sandbox
 
 **1. Install Termux and Proot:**
 
-\```bash
+```bash
 Update package list
 pkg update -y
 
@@ -147,21 +147,21 @@ proot-distro install ubuntu
 
 Login to Ubuntu environment
 proot-distro login ubuntu
-\```
+```
 
 **2. Install System Dependencies:**
 
-\```bash
+```bash
 Update Ubuntu package list
 apt update
 
 Install required dependencies
 apt install -y wget libgtk-3-0 libnss3 libasound2 libgbm1 libxshmfence1 ca-certificates
-\```
+```
 
 **3. Download and Install AionUi:**
 
-\```bash
+```bash
 Download ARM64 .deb package (check latest version at GitHub releases)
 wget https://github.com/iOfficeAI/AionUi/releases/download/v1.5.2/AionUi_1.5.2_arm64.deb
 
@@ -170,21 +170,21 @@ apt install -y ./AionUi_*.deb
 
 Verify installation
 which AionUi
-\```
+```
 
 **4. Launch AionUi:**
 
 Local Access:
 
-\```bash
+```bash
 AionUi --no-sandbox --webui
-\```
+```
 
 Network Access (LAN):
 
-\```bash
+```bash
 AionUi --no-sandbox --webui --remote
-\```
+```
 
 **Important**: The `--no-sandbox` flag is required in Termux/proot environments.
 
@@ -192,25 +192,25 @@ AionUi --no-sandbox --webui --remote
 
 Open your browser and navigate to:
 
-\```
+```
 http://localhost:25808
-\```
+```
 
 **One-liner Quick Start** (from Termux main shell):
 
-\```bash
+```bash
 proot-distro login ubuntu -- bash -c "AionUi --no-sandbox --webui --remote"
-\```
+```
 
 **Expected Warnings (Safe to Ignore):**
 
 You may see these warnings - they are normal and don't affect WebUI functionality:
 
-\```
+```
 [WARNING] Could not connect to session bus...
 [ERROR] Failed to connect to the bus...
 [WARNING] Multiple instances of the app detected...
-\```
+```
 
 These errors are related to D-Bus and X server, which are not needed for WebUI mode.
 
