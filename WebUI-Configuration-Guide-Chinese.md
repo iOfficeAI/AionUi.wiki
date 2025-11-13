@@ -25,7 +25,7 @@ WebUI 模式将 AionUi 转换为可通过浏览器访问的应用，允许您：
 
 ---
 
-#### Windows
+### 🪟 Windows
 
 **打开命令提示符或 PowerShell，运行以下命令：**
 
@@ -43,7 +43,7 @@ AionUi.exe --webui
 
 ---
 
-#### macOS
+### 🍎 macOS
 
 **打开终端，运行以下命令：**
 
@@ -61,7 +61,7 @@ open -a AionUi --args --webui
 
 ---
 
-#### Linux
+### 🐧 Linux
 
 **打开终端，根据您的用户类型选择对应的命令：**
 
@@ -116,6 +116,115 @@ sudo AionUi --webui --no-sandbox
 ```bash
 sudo AionUi --webui --remote --no-sandbox
 ```
+
+---
+
+### 📱 Android (Termux)
+
+> **社区贡献**：特别感谢 [@Manamama](https://github.com/Manamama) 创建本指南！  
+> **原始教程**：[通过 Termux + Proot Ubuntu 在 Android 上运行 AionUi WebUI](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd)  
+> **相关问题**：[#217 - Android 支持讨论](https://github.com/iOfficeAI/AionUi/issues/217)
+
+**打开 Termux，按照以下步骤操作：**
+
+**重要提示**： 
+- Electron 桌面模式在 Android 上**不支持**。只能通过 Termux + Proot Linux 环境使用 WebUI 模式。
+- 从 [F-Droid](https://f-droid.org/en/packages/com.termux/) 安装 Termux（Google Play 版本已过时，不推荐）。
+- 要求：约 5 GB 可用存储空间，网络连接，Android 7.0+（已在 Android 14 测试）。
+
+**1. 安装 Termux 和 Proot：**
+
+```bash
+pkg update -y
+pkg install proot-distro -y
+proot-distro install ubuntu
+proot-distro login ubuntu
+```
+
+**2. 安装系统依赖：**
+
+```bash
+apt update
+apt install -y wget libgtk-3-0 libnss3 libasound2 libgbm1 libxshmfence1 ca-certificates
+```
+
+**3. 下载并安装 AionUi：**
+
+```bash
+wget https://github.com/iOfficeAI/AionUi/releases/download/v1.5.2/AionUi_1.5.2_arm64.deb
+apt install -y ./AionUi_*.deb
+which AionUi
+```
+
+**4. 启动 AionUi：**
+
+本地访问：
+
+```bash
+AionUi --no-sandbox --webui
+```
+
+网络访问（局域网）：
+
+```bash
+AionUi --no-sandbox --webui --remote
+```
+
+**注意**：在 Termux/proot 环境中必须使用 `--no-sandbox` 标志。
+
+**一行命令快速启动**（从 Termux 主 shell）：
+
+```bash
+proot-distro login ubuntu -- bash -c "AionUi --no-sandbox --webui --remote"
+```
+
+**5. 访问 WebUI：**
+
+打开浏览器并导航到：
+
+```
+http://localhost:25808
+```
+
+---
+
+**附加信息：**
+
+**预期警告（可安全忽略）：**
+
+您可能会看到这些警告 - 这是正常的，不会影响 WebUI 功能：
+
+```
+[WARNING] Could not connect to session bus...
+[ERROR] Failed to connect to the bus...
+[WARNING] Multiple instances of the app detected...
+```
+
+这些错误与 D-Bus 和 X server 相关，WebUI 模式不需要这些。
+
+**性能提示：**
+
+1. **使用轻量级浏览器** - 推荐 Chrome 或 Firefox Focus
+2. **关闭后台应用** - 释放 RAM 以获得更好的性能
+3. **使用 WiFi** - 比移动数据更稳定，适合远程访问
+4. **保持设备充电** - 运行 AionUi 会消耗电量
+
+**测试环境：**
+
+- **设备**：Android 14
+- **Termux 版本**：0.118.0
+- **AionUi 版本**：1.5.2
+- **Proot-distro**：Ubuntu（最新版）
+
+**故障排除：**
+
+- **端口已被占用**：添加 `--port 8080` 标志使用不同端口
+- **权限被拒绝**：运行 `chmod +x /opt/AionUi/aionui`
+- **内存不足**：关闭其他应用以释放 RAM
+- **无法从浏览器访问**：检查 AionUi 是否正在运行，尝试清除浏览器缓存
+
+**需要帮助？**  
+查看[完整详细教程](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd)或在 [GitHub Issue #217](https://github.com/iOfficeAI/AionUi/issues/217) 报告问题
 
 ---
 
@@ -184,7 +293,7 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 
 要从网络中的其他设备访问 AionUi，请在启动命令中添加 `--remote` 标志：
 
-#### Windows
+### 🪟 Windows
 
 打开 **命令提示符** 或 **PowerShell**，运行：
 
@@ -192,7 +301,7 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 "C:\Program Files\AionUi\AionUi.exe" --webui --remote
 ```
 
-#### macOS
+### 🍎 macOS
 
 打开 **终端**，运行：
 
@@ -200,7 +309,7 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 /Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote
 ```
 
-#### Linux
+### 🐧 Linux
 
 打开 **终端**，运行：
 
@@ -305,7 +414,7 @@ launchctl load ~/Library/LaunchAgents/com.aionui.webui.plist
 launchctl start com.aionui.webui
 ```
 
-#### Linux - 使用 systemd（推荐）
+### 🐧 Linux - 使用 systemd（推荐）
 
 这是 Linux 服务器部署的推荐方式。
 
@@ -435,7 +544,7 @@ sudo systemctl restart aionui-webui.service
 
 如果您忘记管理员密码，可以在终端运行 `--resetpass` 命令：
 
-#### Windows
+### 🪟 Windows
 
 打开 **命令提示符** 或 **PowerShell**，运行：
 
@@ -451,7 +560,7 @@ sudo systemctl restart aionui-webui.service
 "C:\Program Files\AionUi\AionUi.exe" --resetpass username
 ```
 
-#### macOS
+### 🍎 macOS
 
 打开 **终端**，运行：
 
@@ -467,7 +576,7 @@ sudo systemctl restart aionui-webui.service
 /Applications/AionUi.app/Contents/MacOS/AionUi --resetpass username
 ```
 
-#### Linux
+### 🐧 Linux
 
 打开 **终端**，运行：
 

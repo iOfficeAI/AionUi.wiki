@@ -25,7 +25,7 @@ Default access URL: `http://localhost:25808` (port may vary)
 
 ---
 
-#### Windows
+### 🪟 Windows
 
 **Open Command Prompt or PowerShell, and run:**
 
@@ -43,7 +43,7 @@ AionUi.exe --webui
 
 ---
 
-#### macOS
+### 🍎 macOS
 
 **Open Terminal, and run:**
 
@@ -61,7 +61,7 @@ open -a AionUi --args --webui
 
 ---
 
-#### Linux
+### 🐧 Linux
 
 **Open Terminal, and select the command based on your user type:**
 
@@ -116,59 +116,43 @@ Network Access (LAN):
 ```bash
 sudo AionUi --webui --remote --no-sandbox
 ```
-#### Android (Termux)
 
-> **Community Contribution**: Special thanks to [@Manamama](https://github.com/Manamama) for creating this guide! 
+---
+
+### 📱 Android (Termux)
+
+> **Community Contribution**: Special thanks to [@Manamama](https://github.com/Manamama) for creating this guide!  
 > **Original Tutorial**: [Running AionUi WebUI on Android via Termux + Proot Ubuntu](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd)  
 > **Related Issues**: [#217 - Android Support Discussion](https://github.com/iOfficeAI/AionUi/issues/217)
 
-**Important Note**: Electron desktop mode is **NOT supported** on Android. Use WebUI mode via Termux + Proot Linux environment.
+**Open Termux, and follow these steps:**
 
-**Prerequisites:**
-
-- **Termux** from [F-Droid](https://f-droid.org/en/packages/com.termux/) (Google Play version is outdated and NOT recommended)
-- **~5 GB free storage**
-- **Internet connection**
-- **Android 7.0+** (tested on Android 14)
-
-**Quick Setup Steps:**
+**Important**: 
+- Electron desktop mode is **NOT supported** on Android. Only WebUI mode works via Termux + Proot Linux environment.
+- Install Termux from [F-Droid](https://f-droid.org/en/packages/com.termux/) (Google Play version is outdated and NOT recommended).
+- Requirements: ~5 GB free storage, Internet connection, Android 7.0+ (tested on Android 14).
 
 **1. Install Termux and Proot:**
 
 ```bash
-Update package list
 pkg update -y
-
-Install proot-distro
 pkg install proot-distro -y
-
-Install Ubuntu rootfs
 proot-distro install ubuntu
-
-Login to Ubuntu environment
 proot-distro login ubuntu
 ```
 
 **2. Install System Dependencies:**
 
 ```bash
-Update Ubuntu package list
 apt update
-
-Install required dependencies
 apt install -y wget libgtk-3-0 libnss3 libasound2 libgbm1 libxshmfence1 ca-certificates
 ```
 
 **3. Download and Install AionUi:**
 
 ```bash
-Download ARM64 .deb package (check latest version at GitHub releases)
 wget https://github.com/iOfficeAI/AionUi/releases/download/v1.5.2/AionUi_1.5.2_arm64.deb
-
-Install the package
 apt install -y ./AionUi_*.deb
-
-Verify installation
 which AionUi
 ```
 
@@ -186,7 +170,13 @@ Network Access (LAN):
 AionUi --no-sandbox --webui --remote
 ```
 
-**Important**: The `--no-sandbox` flag is required in Termux/proot environments.
+**Note**: The `--no-sandbox` flag is required in Termux/proot environments.
+
+**One-liner Quick Start** (from Termux main shell):
+
+```bash
+proot-distro login ubuntu -- bash -c "AionUi --no-sandbox --webui --remote"
+```
 
 **5. Access the WebUI:**
 
@@ -196,11 +186,9 @@ Open your browser and navigate to:
 http://localhost:25808
 ```
 
-**One-liner Quick Start** (from Termux main shell):
+---
 
-```bash
-proot-distro login ubuntu -- bash -c "AionUi --no-sandbox --webui --remote"
-```
+**Additional Information:**
 
 **Expected Warnings (Safe to Ignore):**
 
