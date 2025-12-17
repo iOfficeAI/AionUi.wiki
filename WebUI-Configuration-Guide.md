@@ -121,7 +121,7 @@ sudo AionUi --webui --remote --no-sandbox
 
 ### 📱 Android (Termux)
 
-> **Community Contribution**: Special thanks to [@Manamama](https://github.com/Manamama) for creating this guide!  
+> **Community Contribution**: Special thanks to [@Manamama](https://github.com/Manamama) for creating this guide! 
 > **Original Tutorial**: [Running AionUi WebUI on Android via Termux + Proot Ubuntu](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd)  
 > **Related Issues**: [#217 - Android Support Discussion](https://github.com/iOfficeAI/AionUi/issues/217)
 

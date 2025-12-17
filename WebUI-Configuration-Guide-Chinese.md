@@ -19,6 +19,21 @@ WebUI 模式将 AionUi 转换为可通过浏览器访问的应用，允许您：
 
 ---
 
+## 📋 快速命令参考
+
+在开始之前，这里是各平台启动 WebUI 的常用命令：
+
+| 平台 | 本地访问 | 网络访问（局域网） |
+|------|---------|-------------------|
+| **Windows** | `AionUi.exe --webui` | `AionUi.exe --webui --remote` |
+| **macOS** | `/Applications/AionUi.app/Contents/MacOS/AionUi --webui` | `/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote` |
+| **Linux** | `AionUi --webui` | `AionUi --webui --remote` |
+| **Android** | `AionUi --no-sandbox --webui` | `AionUi --no-sandbox --webui --remote` |
+
+> **提示**：如果命令找不到，请使用完整路径（见下方各平台详细说明）。Linux root 用户和 Android 需要添加 `--no-sandbox` 参数。
+
+---
+
 ## 🚀 快速开始
 
 ### 第一步：启动 WebUI 模式
@@ -27,33 +42,29 @@ WebUI 模式将 AionUi 转换为可通过浏览器访问的应用，允许您：
 
 ### 🪟 Windows
 
-**打开命令提示符或 PowerShell，运行以下命令：**
-
-方式 1：使用完整路径
-
-```cmd
-"C:\Program Files\AionUi\AionUi.exe" --webui
-```
-
-方式 2：如果 AionUi 已添加到 PATH
+**打开命令提示符或 PowerShell，运行：**
 
 ```cmd
 AionUi.exe --webui
+```
+
+如果命令找不到，使用完整路径：
+
+```cmd
+"C:\Program Files\AionUi\AionUi.exe" --webui
 ```
 
 ---
 
 ### 🍎 macOS
 
-**打开终端，运行以下命令：**
-
-方式 1：使用完整路径
+**打开终端，运行：**
 
 ```bash
 /Applications/AionUi.app/Contents/MacOS/AionUi --webui
 ```
 
-方式 2：使用 open 命令
+或者使用 open 命令：
 
 ```bash
 open -a AionUi --args --webui
@@ -63,9 +74,9 @@ open -a AionUi --args --webui
 
 ### 🐧 Linux
 
-**打开终端，根据您的用户类型选择对应的命令：**
+**打开终端，运行：**
 
-桌面环境（非 root 用户）：
+**桌面环境（非 root 用户）：**
 
 本地访问：
 
@@ -79,43 +90,19 @@ AionUi --webui
 AionUi --webui --remote
 ```
 
-其他启动方式：
-
-使用系统路径：
-
-```bash
-AionUi --webui
-```
-
-使用完整路径：
-
-```bash
-/usr/bin/AionUi --webui
-```
-
-使用 AppImage：
-
-```bash
-./AionUi-*.AppImage --webui
-```
-
----
-
 **Root 用户：**
 
-如果使用 root 用户，需要在命令后添加 `--no-sandbox` 参数。
-
-本地访问：
+如果使用 root 用户，需要添加 `--no-sandbox` 参数：
 
 ```bash
 sudo AionUi --webui --no-sandbox
-```
-
-网络访问（局域网）：
-
-```bash
 sudo AionUi --webui --remote --no-sandbox
 ```
+
+**其他启动方式：**
+
+- 使用完整路径：`/usr/bin/AionUi --webui`
+- 使用 AppImage：`./AionUi-*.AppImage --webui`
 
 ---
 
@@ -291,37 +278,14 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 
 ### 启用远程访问
 
-要从网络中的其他设备访问 AionUi，请在启动命令中添加 `--remote` 标志：
+要从网络中的其他设备访问 AionUi，请在启动命令中添加 `--remote` 标志。
 
-### 🪟 Windows
+**各平台命令：**
 
-打开 **命令提示符** 或 **PowerShell**，运行：
-
-```cmd
-"C:\Program Files\AionUi\AionUi.exe" --webui --remote
-```
-
-### 🍎 macOS
-
-打开 **终端**，运行：
-
-```bash
-/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote
-```
-
-### 🐧 Linux
-
-打开 **终端**，运行：
-
-```bash
-AionUi --webui --remote
-```
-
-如果使用 root 用户：
-
-```bash
-sudo AionUi --webui --remote --no-sandbox
-```
+- **Windows**: `AionUi.exe --webui --remote`（或使用完整路径）
+- **macOS**: `/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote`
+- **Linux**: `AionUi --webui --remote`（root 用户需添加 `--no-sandbox`）
+- **Android**: `AionUi --no-sandbox --webui --remote`
 
 ### 查找您的 IP 地址
 
@@ -544,53 +508,13 @@ sudo systemctl restart aionui-webui.service
 
 如果您忘记管理员密码，可以在终端运行 `--resetpass` 命令：
 
-### 🪟 Windows
+**各平台命令：**
 
-打开 **命令提示符** 或 **PowerShell**，运行：
+- **Windows**: `AionUi.exe --resetpass`（或 `AionUi.exe --resetpass username` 指定用户）
+- **macOS**: `/Applications/AionUi.app/Contents/MacOS/AionUi --resetpass`（或指定用户）
+- **Linux**: `AionUi --resetpass`（或 `AionUi --resetpass username` 指定用户）
 
-**重置 admin 密码：**
-
-```cmd
-"C:\Program Files\AionUi\AionUi.exe" --resetpass
-```
-
-**或指定用户：**
-
-```cmd
-"C:\Program Files\AionUi\AionUi.exe" --resetpass username
-```
-
-### 🍎 macOS
-
-打开 **终端**，运行：
-
-**重置 admin 密码：**
-
-```bash
-/Applications/AionUi.app/Contents/MacOS/AionUi --resetpass
-```
-
-**或指定用户：**
-
-```bash
-/Applications/AionUi.app/Contents/MacOS/AionUi --resetpass username
-```
-
-### 🐧 Linux
-
-打开 **终端**，运行：
-
-**重置 admin 密码：**
-
-```bash
-AionUi --resetpass
-```
-
-**或指定用户：**
-
-```bash
-AionUi --resetpass username
-```
+> **提示**：如果命令找不到，请使用完整路径（参考上方"快速开始"部分的路径）。
 
 **运行 `--resetpass` 时会发生什么：**
 
