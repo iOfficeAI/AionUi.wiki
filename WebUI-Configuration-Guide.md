@@ -4,21 +4,50 @@ This guide covers how to configure and use AionUi in WebUI mode, enabling browse
 
 **[English](WebUI-Configuration-Guide)** | [简体中文](WebUI-Configuration-Guide-Chinese)
 
-## 🎯 What is WebUI Mode?
+## 🎯 WebUI Mode Overview
 
-WebUI mode transforms AionUi into a web-accessible application, allowing you to:
+WebUI mode allows you to access AionUi through a browser, supporting any browser, remote access, secure login, and server deployment.
 
-- **Access from Any Browser**: Use AionUi from Chrome, Firefox, Safari, Edge, or any modern browser
-- **Remote Control Your AI Assistant**: Access AionUi from any device on your network! Whether you're on your phone, tablet, or another computer, just open a web browser and connect to your AionUi instance running on your main machine
-- **Secure Login Required**: Your AI conversations and data are protected with user authentication. You'll need to create a login account and password to access WebUI mode, ensuring only authorized users can use your AI assistant
-- **Works on Servers Too**: Perfect for running AionUi on Linux servers without a desktop environment. Your AI assistant can now run 24/7 on your server and you can access it remotely from anywhere
-- **Smart Network Detection**: The system automatically detects and displays the best network address for you to connect. On servers, it shows your public IP; on local machines, it shows your local network address
-- **Your Data Stays Safe**: All your conversations, settings, and configurations are securely stored locally using SQLite database. Your data never leaves your machine unless you choose to share it
+**Configuration Process (4 Steps):**
 
-Default access URL: `http://localhost:25808` (port may vary)
+1. **Start WebUI** → Select platform, run startup command
+2. **First Login** → Open `http://localhost:25808` in browser, create account
+3. **Remote Access** (optional) → Use `--remote` for same network, Tailscale for cross-network
+4. **Server Deployment** (optional) → macOS uses LaunchAgent, Linux uses systemd
+
+**Usage Scenarios:**
+- 🏠 **Local Use Only**: Step 1 → Step 2
+- 📱 **LAN Access**: Step 1 → Step 2 → Step 3 (same network)
+- 🌐 **Cross-Network Access**: Step 1 → Step 2 → Step 3 (Tailscale)
+- 🖥️ **Server Deployment**: Step 1 → Step 2 → Step 4
 
 ---
 
+<a id="commands"></a>
+## 📋 Quick Command Reference
+
+Before starting, here are the common commands for starting WebUI on each platform:
+
+| Platform | Local Access | Network Access (LAN) |
+|:---:|:---:|:---:|
+| **Windows** | `AionUi.exe --webui` | `AionUi.exe --webui --remote` |
+| **macOS** | `/Applications/AionUi.app/Contents/MacOS/AionUi --webui` | `/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote` |
+| **Linux** | `AionUi --webui` | `AionUi --webui --remote` |
+| **Android** | `AionUi --no-sandbox --webui` | `AionUi --no-sandbox --webui --remote` |
+
+> **Tip**: If the command is not found, use the full path (see detailed instructions below for each platform). Linux root users and Android need to add the `--no-sandbox` parameter.
+
+---
+
+## 📑 Quick Navigation
+
+| [📋 Command Reference](#commands) | [🚀 Quick Start](#quick-start) | [🔐 Authentication](#auth) | [🔐 Tailscale](#tailscale) | [🌍 Remote Access](#remote) |
+|:---:|:---:|:---:|:---:|:---:|
+| [🖥️ Server Deployment](#server) | [🔑 Password Management](#password) | [🛠️ Troubleshooting](#troubleshooting) | [📝 CLI Options](#cli) | [💡 Best Practices](#best-practices) |
+
+---
+
+<a id="quick-start"></a>
 ## 🚀 Quick Start
 
 ### Step 1: Start WebUI Mode
@@ -47,16 +76,8 @@ AionUi.exe --webui
 
 **Open Terminal, and run:**
 
-Method 1: Using full path
-
 ```bash
 /Applications/AionUi.app/Contents/MacOS/AionUi --webui
-```
-
-Method 2: Using open command
-
-```bash
-open -a AionUi --args --webui
 ```
 
 ---
@@ -119,20 +140,21 @@ sudo AionUi --webui --remote --no-sandbox
 
 ---
 
-### 📱 Android (Termux)
+<details>
+<summary><strong>📱 Android (Termux)</strong></summary>
 
-> **Community Contribution**: Special thanks to [@Manamama](https://github.com/Manamama) for creating this guide! 
+> **Community Contribution**: Special thanks to [@Manamama](https://github.com/Manamama) for creating this guide!  
 > **Original Tutorial**: [Running AionUi WebUI on Android via Termux + Proot Ubuntu](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd)  
 > **Related Issues**: [#217 - Android Support Discussion](https://github.com/iOfficeAI/AionUi/issues/217)
 
-**Open Termux, and follow these steps:**
+> ⚠️ **Important**: 
+> - Electron desktop mode is **NOT supported** on Android, only WebUI mode works
+> - Install Termux from [F-Droid](https://f-droid.org/en/packages/com.termux/) (Google Play version is outdated)
+> - Requirements: ~5 GB free storage, Internet connection, Android 7.0+
 
-**Important**: 
-- Electron desktop mode is **NOT supported** on Android. Only WebUI mode works via Termux + Proot Linux environment.
-- Install Termux from [F-Droid](https://f-droid.org/en/packages/com.termux/) (Google Play version is outdated and NOT recommended).
-- Requirements: ~5 GB free storage, Internet connection, Android 7.0+ (tested on Android 14).
+**Step 1: Install Termux and Proot**
 
-**1. Install Termux and Proot:**
+Open Termux and execute:
 
 ```bash
 pkg update -y
@@ -141,14 +163,14 @@ proot-distro install ubuntu
 proot-distro login ubuntu
 ```
 
-**2. Install System Dependencies:**
+**Step 2: Install System Dependencies**
 
 ```bash
 apt update
 apt install -y wget libgtk-3-0 libnss3 libasound2 libgbm1 libxshmfence1 ca-certificates
 ```
 
-**3. Download and Install AionUi:**
+**Step 3: Download and Install AionUi**
 
 ```bash
 wget https://github.com/iOfficeAI/AionUi/releases/download/v1.5.2/AionUi_1.5.2_arm64.deb
@@ -156,43 +178,24 @@ apt install -y ./AionUi_*.deb
 which AionUi
 ```
 
-**4. Launch AionUi:**
+**Step 4: Launch AionUi**
 
-Local Access:
+- **Local Access**: `AionUi --no-sandbox --webui`
+- **Network Access**: `AionUi --no-sandbox --webui --remote`
 
-```bash
-AionUi --no-sandbox --webui
-```
+> 💡 **Quick Start** (from Termux main shell):
+> ```bash
+> proot-distro login ubuntu -- bash -c "AionUi --no-sandbox --webui --remote"
+> ```
 
-Network Access (LAN):
+**Step 5: Access WebUI**
 
-```bash
-AionUi --no-sandbox --webui --remote
-```
+Open `http://localhost:25808` in your browser
 
-**Note**: The `--no-sandbox` flag is required in Termux/proot environments.
-
-**One-liner Quick Start** (from Termux main shell):
-
-```bash
-proot-distro login ubuntu -- bash -c "AionUi --no-sandbox --webui --remote"
-```
-
-**5. Access the WebUI:**
-
-Open your browser and navigate to:
-
-```
-http://localhost:25808
-```
-
----
-
-**Additional Information:**
+<details>
+<summary><strong>📋 Additional Information</strong></summary>
 
 **Expected Warnings (Safe to Ignore):**
-
-You may see these warnings - they are normal and don't affect WebUI functionality:
 
 ```
 [WARNING] Could not connect to session bus...
@@ -204,27 +207,24 @@ These errors are related to D-Bus and X server, which are not needed for WebUI m
 
 **Performance Tips:**
 
-1. **Use lightweight browsers** - Chrome or Firefox Focus recommended
-2. **Close background apps** - Free up RAM for better performance
-3. **Use WiFi** - More stable than mobile data for remote access
-4. **Keep device charged** - Running AionUi consumes battery
-
-**Tested Environment:**
-
-- **Device**: Android 14
-- **Termux Version**: 0.118.0
-- **AionUi Version**: 1.5.2
-- **Proot-distro**: Ubuntu (latest)
+- Use lightweight browsers (Chrome or Firefox Focus)
+- Close background apps to free RAM
+- Use WiFi instead of mobile data
+- Keep device charged
 
 **Troubleshooting:**
 
-- **Port Already in Use**: Add `--port 8080` flag to use a different port
-- **Permission Denied**: Run `chmod +x /opt/AionUi/aionui`
-- **Out of Memory**: Close other apps to free RAM
-- **Cannot Access from Browser**: Check if AionUi is running and try clearing browser cache
+- **Port in use**: Add `--port 8080` flag
+- **Permission denied**: Run `chmod +x /opt/AionUi/aionui`
+- **Out of memory**: Close other apps
+- **Cannot access**: Check if AionUi is running, clear browser cache
 
 **Need Help?**  
 Check the [full detailed tutorial](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd) or report issues at [GitHub Issue #217](https://github.com/iOfficeAI/AionUi/issues/217)
+
+</details>
+
+</details>
 
 ---
 
@@ -244,6 +244,8 @@ Simply open this URL in your browser. The application will automatically open yo
 
 On first launch, you'll see your initial credentials:
 
+<img src="assets/Images/webui-account.png" alt="First login credentials display" width="600" />
+
 ```
 ========================================
   ✅ Default admin user created!
@@ -261,6 +263,7 @@ On first launch, you'll see your initial credentials:
 
 ---
 
+<a id="auth"></a>
 ## 🔐 Authentication Setup
 
 ### Default Credentials
@@ -287,102 +290,59 @@ You can add more users through the WebUI:
 
 ---
 
-## 🌍 Remote Access Configuration
+<a id="tailscale"></a>
+## 🔐 Using Tailscale for Cross-Network Access (Recommended)
 
-### Enable Remote Access
+> **Use Case**: Access from different networks (e.g., office computer accessing home server, or mobile data access)
 
-To access AionUi from other devices on your network, add the `--remote` flag to your launch command:
+Using Tailscale allows cross-network access without router configuration or public IP:
 
-#### Windows
-
-Open **Command Prompt** or **PowerShell**, and run:
-
-```cmd
-"C:\Program Files\AionUi\AionUi.exe" --webui --remote
-```
-
-#### macOS
-
-Open **Terminal**, and run:
-
-```bash
-/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote
-```
-
-#### Linux
-
-Open **Terminal**, and run:
-
-```bash
-AionUi --webui --remote
-```
-
-If using root user:
-
-```bash
-sudo AionUi --webui --remote --no-sandbox
-```
-
-### Finding Your IP Address
-
-When remote mode is enabled, AionUi will display both local and network access URLs:
-
-```
-🚀 Local access / 本地访问: http://localhost:25808
-🚀 Network access / 网络访问: http://192.168.1.100:25808
-```
-
-#### Find Your IP Address
-
-**Windows:**
-
-```cmd
-ipconfig
-```
-
-Look for "IPv4 Address" under your active network adapter.
-
-**macOS/Linux:**
-
-```bash
-ifconfig
-# or
-ip addr show
-```
-
-Look for `inet` address (e.g., `192.168.1.100`).
-
-### Access from Other Devices
-
-Once remote mode is enabled, you can access AionUi from any device on your local network:
-
-1. Note your server's IP address and port
-2. On your phone, tablet, or another computer, open a browser
-3. Navigate to `http://YOUR_IP_ADDRESS:25808`
-4. Log in with your credentials
-
-### Security Considerations
-
-⚠️ **Important**: Remote mode allows network access. Consider the following:
-
-- **Use on Trusted Networks**: Only enable remote mode on networks you trust
-- **Firewall Rules**: Set up firewall rules if needed
-- **VPN Access**: For external access, use a VPN to your network
+1. Install Tailscale on both server and client devices
+2. Log in with the same Tailscale account
+3. Access using Tailscale's virtual IP (typically `100.x.x.x:25808`)
 
 ---
 
+<a id="remote"></a>
+## 🌍 Remote Access Configuration
+
+> **Use Case**: Access from devices on the same WiFi/LAN (e.g., phone and computer on the same WiFi)
+
+### Step 1: Enable Remote Access
+
+Add the `--remote` flag to your startup command:
+
+- **Windows**: `AionUi.exe --webui --remote`
+- **macOS**: `/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote`
+- **Linux**: `AionUi --webui --remote` (root users need to add `--no-sandbox`)
+- **Android**: `AionUi --no-sandbox --webui --remote`
+
+### Step 2: Get Access Address
+
+After starting, AionUi will display the network access address:
+
+```
+🚀 Network access / 网络访问: http://192.168.1.100:25808
+```
+
+> 💡 **Tip**: If not displayed, Windows users run `ipconfig`, macOS/Linux users run `ifconfig` to check IP address.
+
+### Step 3: Access from Other Devices
+
+Open the displayed address in a browser on other devices (phone, tablet, etc.) and log in with your credentials.
+
+⚠️ **Note**: Only use remote mode on trusted networks.
+
+---
+
+<a id="server"></a>
 ## 🖥️ Server Deployment
 
-AionUi WebUI is perfect for 24/7 operation on servers, especially on Linux servers without a desktop environment. You can access your AI assistant from anywhere through a web browser.
+> **Use Case**: Run 24/7 on servers with remote access and auto-restart support
 
-### Why Deploy on a Server?
+### 🍎 macOS - LaunchAgent Background Running
 
-- **24/7 Continuous Operation**: No need to keep your local machine running
-- **Remote Access**: Access your AI assistant from any device
-- **Resource Sharing**: Server can be shared with your team
-- **Automated Management**: System automatically restarts to keep the service stable
-
-### macOS - Using LaunchAgent for Background Running
+**Step 1: Create Configuration File**
 
 Create `~/Library/LaunchAgents/com.aionui.webui.plist`:
 
@@ -407,26 +367,22 @@ Create `~/Library/LaunchAgents/com.aionui.webui.plist`:
 </plist>
 ```
 
-Load and start the service:
+**Step 2: Start Service**
 
 ```bash
 launchctl load ~/Library/LaunchAgents/com.aionui.webui.plist
 launchctl start com.aionui.webui
 ```
 
-#### Linux - Using systemd (Recommended)
+### 🐧 Linux - systemd (Recommended)
 
-This is the recommended method for Linux server deployment.
-
-**1. Create Service Configuration File:**
-
-Use a text editor to create the service file:
+**Step 1: Create Service File**
 
 ```bash
 sudo nano /etc/systemd/system/aionui-webui.service
 ```
 
-**2. Add the Following Configuration:**
+**Step 2: Add Configuration**
 
 ```ini
 [Unit]
@@ -445,104 +401,43 @@ RestartSec=10
 WantedBy=multi-user.target
 ```
 
-**Important**: Replace `YOUR_USERNAME` with your actual username, and `/usr/bin/AionUi` with the actual installation path of AionUi.
+> 💡 **Tip**: Replace `YOUR_USERNAME` and `/usr/bin/AionUi` with actual values.
 
-**3. Enable and Start the Service:**
+**Step 3: Enable and Start**
 
 ```bash
-# Reload systemd configuration
 sudo systemctl daemon-reload
-
-# Enable auto-start on boot
 sudo systemctl enable aionui-webui.service
-
-# Start the service
 sudo systemctl start aionui-webui.service
-
-# Check service status
 sudo systemctl status aionui-webui.service
 ```
 
-**4. Manage the Service:**
+**Common Management Commands:**
 
-View logs:
+- View logs: `sudo journalctl -u aionui-webui.service -f`
+- Restart service: `sudo systemctl restart aionui-webui.service`
+- Stop service: `sudo systemctl stop aionui-webui.service`
 
-```bash
-sudo journalctl -u aionui-webui.service -f
-```
+**Step 4: Get Access Address**
 
-Stop the service:
-
-```bash
-sudo systemctl stop aionui-webui.service
-```
-
-Restart the service:
-
-```bash
-sudo systemctl restart aionui-webui.service
-```
-
-Disable auto-start:
-
-```bash
-sudo systemctl disable aionui-webui.service
-```
-
-**5. Find Access Address:**
-
-After the service starts, the terminal will display the access address. You can also check through logs:
+Check the access address in logs, or run:
 
 ```bash
 sudo journalctl -u aionui-webui.service | grep "WebUI"
 ```
 
-You should see output like:
-
-```
-🚀 Local access / 本地访问: http://localhost:25808
-🚀 Network access / 网络访问: http://YOUR_SERVER_IP:25808
-```
-
-Use the network access address to access your AI assistant from other devices.
-
-### Custom Port Configuration (systemd method)
-
-By default, AionUi uses port 25808. If port 25808 is already in use on your server, you can change it to another port.
-
-Edit the service file:
-
-```bash
-sudo nano /etc/systemd/system/aionui-webui.service
-```
-
-Add environment variable before `ExecStart`:
-
-```ini
-[Service]
-Type=simple
-User=YOUR_USERNAME
-WorkingDirectory=/home/YOUR_USERNAME
-Environment="AIONUI_PORT=8080"
-ExecStart=/usr/bin/AionUi --webui --remote
-Restart=on-failure
-RestartSec=10
-```
-
-Restart the service:
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl restart aionui-webui.service
-```
+> 💡 **Custom Port**: Add `Environment="AIONUI_PORT=8080"` in `[Service]`, then restart the service.
 
 ---
 
+<a id="password"></a>
 ## 🔑 Password Management
 
 ### Reset Admin Password
 
-If you forget your admin password, run the `--resetpass` command in terminal:
+> 💡 **Tip**: Currently, WebUI does not support custom password changes in the interface. To change your password, use the `--resetpass` command to reset it to a new random password.
+
+If you forget your admin password or need to change it, run the `--resetpass` command in terminal:
 
 #### Windows
 
@@ -610,6 +505,7 @@ AionUi --resetpass username
 
 ---
 
+<a id="troubleshooting"></a>
 ## 🛠️ Troubleshooting
 
 ### Port Already in Use
@@ -685,6 +581,7 @@ AionUi --webui 2>&1 | tee aionui.log
 
 ---
 
+<a id="cli"></a>
 ## 📝 Command Line Options Summary
 
 | Option             | Description                           |
@@ -696,6 +593,7 @@ AionUi --webui 2>&1 | tee aionui.log
 
 ---
 
+<a id="best-practices"></a>
 ## 💡 Best Practices
 
 ### For Development

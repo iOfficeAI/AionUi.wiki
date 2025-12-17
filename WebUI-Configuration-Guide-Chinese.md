@@ -4,21 +4,28 @@
 
 [English](WebUI-Configuration-Guide) | **[简体中文](WebUI-Configuration-Guide-Chinese)**
 
-## 🎯 什么是 WebUI 模式？
+---
 
-WebUI 模式将 AionUi 转换为可通过浏览器访问的应用，允许您：
+## 🎯 WebUI 模式简介
 
-- **任意浏览器访问**：通过 Chrome、Firefox、Safari、Edge 或任何现代浏览器使用 AionUi
-- **远程控制您的 AI 助手**：从网络中的任何设备访问 AionUi！无论您是在手机上、平板电脑上，还是另一台电脑上，只需打开浏览器即可连接到在主机上运行的 AionUi 实例
-- **需要安全登录**：您的 AI 对话和数据受到用户认证保护。您需要创建登录账号和密码才能访问 WebUI 模式，确保只有授权用户可以使用您的 AI 助手
-- **也适用于服务器**：非常适合在 Linux 服务器上无桌面环境运行 AionUi。您的 AI 助手现在可以在服务器上 24/7 运行，您可以从任何地方远程访问它
-- **智能网络检测**：系统自动检测并显示最佳网络地址供您连接。在服务器上，它显示您的公网 IP；在本地机器上，它显示您的局域网地址
-- **数据安全存储**：所有对话、设置和配置都安全地存储在本地 SQLite 数据库中。您的数据永远不会离开您的机器，除非您选择共享它
+WebUI 模式让您通过浏览器访问 AionUi，支持任意浏览器、远程访问、安全登录和服务器部署。
 
-默认访问地址：`http://localhost:25808`（端口可能不同）
+**配置流程（4 步）：**
+
+1. **启动 WebUI** → 选择平台，运行启动命令
+2. **首次登录** → 浏览器打开 `http://localhost:25808`，创建账号
+3. **远程访问**（可选）→ 同一网络用 `--remote`，跨网络用 Tailscale
+4. **服务器部署**（可选）→ macOS 用 LaunchAgent，Linux 用 systemd
+
+**使用场景：**
+- 🏠 **仅本地使用**：步骤 1 → 步骤 2
+- 📱 **局域网访问**：步骤 1 → 步骤 2 → 步骤 3（同一网络）
+- 🌐 **跨网络访问**：步骤 1 → 步骤 2 → 步骤 3（Tailscale）
+- 🖥️ **服务器部署**：步骤 1 → 步骤 2 → 步骤 4
 
 ---
 
+<a id="commands"></a>
 ## 📋 快速命令参考
 
 在开始之前，这里是各平台启动 WebUI 的常用命令：
@@ -34,6 +41,15 @@ WebUI 模式将 AionUi 转换为可通过浏览器访问的应用，允许您：
 
 ---
 
+## 📑 快速导航
+
+| [📋 命令参考](#commands) | [🚀 快速开始](#quick-start) | [🔐 认证设置](#auth) | [🔐 Tailscale](#tailscale) | [🌍 远程访问](#remote) |
+|:---:|:---:|:---:|:---:|:---:|
+| [🖥️ 服务器部署](#server) | [🔑 密码管理](#password) | [🛠️ 故障排除](#troubleshooting) | [📝 命令行选项](#cli) | [💡 最佳实践](#best-practices) |
+
+---
+
+<a id="quick-start"></a>
 ## 🚀 快速开始
 
 ### 第一步：启动 WebUI 模式
@@ -62,12 +78,6 @@ AionUi.exe --webui
 
 ```bash
 /Applications/AionUi.app/Contents/MacOS/AionUi --webui
-```
-
-或者使用 open 命令：
-
-```bash
-open -a AionUi --args --webui
 ```
 
 ---
@@ -106,20 +116,21 @@ sudo AionUi --webui --remote --no-sandbox
 
 ---
 
-### 📱 Android (Termux)
+<details>
+<summary><strong>📱 Android (Termux)</strong></summary>
 
 > **社区贡献**：特别感谢 [@Manamama](https://github.com/Manamama) 创建本指南！  
 > **原始教程**：[通过 Termux + Proot Ubuntu 在 Android 上运行 AionUi WebUI](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd)  
 > **相关问题**：[#217 - Android 支持讨论](https://github.com/iOfficeAI/AionUi/issues/217)
 
-**打开 Termux，按照以下步骤操作：**
+> ⚠️ **重要提示**： 
+> - Electron 桌面模式在 Android 上**不支持**，仅支持 WebUI 模式
+> - 从 [F-Droid](https://f-droid.org/en/packages/com.termux/) 安装 Termux（Google Play 版本已过时）
+> - 要求：约 5 GB 可用存储空间，网络连接，Android 7.0+
 
-**重要提示**： 
-- Electron 桌面模式在 Android 上**不支持**。只能通过 Termux + Proot Linux 环境使用 WebUI 模式。
-- 从 [F-Droid](https://f-droid.org/en/packages/com.termux/) 安装 Termux（Google Play 版本已过时，不推荐）。
-- 要求：约 5 GB 可用存储空间，网络连接，Android 7.0+（已在 Android 14 测试）。
+**步骤 1：安装 Termux 和 Proot**
 
-**1. 安装 Termux 和 Proot：**
+打开 Termux，执行：
 
 ```bash
 pkg update -y
@@ -128,14 +139,14 @@ proot-distro install ubuntu
 proot-distro login ubuntu
 ```
 
-**2. 安装系统依赖：**
+**步骤 2：安装系统依赖**
 
 ```bash
 apt update
 apt install -y wget libgtk-3-0 libnss3 libasound2 libgbm1 libxshmfence1 ca-certificates
 ```
 
-**3. 下载并安装 AionUi：**
+**步骤 3：下载并安装 AionUi**
 
 ```bash
 wget https://github.com/iOfficeAI/AionUi/releases/download/v1.5.2/AionUi_1.5.2_arm64.deb
@@ -143,43 +154,24 @@ apt install -y ./AionUi_*.deb
 which AionUi
 ```
 
-**4. 启动 AionUi：**
+**步骤 4：启动 AionUi**
 
-本地访问：
+- **本地访问**：`AionUi --no-sandbox --webui`
+- **网络访问**：`AionUi --no-sandbox --webui --remote`
 
-```bash
-AionUi --no-sandbox --webui
-```
+> 💡 **快速启动**（从 Termux 主 shell）：
+> ```bash
+> proot-distro login ubuntu -- bash -c "AionUi --no-sandbox --webui --remote"
+> ```
 
-网络访问（局域网）：
+**步骤 5：访问 WebUI**
 
-```bash
-AionUi --no-sandbox --webui --remote
-```
+在浏览器中打开 `http://localhost:25808`
 
-**注意**：在 Termux/proot 环境中必须使用 `--no-sandbox` 标志。
-
-**一行命令快速启动**（从 Termux 主 shell）：
-
-```bash
-proot-distro login ubuntu -- bash -c "AionUi --no-sandbox --webui --remote"
-```
-
-**5. 访问 WebUI：**
-
-打开浏览器并导航到：
-
-```
-http://localhost:25808
-```
-
----
-
-**附加信息：**
+<details>
+<summary><strong>📋 附加信息</strong></summary>
 
 **预期警告（可安全忽略）：**
-
-您可能会看到这些警告 - 这是正常的，不会影响 WebUI 功能：
 
 ```
 [WARNING] Could not connect to session bus...
@@ -191,27 +183,24 @@ http://localhost:25808
 
 **性能提示：**
 
-1. **使用轻量级浏览器** - 推荐 Chrome 或 Firefox Focus
-2. **关闭后台应用** - 释放 RAM 以获得更好的性能
-3. **使用 WiFi** - 比移动数据更稳定，适合远程访问
-4. **保持设备充电** - 运行 AionUi 会消耗电量
-
-**测试环境：**
-
-- **设备**：Android 14
-- **Termux 版本**：0.118.0
-- **AionUi 版本**：1.5.2
-- **Proot-distro**：Ubuntu（最新版）
+- 使用轻量级浏览器（Chrome 或 Firefox Focus）
+- 关闭后台应用释放 RAM
+- 使用 WiFi 而非移动数据
+- 保持设备充电
 
 **故障排除：**
 
-- **端口已被占用**：添加 `--port 8080` 标志使用不同端口
+- **端口被占用**：添加 `--port 8080` 标志
 - **权限被拒绝**：运行 `chmod +x /opt/AionUi/aionui`
-- **内存不足**：关闭其他应用以释放 RAM
-- **无法从浏览器访问**：检查 AionUi 是否正在运行，尝试清除浏览器缓存
+- **内存不足**：关闭其他应用
+- **无法访问**：检查 AionUi 是否运行，清除浏览器缓存
 
 **需要帮助？**  
 查看[完整详细教程](https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd)或在 [GitHub Issue #217](https://github.com/iOfficeAI/AionUi/issues/217) 报告问题
+
+</details>
+
+</details>
 
 ---
 
@@ -231,6 +220,8 @@ http://localhost:25808
 
 首次启动时，您会看到初始凭证：
 
+<img src="assets/Images/webui-account.png" alt="首次登录凭证显示" width="600" />
+
 ```
 ========================================
   ✅ Default admin user created!
@@ -248,6 +239,7 @@ http://localhost:25808
 
 ---
 
+<a id="auth"></a>
 ## 🔐 认证设置
 
 ### 默认凭证
@@ -274,79 +266,59 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 
 ---
 
+<a id="tailscale"></a>
+## 🔐 使用 Tailscale 跨网络访问（推荐）
+
+> **适用场景**：不在同一网络也能访问（如：公司电脑访问家里服务器，或手机用流量访问）
+
+使用 Tailscale 可以跨网络访问，无需配置路由器或公网 IP：
+
+1. 在服务器和客户端设备安装 Tailscale
+2. 登录同一 Tailscale 账号
+3. 使用 Tailscale 分配的虚拟 IP（通常是 `100.x.x.x:25808`）访问
+
+---
+
+<a id="remote"></a>
 ## 🌍 远程访问配置
 
-### 启用远程访问
+> **适用场景**：同一 WiFi/局域网内的设备访问（如：手机和电脑连同一个 WiFi）
 
-要从网络中的其他设备访问 AionUi，请在启动命令中添加 `--remote` 标志。
+### 步骤 1：启用远程访问
 
-**各平台命令：**
+在启动命令中添加 `--remote` 标志：
 
-- **Windows**: `AionUi.exe --webui --remote`（或使用完整路径）
+- **Windows**: `AionUi.exe --webui --remote`
 - **macOS**: `/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote`
 - **Linux**: `AionUi --webui --remote`（root 用户需添加 `--no-sandbox`）
 - **Android**: `AionUi --no-sandbox --webui --remote`
 
-### 查找您的 IP 地址
+### 步骤 2：获取访问地址
 
-启用远程模式后，AionUi 将显示本地和网络访问 URL：
+启动后，AionUi 会显示网络访问地址：
 
 ```
-🚀 Local access / 本地访问: http://localhost:25808
 🚀 Network access / 网络访问: http://192.168.1.100:25808
 ```
 
-#### 查找您的 IP 地址
+> 💡 **提示**：如果未显示，Windows 运行 `ipconfig`，macOS/Linux 运行 `ifconfig` 查看 IP 地址。
 
-**Windows:**
+### 步骤 3：从其他设备访问
 
-```cmd
-ipconfig
-```
+在其他设备（手机、平板等）的浏览器中打开显示的地址，使用您的凭证登录即可。
 
-在活动网络适配器下查找 "IPv4 Address"。
-
-**macOS/Linux:**
-
-```bash
-ifconfig
-# 或
-ip addr show
-```
-
-查找 `inet` 地址（例如 `192.168.1.100`）。
-
-### 从其他设备访问
-
-启用远程模式后，您可以从本地网络中的任何设备访问 AionUi：
-
-1. 记下服务器的 IP 地址和端口
-2. 在手机、平板电脑或另一台电脑上，打开浏览器
-3. 导航到 `http://您的IP地址:25808`
-4. 使用您的凭证登录
-
-### 安全考虑
-
-⚠️ **重要**：远程模式允许网络访问。请考虑以下事项：
-
-- **在受信任的网络上使用**：仅在您信任的网络上启用远程模式
-- **防火墙规则**：根据需要设置防火墙规则
-- **VPN 访问**：对于外部访问，使用 VPN 连接到您的网络
+⚠️ **注意**：仅在受信任的网络上使用远程模式。
 
 ---
 
+<a id="server"></a>
 ## 🖥️ 服务器部署
 
-AionUi WebUI 非常适合在服务器上 24/7 运行，特别适合 Linux 服务器无桌面环境的场景。您可以从任何地方通过浏览器访问您的 AI 助手。
+> **适用场景**：在服务器上 24/7 运行，支持远程访问和自动重启
 
-### 为什么使用服务器部署？
+### 🍎 macOS - LaunchAgent 后台运行
 
-- **24/7 持续运行**：无需本地机器保持开启
-- **远程访问**：从任何设备访问您的 AI 助手
-- **节省资源**：服务器可共享给团队使用
-- **自动化管理**：系统自动重启，保持服务稳定
-
-### macOS - 使用 LaunchAgent 后台运行
+**步骤 1：创建配置文件**
 
 创建 `~/Library/LaunchAgents/com.aionui.webui.plist`：
 
@@ -371,26 +343,22 @@ AionUi WebUI 非常适合在服务器上 24/7 运行，特别适合 Linux 服务
 </plist>
 ```
 
-加载并启动服务：
+**步骤 2：启动服务**
 
 ```bash
 launchctl load ~/Library/LaunchAgents/com.aionui.webui.plist
 launchctl start com.aionui.webui
 ```
 
-### 🐧 Linux - 使用 systemd（推荐）
+### 🐧 Linux - systemd（推荐）
 
-这是 Linux 服务器部署的推荐方式。
-
-#### 1. 创建服务配置文件
-
-使用文本编辑器创建服务文件：
+**步骤 1：创建服务文件**
 
 ```bash
 sudo nano /etc/systemd/system/aionui-webui.service
 ```
 
-#### 2. 添加以下配置内容
+**步骤 2：添加配置**
 
 ```ini
 [Unit]
@@ -409,104 +377,43 @@ RestartSec=10
 WantedBy=multi-user.target
 ```
 
-**重要**：请将 `YOUR_USERNAME` 替换为您的实际用户名，将 `/usr/bin/AionUi` 替换为 AionUi 的实际安装路径。
+> 💡 **提示**：将 `YOUR_USERNAME` 和 `/usr/bin/AionUi` 替换为实际值。
 
-#### 3. 启用并启动服务
+**步骤 3：启用并启动**
 
 ```bash
-# 重新加载 systemd 配置
 sudo systemctl daemon-reload
-
-# 设置开机自启
 sudo systemctl enable aionui-webui.service
-
-# 启动服务
 sudo systemctl start aionui-webui.service
-
-# 检查服务状态
 sudo systemctl status aionui-webui.service
 ```
 
-#### 4. 管理服务
+**常用管理命令：**
 
-**查看日志：**
+- 查看日志：`sudo journalctl -u aionui-webui.service -f`
+- 重启服务：`sudo systemctl restart aionui-webui.service`
+- 停止服务：`sudo systemctl stop aionui-webui.service`
 
-```bash
-sudo journalctl -u aionui-webui.service -f
-```
+**步骤 4：获取访问地址**
 
-**停止服务：**
-
-```bash
-sudo systemctl stop aionui-webui.service
-```
-
-**重启服务：**
-
-```bash
-sudo systemctl restart aionui-webui.service
-```
-
-**禁用开机自启：**
-
-```bash
-sudo systemctl disable aionui-webui.service
-```
-
-#### 5. 查找访问地址
-
-服务启动后，终端会显示访问地址。您也可以通过日志查看：
+查看日志中的访问地址，或运行：
 
 ```bash
 sudo journalctl -u aionui-webui.service | grep "WebUI"
 ```
 
-您应该会看到类似这样的输出：
-
-```
-🚀 Local access / 本地访问: http://localhost:25808
-🚀 Network access / 网络访问: http://YOUR_SERVER_IP:25808
-```
-
-使用网络访问地址即可从其他设备访问您的 AI 助手。
-
-### 自定义端口配置（systemd 方式）
-
-如果服务器上 25808 端口已被占用，可以修改为其他端口。
-
-编辑服务文件：
-
-```bash
-sudo nano /etc/systemd/system/aionui-webui.service
-```
-
-在 `ExecStart` 前添加环境变量：
-
-```ini
-[Service]
-Type=simple
-User=YOUR_USERNAME
-WorkingDirectory=/home/YOUR_USERNAME
-Environment="AIONUI_PORT=8080"
-ExecStart=/usr/bin/AionUi --webui --remote
-Restart=on-failure
-RestartSec=10
-```
-
-重启服务：
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl restart aionui-webui.service
-```
+> 💡 **自定义端口**：在 `[Service]` 中添加 `Environment="AIONUI_PORT=8080"`，然后重启服务。
 
 ---
 
+<a id="password"></a>
 ## 🔑 密码管理
 
 ### 重置管理员密码
 
-如果您忘记管理员密码，可以在终端运行 `--resetpass` 命令：
+> 💡 **提示**：目前 WebUI 暂不支持在界面中自定义修改密码。如需修改密码，请使用 `--resetpass` 命令重置为新的随机密码。
+
+如果您忘记管理员密码或需要修改密码，可以在终端运行 `--resetpass` 命令：
 
 **各平台命令：**
 
@@ -534,6 +441,7 @@ sudo systemctl restart aionui-webui.service
 
 ---
 
+<a id="troubleshooting"></a>
 ## 🛠️ 故障排除
 
 ### 端口已被占用
@@ -609,6 +517,7 @@ AionUi --webui 2>&1 | tee aionui.log
 
 ---
 
+<a id="cli"></a>
 ## 📝 命令行选项总结
 
 | 选项             | 描述                     |
@@ -620,6 +529,7 @@ AionUi --webui 2>&1 | tee aionui.log
 
 ---
 
+<a id="best-practices"></a>
 ## 💡 最佳实践
 
 ### 用于开发
