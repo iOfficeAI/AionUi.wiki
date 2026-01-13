@@ -12,9 +12,10 @@ AionUi supports multiple LLM platforms, each with different configuration method
 |----------|----------------|-------------------|------------------|
 | **Gemini** | API Key / Google Login | ✅ | Image generation, tool calling |
 | **OpenAI** | API Key | ✅ | Function calling, image generation |
-| **ModelScope** | API Key | ❌ | Chinese optimization |
-| **OpenRouter** | API Key | ❌ | Multi-model aggregation |
+| **ModelScope** | API Key | ✅ | Chinese optimization |
+| **OpenRouter** | API Key | ✅ | Multi-model aggregation |
 | **Custom Platform** | API Key | ✅ | OpenAI-compatible interface |
+| **Vertex AI** | API Key | ✅ | Enterprise-grade AI services |
 
 ---
 
@@ -157,8 +158,10 @@ AionUi supports automatic multi-API key rotation to improve service reliability 
 2. **Supported Platforms**
    - ✅ **Gemini**: Supports multi-key rotation
    - ✅ **OpenAI**: Supports multi-key rotation
-   - ❌ **ModelScope**: Not currently supported
-   - ❌ **OpenRouter**: Not currently supported
+   - ✅ **Custom Platform**: Supports multi-key rotation (using OpenAI-compatible interface)
+   - ✅ **ModelScope**: Supports multi-key rotation (using OpenAI-compatible interface)
+   - ✅ **OpenRouter**: Supports multi-key rotation (using OpenAI-compatible interface)
+   - ✅ **Vertex AI**: Supports multi-key rotation
 
 ![Multi-API Key configuration screenshot - showing multiple key input format](assets/Images/multi-key.png)
 
@@ -190,7 +193,7 @@ AionUi supports automatic multi-API key rotation to improve service reliability 
 ### Q: Multi-API key rotation not working?
 **A**: Check points:
 - Ensure key format is correct (comma or line break separated)
-- Check if platform supports multi-key (currently only Gemini and OpenAI support)
+- Check if platform supports multi-key (supported platforms: Gemini, OpenAI, Custom Platform, ModelScope, OpenRouter, Vertex AI)
 - Check console logs to understand rotation status
 
 ### Q: Model list empty or loading failed?
