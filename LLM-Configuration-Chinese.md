@@ -157,8 +157,10 @@ AionUi 支持多 API Key 自动轮换，提高服务可靠性和可用性：
 2. **支持的平台**
    - ✅ **Gemini**: 支持多 Key 轮换
    - ✅ **OpenAI**: 支持多 Key 轮换
-   - ❌ **ModelScope**: 暂不支持
-   - ❌ **OpenRouter**: 暂不支持
+   - ✅ **自定义平台**: 支持多 Key 轮换（使用 OpenAI 兼容接口）
+   - ✅ **ModelScope**: 支持多 Key 轮换（使用 OpenAI 兼容接口）
+   - ✅ **OpenRouter**: 支持多 Key 轮换（使用 OpenAI 兼容接口）
+   - ✅ **Vertex AI**: 支持多 Key 轮换
 
 ![多 API Key 配置截图位置 - 显示多个 Key 的输入格式](assets/Images/multi-key.png)
 
