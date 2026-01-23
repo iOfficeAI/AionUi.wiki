@@ -9,7 +9,7 @@
 AionUi 是基于 Google Gemini CLI 改造而来的桌面 GUI 应用，是一个在您电脑上运行的免费 AI 助手。把它想象成一个智能助手，可以与您聊天并完成任务 - 从整理文件到分析数据，都通过简单的对话完成。
 
 ### 核心功能
-- **多代理模式**: 无缝集成多个终端 AI 代理（Gemini CLI、Claude Code、Qwen Code、CodeX、iFlow CLI 等）
+- **多代理模式**: 无缝集成多个终端 AI 代理（Gemini CLI、Claude Code、Qwen Code、CodeX、iFlow CLI、Goose、Augment Code、Kimi CLI、OpenCode、Factory Droid 等）
 - **AI 图像生成与编辑**: 由 Gemini 2.5 Flash Image Preview 驱动的智能图像生成、编辑和识别
 - **文件管理**: 批量重命名、自动整理、智能分类、文件合并
 - **多任务处理**: 多会话管理，无任务混淆，独立记忆，双倍效率
@@ -25,6 +25,7 @@ AionUi 是基于 Google Gemini CLI 改造而来的桌面 GUI 应用，是一个�
 | [图像生成配置](AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese) | 配置AI图像生成功能和模型选择 | 中级 | 5-10分钟 |
 | [大模型配置](LLM-Configuration-Chinese) | 配置AI模型和平台，包括Google登录和API Key设置 | 中级 | 10-15分钟 |
 | [多Agent模式配置](ACP-Setup-Chinese) | 连接外部CLI工具（Claude Code、Qwen Code、CodeX、iFlow CLI等） | 高级 | 15-20分钟 |
+| [助手配置](Assistant-Configuration-Guide-Chinese) | 创建和配置自定义助手，设置Rules和Skills | 高级 | 10-15分钟 |
 | [MCP配置](MCP-Configuration-Guide-Chinese) | 配置Model Context Protocol服务，扩展AI助手功能 | 高级 | 10-15分钟 |
 | [WebUI配置](WebUI-Configuration-Guide-Chinese) | 配置WebUI模式实现浏览器访问和远程连接 | 中级 | 5-10分钟 |
 | [常见问题](FAQ-Chinese) | 常见问题和解决方案，故障排除指南 | - | - |

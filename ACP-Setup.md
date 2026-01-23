@@ -16,13 +16,20 @@ Multi-Agent Mode is one of AionUi's core features, allowing you to use different
 
 ### Supported External Agents
 
-| Agent | CLI Command | Authentication Required | Status |
-|-------|-------------|------------------------|--------|
-| **Claude Code** | `claude` | ✅ | ✅ Supported |
-| **Qwen Code** | `qwen` | ✅ | ✅ Supported |
-| **CodeX** | `codex` | ✅ | ✅ Supported |
-| **iFlow CLI** | `iflow` | ✅ | ✅ Supported |
-| **Gemini CLI** | Built into AionUi | ✅ | ✅ Enabled by default |
+| Agent | CLI Command | Status |
+|-------|-------------|--------|
+| **Claude Code** | `claude` | ✅ Supported |
+| **Qwen Code** | `qwen` | ✅ Supported |
+| **CodeX** | `codex` | ✅ Supported |
+| **iFlow CLI** | `iflow` | ✅ Supported |
+| **Goose** | `goose` | ✅ Supported |
+| **Augment Code** | `auggie` | ✅ Supported |
+| **Kimi CLI** | `kimi` | ✅ Supported |
+| **OpenCode** | `opencode` | ✅ Supported |
+| **Factory Droid** | `droid` | ✅ Supported |
+| **Gemini CLI** | Built into AionUi | ✅ Enabled by default |
+
+> 💡 **Tip**: AionUi also supports **Custom Agents**, allowing you to configure any CLI tool that complies with the ACP protocol in the settings.
 
 ### Multi-Agent Mode vs Gemini CLI Mode
 
@@ -130,6 +137,119 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
 > 📖 **Official Documentation**: [iFlow CLI GitHub](https://github.com/iflow-ai/iflow-cli)
 
 
+### Goose Installation
+
+1. **Install Goose CLI**
+   ```bash
+   # macOS using Homebrew
+   brew install block/tap/goose
+   
+   # Or using pipx
+   pipx install goose-ai
+   ```
+
+2. **Verify Installation**
+   ```bash
+   goose --version
+   ```
+
+3. **ACP Mode**
+   ```bash
+   # Goose uses subcommand for ACP
+   goose acp
+   ```
+
+> 📖 **Official Documentation**: [Goose GitHub](https://github.com/block/goose)
+
+
+### Augment Code Installation
+
+1. **Install Augment Code CLI**
+   ```bash
+   # Install globally with npm
+   npm install -g @anthropic-ai/augment-code
+   ```
+
+2. **Verify Installation**
+   ```bash
+   auggie --version
+   ```
+
+3. **ACP Mode**
+   ```bash
+   # Auggie uses --acp flag
+   auggie --acp
+   ```
+
+> 📖 **Official Documentation**: [Augment Code](https://augmentcode.com/)
+
+
+### Kimi CLI Installation
+
+1. **Install Kimi CLI**
+   ```bash
+   # Install globally with npm
+   npm install -g @anthropic-ai/kimi-cli
+   ```
+
+2. **Verify Installation**
+   ```bash
+   kimi --version
+   ```
+
+3. **ACP Mode**
+   ```bash
+   # Kimi uses --acp flag
+   kimi --acp
+   ```
+
+> 📖 **Official Documentation**: [Kimi CLI (Moonshot)](https://www.moonshot.cn/)
+
+
+### OpenCode Installation
+
+1. **Install OpenCode CLI**
+   ```bash
+   # Install with Go
+   go install github.com/opencode-ai/opencode@latest
+   ```
+
+2. **Verify Installation**
+   ```bash
+   opencode --version
+   ```
+
+3. **ACP Mode**
+   ```bash
+   # OpenCode uses subcommand for ACP
+   opencode acp
+   ```
+
+> 📖 **Official Documentation**: [OpenCode GitHub](https://github.com/opencode-ai/opencode)
+
+
+### Factory Droid Installation
+
+1. **Install Factory Droid CLI**
+   ```bash
+   # Refer to Factory official documentation for installation
+   # Requires FACTORY_API_KEY environment variable
+   ```
+
+2. **Verify Installation**
+   ```bash
+   droid --version
+   ```
+
+3. **ACP Mode**
+   ```bash
+   # Droid uses special exec command format
+   droid exec --output-format acp
+   ```
+
+> 📖 **Official Documentation**: [Factory Droid](https://www.factory.ai/)
+
+
 ---
 
 ## 💬 Step 2: Using Multi-Agent Mode
@@ -145,7 +265,7 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
    - Select working directory (optional)
    - Click send to start conversation
 
-![ACP conversation creation screenshot - showing agent selection and conversation creation](assets/Images/ACP.png)
+![ACP conversation creation screenshot - showing agent selection and conversation creation](assets/Images/acp.jpg)
 
 ### Conversation Features
 
@@ -209,11 +329,21 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
    which claude
    which qwen
    which iflow
+   which goose
+   which auggie
+   which kimi
+   which opencode
+   which droid
    
    # Windows
    where claude
    where qwen
    where iflow
+   where goose
+   where auggie
+   where kimi
+   where opencode
+   where droid
    ```
 
 2. **Verify CLI is in system PATH**
@@ -225,6 +355,11 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
    claude --version
    qwen --version
    iflow --version
+   goose --version
+   auggie --version
+   kimi --version
+   opencode --version
+   droid --version
    ```
 
 4. **Restart AionUi to re-detect**

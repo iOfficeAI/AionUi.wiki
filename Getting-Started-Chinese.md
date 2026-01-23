@@ -14,6 +14,13 @@
 - **存储**: 至少 500MB 可用空间
 
 ### 下载方式
+
+#### 方式一：Homebrew 安装（macOS 推荐）
+```bash
+brew install aionui
+```
+
+#### 方式二：手动下载安装
 1. 访问 [AionUi GitHub Releases](https://github.com/iOfficeAI/AionUi/releases)
 2. 选择适合你操作系统的版本：
    - **macOS**: 下载 `.dmg` 文件（Apple Silicon 或 Intel）
@@ -21,7 +28,8 @@
    - **Linux**: 下载 `.deb` 或 `.AppImage` 文件
 
 ### 安装步骤
-- **macOS**: 双击 `.dmg` 文件，将 AionUi 拖拽到 Applications 文件夹
+- **macOS (Homebrew)**: 运行 `brew install aionui` 即可自动完成安装
+- **macOS (手动)**: 双击 `.dmg` 文件，将 AionUi 拖拽到 Applications 文件夹
 - **Windows**: 运行 `.exe` 安装包，按提示完成安装
 - **Linux**: 使用包管理器安装 `.deb` 文件，或直接运行 `.AppImage`
 

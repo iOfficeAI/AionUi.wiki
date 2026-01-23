@@ -9,7 +9,7 @@ Welcome to the AionUi Wiki! Your comprehensive guide to installing, configuring,
 AionUi is a desktop GUI application based on Google Gemini CLI, a free AI assistant that works right on your computer. Think of it as having a smart helper that can chat with you and get things done - from organizing files to analyzing data, all through simple conversation.
 
 ### Key Features
-- **Multi-Agent Mode**: Seamlessly integrate multiple terminal AI agents (Gemini CLI, Claude Code, Qwen Code, CodeX, iFlow CLI, etc.)
+- **Multi-Agent Mode**: Seamlessly integrate multiple terminal AI agents (Gemini CLI, Claude Code, Qwen Code, CodeX, iFlow CLI, Goose, Augment Code, Kimi CLI, OpenCode, Factory Droid, etc.)
 - **AI Image Generation & Editing**: Intelligent image generation, editing, and recognition powered by Gemini 2.5 Flash Image Preview
 - **File Management**: Batch renaming, auto organization, smart classification, file merging
 - **Multi-Task Processing**: Multiple conversations, no task confusion, independent memory, double efficiency
@@ -25,6 +25,7 @@ AionUi is a desktop GUI application based on Google Gemini CLI, a free AI assist
 | [Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide) | Configure AI image generation features and model selection | Intermediate | 5-10 minutes |
 | [LLM Configuration](LLM-Configuration) | Configure AI models and platforms, including Google login and API key setup | Intermediate | 10-15 minutes |
 | [Multi-Agent Mode Setup](ACP-Setup) | Connect external CLI tools (Claude Code, Qwen Code, CodeX, iFlow CLI, etc.) | Advanced | 15-20 minutes |
+| [Assistant Configuration](Assistant-Configuration-Guide) | Create and configure custom assistants, set up Rules and Skills | Advanced | 10-15 minutes |
 | [MCP Configuration](MCP-Configuration-Guide) | Configure Model Context Protocol services to extend AI assistant capabilities | Advanced | 10-15 minutes |
 | [WebUI Configuration](WebUI-Configuration-Guide) | Configure WebUI mode for browser access and remote connections | Intermediate | 5-10 minutes |
 | [FAQ](FAQ) | Common questions and solutions, troubleshooting guide | - | - |

@@ -16,13 +16,20 @@
 
 ### 支持的外部 Agent
 
-| 代理 | CLI 命令 | 认证要求 | 状态 |
-|------|----------|----------|------|
-| **Claude Code** | `claude` | ✅ | ✅ 已支持 |
-| **Qwen Code** | `qwen` | ✅ | ✅ 已支持 |
-| **CodeX** | `codex` | ✅ | ✅ 已支持 |
-| **iFlow CLI** | `iflow` | ✅ | ✅ 已支持 |
-| **Gemini CLI** | 内置在 AionUi 中 | ✅ | ✅ 默认启用 |
+| 代理 | CLI 命令 | 状态 |
+|------|----------|------|
+| **Claude Code** | `claude` | ✅ 已支持 |
+| **Qwen Code** | `qwen` | ✅ 已支持 |
+| **CodeX** | `codex` | ✅ 已支持 |
+| **iFlow CLI** | `iflow` | ✅ 已支持 |
+| **Goose** | `goose` | ✅ 已支持 |
+| **Augment Code** | `auggie` | ✅ 已支持 |
+| **Kimi CLI** | `kimi` | ✅ 已支持 |
+| **OpenCode** | `opencode` | ✅ 已支持 |
+| **Factory Droid** | `droid` | ✅ 已支持 |
+| **Gemini CLI** | 内置在 AionUi 中 | ✅ 默认启用 |
+
+> 💡 **提示**：AionUi 还支持**自定义 Agent**，你可以在设置中配置任何符合 ACP 协议的 CLI 工具。
 
 ### 多Agent模式 vs Gemini CLI 模式
 
@@ -130,6 +137,119 @@
 > 📖 **官方文档**: [iFlow CLI GitHub](https://github.com/iflow-ai/iflow-cli)
 
 
+### Goose 安装
+
+1. **安装 Goose CLI**
+   ```bash
+   # macOS 使用 Homebrew
+   brew install block/tap/goose
+   
+   # 或使用 pipx
+   pipx install goose-ai
+   ```
+
+2. **验证安装**
+   ```bash
+   goose --version
+   ```
+
+3. **启动 ACP 模式**
+   ```bash
+   # Goose 使用子命令启动 ACP
+   goose acp
+   ```
+
+> 📖 **官方文档**: [Goose GitHub](https://github.com/block/goose)
+
+
+### Augment Code 安装
+
+1. **安装 Augment Code CLI**
+   ```bash
+   # 使用 npm 全局安装
+   npm install -g @anthropic-ai/augment-code
+   ```
+
+2. **验证安装**
+   ```bash
+   auggie --version
+   ```
+
+3. **启动 ACP 模式**
+   ```bash
+   # Auggie 使用 --acp 参数
+   auggie --acp
+   ```
+
+> 📖 **官方文档**: [Augment Code](https://augmentcode.com/)
+
+
+### Kimi CLI 安装
+
+1. **安装 Kimi CLI**
+   ```bash
+   # 使用 npm 全局安装
+   npm install -g @anthropic-ai/kimi-cli
+   ```
+
+2. **验证安装**
+   ```bash
+   kimi --version
+   ```
+
+3. **启动 ACP 模式**
+   ```bash
+   # Kimi 使用 --acp 参数
+   kimi --acp
+   ```
+
+> 📖 **官方文档**: [Kimi CLI (Moonshot)](https://www.moonshot.cn/)
+
+
+### OpenCode 安装
+
+1. **安装 OpenCode CLI**
+   ```bash
+   # 使用 Go 安装
+   go install github.com/opencode-ai/opencode@latest
+   ```
+
+2. **验证安装**
+   ```bash
+   opencode --version
+   ```
+
+3. **启动 ACP 模式**
+   ```bash
+   # OpenCode 使用子命令启动 ACP
+   opencode acp
+   ```
+
+> 📖 **官方文档**: [OpenCode GitHub](https://github.com/opencode-ai/opencode)
+
+
+### Factory Droid 安装
+
+1. **安装 Factory Droid CLI**
+   ```bash
+   # 参考 Factory 官方文档安装
+   # 需要配置 FACTORY_API_KEY 环境变量
+   ```
+
+2. **验证安装**
+   ```bash
+   droid --version
+   ```
+
+3. **启动 ACP 模式**
+   ```bash
+   # Droid 使用特殊的 exec 命令格式
+   droid exec --output-format acp
+   ```
+
+> 📖 **官方文档**: [Factory Droid](https://www.factory.ai/)
+
+
 ---
 
 ## 💬 第二步：使用多Agent模式
@@ -145,7 +265,7 @@
    - 选择工作目录（可选）
    - 点击发送开始对话
 
-![ACP 对话创建截图位置 - 显示代理选择和对话创建](assets/Images/ACP.png)
+![ACP 对话创建截图位置 - 显示代理选择和对话创建](assets/Images/acp.jpg)
 
 ### 对话特性
 
@@ -205,11 +325,21 @@
    which claude
    which qwen
    which iflow
+   which goose
+   which auggie
+   which kimi
+   which opencode
+   which droid
    
    # Windows
    where claude
    where qwen
    where iflow
+   where goose
+   where auggie
+   where kimi
+   where opencode
+   where droid
    ```
 
 2. **验证 CLI 在系统 PATH 中**
@@ -221,6 +351,11 @@
    claude --version
    qwen --version
    iflow --version
+   goose --version
+   auggie --version
+   kimi --version
+   opencode --version
+   droid --version
    ```
 
 4. **重启 AionUi 重新检测**

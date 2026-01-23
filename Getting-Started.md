@@ -14,6 +14,13 @@ Welcome to AionUi! This guide will help you install, configure, and start using 
 - **Storage**: At least 500MB available space
 
 ### Download Methods
+
+#### Method 1: Homebrew Installation (Recommended for macOS)
+```bash
+brew install aionui
+```
+
+#### Method 2: Manual Download
 1. Visit [AionUi GitHub Releases](https://github.com/iOfficeAI/AionUi/releases)
 2. Choose the version suitable for your operating system:
    - **macOS**: Download `.dmg` file (Apple Silicon or Intel)
@@ -21,7 +28,8 @@ Welcome to AionUi! This guide will help you install, configure, and start using 
    - **Linux**: Download `.deb` or `.AppImage` file
 
 ### Installation Steps
-- **macOS**: Double-click the `.dmg` file and drag AionUi to the Applications folder
+- **macOS (Homebrew)**: Run `brew install aionui` to install automatically
+- **macOS (Manual)**: Double-click the `.dmg` file and drag AionUi to the Applications folder
 - **Windows**: Run the `.exe` installer and follow the prompts
 - **Linux**: Install the `.deb` file using package manager, or run the `.AppImage` directly
 
