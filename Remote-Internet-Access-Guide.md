@@ -17,6 +17,23 @@ This tutorial explains how to configure AionUi for internet access, allowing you
 
 ---
 
+## 🔗 AionUi's 3 Remote Connection Methods
+
+AionUi supports three remote connection methods. Choose based on your use case:
+
+| Connection Method | Use Case | Description | Detailed Guide |
+|:---:|:---|:---|:---|
+| **1. [LAN Connection](WebUI-Configuration-Guide#remote)** | Access from devices on same WiFi/LAN | Phone and computer on same WiFi, use `--remote` parameter | [View Guide →](WebUI-Configuration-Guide#remote) |
+| **2. [Remote Software (Tailscale)](#solution-1-tailscale-most-recommended)** | Cross-network access (e.g., office to home) | Use VPN software like Tailscale, no public IP or server needed | [View Guide →](#solution-1-tailscale-most-recommended) |
+| **3. [Server Deployment](#solution-2-server-deployment)** | Multi-user access, 24/7 operation | Deploy on cloud server, access directly via public IP | [View Guide →](#solution-2-server-deployment) |
+
+> 💡 **How to Choose?**
+> - Using on same WiFi → Choose **LAN Connection**
+> - Access from office to home, or mobile using cellular data → Choose **Remote Software (Tailscale)**
+> - Need multi-user access or 24/7 operation → Choose **Server Deployment**
+
+---
+
 <a id="solution-comparison"></a>
 ## 📋 Solution Comparison
 
@@ -24,107 +41,62 @@ This tutorial explains how to configure AionUi for internet access, allowing you
 
 | Solution | One-Sentence Description | Who Should Use |
 |:---:|:---|:---|
-| **🔐 Tailscale** | Install software, log in, and you're done | **Everyone (Most Recommended)** |
-| **🔄 Reverse Proxy** | Requires domain, configure Nginx, more complex | People with domain and server knowledge |
-| **🔌 Port Forwarding** | Requires public IP, configure router | People with public IP and router access |
-| **🌐 Tunneling** | Requires a server with public IP | People with VPS server |
+| **🔐 Tailscale** | Install software, log in, and you're done | People who need cross-network access |
+| **🖥️ Server Deployment** | Deploy on cloud server for direct internet access | People with cloud server, need multi-user access |
 
-### 💡 Tailscale vs Other Solutions
+### 💡 Differences Between Two Solutions
 
 **Tailscale:**
-- Just install software, free, no server needed
-- Devices connect directly, fast speed
+- Install software and log in to use
+- Good for cross-network access (e.g., office to home)
+- Good for personal use
 
-**Other Solutions (Tunneling):**
-- Need to buy and configure your own server, more complex
-- Data goes through server relay, may be slower
+**Server Deployment:**
+- Need to purchase cloud server (e.g., AWS, Alibaba Cloud, etc.)
+- After deployment, can access directly via public IP or domain
+- Good for multi-user access, 24/7 operation
 
 ### Detailed Comparison
 
-| Solution | Difficulty | Security | Requirements | Recommendation |
-|:---:|:---:|:---:|:---|:---:|
-| **Tailscale** | ⭐ Very Easy | ⭐⭐⭐⭐⭐ Very Secure | Just install software | ⭐⭐⭐⭐⭐ |
-| **Reverse Proxy** | ⭐⭐⭐ Somewhat Hard | ⭐⭐⭐⭐⭐ Very Secure | Domain and server | ⭐⭐⭐⭐ |
-| **Port Forwarding** | ⭐⭐ Medium | ⭐⭐⭐ Average | Public IP | ⭐⭐⭐ |
-| **Tunneling** | ⭐⭐ Medium | ⭐⭐⭐⭐ Fairly Secure | VPS server | ⭐⭐⭐ |
+| Solution | Difficulty | Requirements | Use Case |
+|:---:|:---:|:---|:---|
+| **Tailscale** | ⭐ Very Easy | Install software | Cross-network access, personal use |
+| **Server Deployment** | ⭐⭐ Medium | Cloud server | Multi-user access, 24/7 operation |
 
 ---
 
 ## 📑 Quick Navigation
 
-| [📋 Solution Comparison](#solution-comparison) | [🔐 Tailscale (Recommended)](#solution-1-tailscale-most-recommended) | [🔄 Reverse Proxy](#solution-2-reverse-proxy) |
+| [📋 Solution Comparison](#solution-comparison) | [🔐 Tailscale](#solution-1-tailscale-most-recommended) | [🖥️ Server Deployment](#solution-2-server-deployment) |
 |:---:|:---:|:---:|
-| [🔌 Port Forwarding](#solution-3-router-port-forwarding) | [🌐 Tunneling](#solution-4-tunneling-tools) | [🔒 Security Tips](#security-recommendations) |
-| [🛠️ Troubleshooting](#troubleshooting) |
+| [🔒 Security Tips](#security-recommendations) | [🛠️ Troubleshooting](#troubleshooting) |
 
 ---
 
 <a id="solution-1-tailscale-most-recommended"></a>
-## 🔐 Solution 1: Using Tailscale (Most Recommended)
-
-### Why Tailscale?
-
-- ✅ **Super Simple**: Just install software, log in, and you're done
-- ✅ **Completely Free**: Free for personal use
-- ✅ **Very Secure**: All data is encrypted
-- ✅ **Fast Speed**: Devices connect directly, no relay
-- ✅ **No Server Needed**: No need to buy a server or configure router
-
-### What is Tailscale?
-
-**Simple explanation**: Tailscale is like connecting all your devices (computers, phones) to the same "virtual WiFi".
-
-- No matter where your devices are (home, office, outside), as long as they all have Tailscale installed, they can access each other
-- It's like all these devices are in the same room
-
-**Difference from other solutions:**
-- **Other solutions**: Need to buy your own server or configure router, more complex
-- **Tailscale**: Just install software, no configuration needed
+## 🔐 Solution 1: Using Tailscale
 
 ### When to Use?
 
-- Want to access home computer from office
-- Want to access home server from phone (using cellular data)
-- Don't want to mess with router, don't want to buy server
-- Want the simplest method
+- Want to access AionUi at home from office
+- Want to access AionUi at home from phone (using cellular data)
+- Need cross-network access
 
 ---
 
-### How to Use? (5 Steps)
+### How to Use?
 
-#### Step 1: Install Tailscale on the Computer Running AionUi
+#### Step 1: Install Tailscale
 
-**Windows:**
-1. Open browser, visit: https://tailscale.com/download
-2. Download Windows version
-3. Install, then open Tailscale
-4. Register an account with email (if you don't have one), then log in
+Install Tailscale on both the computer running AionUi and the device you want to access from, and log in with the same account.
 
-**Mac:**
-1. Open browser, visit: https://tailscale.com/download
-2. Download Mac version
-3. Install, then open Tailscale
-4. Register an account with email (if you don't have one), then log in
+Visit download page: **https://tailscale.com/download**
 
-**Linux:**
-Open terminal, copy and paste this command:
-```bash
-curl -fsSL https://tailscale.com/install.sh | sh
-sudo tailscale up
-```
-Then follow the prompts to log in
+![Tailscale Download Page](assets/Images/remote-tail-download.png)
 
-**Mobile (Android/iOS):**
-- Search for "Tailscale" in app store and download
-- After installation, open it and log in with the same account
+#### Step 2: Start AionUi
 
-#### Step 2: Install Tailscale on the Device You Want to Access From
-
-On the device where you want to access AionUi (like phone, another computer), also install Tailscale following Step 1, and **log in with the same account**.
-
-#### Step 3: Start AionUi
-
-On the computer running AionUi, open command line (PowerShell on Windows, Terminal on Mac/Linux), enter:
+On the computer running AionUi, start with `--remote` parameter:
 
 **Windows:**
 ```cmd
@@ -141,256 +113,158 @@ AionUi.exe --webui --remote
 AionUi --webui --remote
 ```
 
-#### Step 4: Check the IP Address Assigned by Tailscale
+#### Step 3: Get Tailscale IP and Access
 
-On the computer running AionUi, open command line, enter:
-
-**Windows:**
-```cmd
-tailscale ip
-```
-
-**Mac/Linux:**
-```bash
-tailscale ip
-```
-
-It will show an address like `100.123.45.67`, remember this address.
-
-#### Step 5: Access in Browser
-
-On your phone or another computer, open browser, enter:
+On the computer running AionUi, run `tailscale ip` to get the IP address (like `100.123.45.67`), then access from other devices:
 
 ```
 http://100.123.45.67:25808
 ```
 
-Replace `100.123.45.67` with the address from Step 4.
+### Common Commands
 
-Then you'll see the AionUi login page!
-
----
-
-### Tips
-
-**View all connected devices:**
-Enter `tailscale status` in command line to see all devices logged in with the same account.
-
-**Access using device name:**
-If you named your computer (like "My Computer"), you can also access using the name instead of remembering the IP address.
-
-**Other features:**
-Tailscale has many advanced features, but the above is enough. If you need more later, check the documentation.
+- Get IP: `tailscale ip`
+- Check device status: `tailscale status`
 
 ---
 
-<a id="solution-2-reverse-proxy"></a>
-## 🔄 Solution 2: Reverse Proxy
+<a id="solution-2-server-deployment"></a>
+## 🖥️ Solution 2: Server Deployment
 
-Using Nginx or Caddy as a reverse proxy makes it easy to configure HTTPS and domain access.
+If you have a cloud server (e.g., AWS, Alibaba Cloud, Tencent Cloud, etc.), you can deploy AionUi directly on the server for public internet access.
+
+### When to Use?
+
+- Need multiple users to access simultaneously
+- Need 24/7 operation
+- Need stable public internet access
+- Have cloud server resources
 
 ### Prerequisites
 
-- Registered domain (optional but recommended)
-- Server with public IP or tunneling configured
-- Nginx or Caddy installed
-
-### Using Nginx Configuration
-
-#### Step 1: Install Nginx
-
-```bash
-# Ubuntu/Debian
-sudo apt update && sudo apt install nginx -y
-
-# CentOS/RHEL
-sudo yum install nginx -y
-
-# macOS
-brew install nginx
-```
-
-#### Step 2: Configure Reverse Proxy
-
-Create configuration file `/etc/nginx/sites-available/aionui` (Linux) or `/usr/local/etc/nginx/servers/aionui` (macOS):
-
-```nginx
-server {
-    listen 80;
-    server_name your-domain.com;  # Replace with your domain or IP
-
-    location / {
-        proxy_pass http://localhost:25808;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_cache_bypass $http_upgrade;
-    }
-}
-```
-
-#### Step 3: Enable Configuration and Restart Nginx
-
-```bash
-# Linux
-sudo ln -s /etc/nginx/sites-available/aionui /etc/nginx/sites-enabled/
-sudo nginx -t  # Test configuration
-sudo systemctl restart nginx
-
-# macOS
-sudo nginx -t
-sudo nginx -s reload
-```
-
-#### Step 4: Configure SSL (Using Let's Encrypt)
-
-```bash
-# Install Certbot
-sudo apt install certbot python3-certbot-nginx -y  # Ubuntu/Debian
-sudo yum install certbot python3-certbot-nginx -y  # CentOS/RHEL
-
-# Get certificate
-sudo certbot --nginx -d your-domain.com
-
-# Auto-renewal (automatically configured)
-```
-
-### Using Caddy Configuration (Simpler)
-
-#### Step 1: Install Caddy
-
-```bash
-# Using official install script
-curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
-curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
-sudo apt update
-sudo apt install caddy
-```
-
-#### Step 2: Create Caddyfile
-
-Create `/etc/caddy/Caddyfile`:
-
-```
-your-domain.com {
-    reverse_proxy localhost:25808
-}
-```
-
-#### Step 3: Start Caddy
-
-```bash
-sudo systemctl enable caddy
-sudo systemctl start caddy
-```
-
-Caddy will automatically obtain and renew SSL certificates!
+- Purchased cloud server (Linux system, Ubuntu recommended)
+- Server has public IP
+- AionUi installed
 
 ---
 
-<a id="solution-3-router-port-forwarding"></a>
-## 🔌 Solution 3: Router Port Forwarding
+### 🐧 Linux Server Deployment (Recommended)
 
-If you have a public IP, you can enable internet access through router port forwarding.
-
-### Step 1: Get Public IP
-
-Visit [ip.sb](https://ip.sb) or run:
+#### Step 1: Create systemd Service File
 
 ```bash
-curl ifconfig.me
+sudo nano /etc/systemd/system/aionui-webui.service
 ```
 
-### Step 2: Configure Router Port Forwarding
+#### Step 2: Add Configuration
 
-1. Log into router admin interface (usually `192.168.1.1` or `192.168.0.1`)
-2. Find "Port Forwarding" or "Virtual Server" feature
-3. Add rule:
-   - **External Port**: `25808` (or custom, e.g., `8080`)
-   - **Internal IP**: IP of device running AionUi (e.g., `192.168.1.100`)
-   - **Internal Port**: `25808`
-   - **Protocol**: TCP
+```ini
+[Unit]
+Description=AionUi WebUI Service
+After=network.target
 
-### Step 3: Start AionUi with Remote Access
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/home/YOUR_USERNAME
+ExecStart=/usr/bin/AionUi --webui --remote
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
+
+> 💡 **Tip**: Replace `YOUR_USERNAME` and `/usr/bin/AionUi` with actual values. If AionUi is not in `/usr/bin/`, use the full path.
+
+#### Step 3: Enable and Start Service
 
 ```bash
-AionUi --webui --remote
+sudo systemctl daemon-reload
+sudo systemctl enable aionui-webui.service
+sudo systemctl start aionui-webui.service
+sudo systemctl status aionui-webui.service
 ```
 
-### Step 4: Access from Internet
+#### Step 4: Configure Firewall
 
-Open in browser: `http://Your-Public-IP:25808`
+Open port 25808:
 
-⚠️ **Security Tips**:
-- Consider changing default port (use non-standard port)
-- Use strong passwords
-- Consider configuring firewall to allow only specific IPs
-- Strongly recommend using HTTPS (via reverse proxy)
+```bash
+# Ubuntu/Debian (ufw)
+sudo ufw allow 25808/tcp
+sudo ufw reload
+
+# CentOS/RHEL (firewalld)
+sudo firewall-cmd --permanent --add-port=25808/tcp
+sudo firewall-cmd --reload
+```
+
+#### Step 5: Get Access Address
+
+Check service logs for access address:
+
+```bash
+sudo journalctl -u aionui-webui.service | grep "WebUI"
+```
+
+Or directly access using server public IP: `http://Your-Server-IP:25808`
+
+**Common Management Commands:**
+
+- View logs: `sudo journalctl -u aionui-webui.service -f`
+- Restart service: `sudo systemctl restart aionui-webui.service`
+- Stop service: `sudo systemctl stop aionui-webui.service`
+- Check status: `sudo systemctl status aionui-webui.service`
 
 ---
 
-<a id="solution-4-tunneling-tools"></a>
-## 🌐 Solution 4: Tunneling Tools
+### 🍎 macOS Server Deployment
 
-If you don't have a public IP, you can use tunneling tools.
+#### Step 1: Create LaunchAgent Configuration File
 
-### Using frp (Recommended)
+Create `~/Library/LaunchAgents/com.aionui.webui.plist`:
 
-#### Step 1: Prepare Server and Client
-
-- **Server**: VPS with public IP
-- **Client**: Device running AionUi
-
-#### Step 2: Server Configuration
-
-Download frp and create `frps.ini`:
-
-```ini
-[common]
-bind_port = 7000
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.aionui.webui</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Applications/AionUi.app/Contents/MacOS/AionUi</string>
+    <string>--webui</string>
+    <string>--remote</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+</dict>
+</plist>
 ```
 
-Start server:
+#### Step 2: Start Service
 
 ```bash
-./frps -c frps.ini
+launchctl load ~/Library/LaunchAgents/com.aionui.webui.plist
+launchctl start com.aionui.webui
 ```
 
-#### Step 3: Client Configuration
+#### Step 3: Configure Firewall
 
-Create `frpc.ini`:
+Open port 25808 in "System Settings" → "Network" → "Firewall".
 
-```ini
-[common]
-server_addr = Your-Server-IP
-server_port = 7000
+---
 
-[aionui]
-type = tcp
-local_ip = 127.0.0.1
-local_port = 25808
-remote_port = 25808
-```
+### 💡 Server Deployment Advantages
 
-Start client:
-
-```bash
-./frpc -c frpc.ini
-```
-
-#### Step 4: Access
-
-Access via `http://Server-IP:25808`
-
-### Other Tunneling Services
-
-- **Ngrok**: `ngrok http 25808`
-- **Cloudflare Tunnel**: Free, supports HTTPS
-- **ZeroTier**: VPN solution similar to Tailscale
+- ✅ **24/7 Operation**: Server auto-restarts, no manual maintenance needed
+- ✅ **Multi-user Access**: Supports multiple users simultaneously
+- ✅ **Stable and Reliable**: Cloud servers typically have better network and stability
+- ✅ **Public Internet Access**: Direct access via public IP or domain
 
 ---
 
@@ -399,19 +273,18 @@ Access via `http://Server-IP:25808`
 
 ⚠️ **Important Security Tips**:
 
-1. **Use HTTPS**: Configure SSL certificate via reverse proxy, or use Tailscale (built-in encryption)
-2. **Strong Passwords**: Use complex admin passwords
-3. **Firewall Configuration**: Only open necessary ports
-4. **IP Whitelist**: If possible, restrict access source IPs
-5. **Regular Updates**: Keep AionUi and system updated
-6. **Monitor Logs**: Regularly check access logs
+1. **Strong Passwords**: Use complex admin passwords
+2. **Firewall Configuration**: Only open necessary ports (25808)
+3. **Cloud Server Security Group**: Configure security group rules to restrict access source IPs (if possible)
+4. **Regular Updates**: Keep AionUi and system updated
+5. **Monitor Logs**: Regularly check access logs and service status
+6. **Tailscale Encryption**: Using Tailscale provides built-in end-to-end encryption, no additional configuration needed
 
-### Tailscale Security Advantages
+### Benefits of Using Tailscale
 
-- ✅ End-to-end encryption, no additional configuration needed
-- ✅ Based on WireGuard, high security
-- ✅ Only authorized devices can access
-- ✅ Traffic doesn't go through Tailscale servers (direct connection)
+- Simple configuration, just install and log in
+- Encrypted data transmission
+- No need to configure router or server
 
 ---
 
@@ -442,50 +315,40 @@ tailscale status
 
 This will show all devices and their connection status.
 
-### Other Solution Issues
+### Server Deployment Issues
 
-**Q: Cannot access from internet?**
+**Q: Service cannot start?**
 
-1. Check if firewall has opened the port
-2. Verify router port forwarding configuration is correct
+1. Check if AionUi path is correct: `which AionUi` or `whereis AionUi`
+2. Check user permissions: Ensure the user in service file has execution permissions
+3. View detailed errors: `sudo journalctl -u aionui-webui.service -n 50`
+
+**Q: Cannot access server from internet?**
+
+1. Check if firewall has opened port 25808
+2. Check if cloud server security group rules allow port 25808
 3. Confirm AionUi is started with `--remote` flag
-4. Check if ISP blocks the port (some ISPs block common ports)
-
-**Q: Unstable connection?**
-
-1. Check network latency and bandwidth
-2. Consider using CDN for acceleration
-3. Optimize reverse proxy configuration
+4. Verify service is running: `sudo systemctl status aionui-webui.service`
 
 **Q: How to check if port is open?**
 
 ```bash
 # Using telnet test
-telnet your-domain.com 25808
+telnet Your-Server-IP 25808
 
 # Or using nc (netcat)
-nc -zv your-domain.com 25808
+nc -zv Your-Server-IP 25808
+
+# Check local port listening
+sudo netstat -tlnp | grep 25808
 ```
 
-**Q: How to view Nginx logs?**
+**Q: Service auto-restart failed?**
 
-```bash
-# Access log
-sudo tail -f /var/log/nginx/access.log
-
-# Error log
-sudo tail -f /var/log/nginx/error.log
-```
-
-**Q: SSL certificate renewal failed?**
-
-```bash
-# Manual renewal
-sudo certbot renew
-
-# View certificate status
-sudo certbot certificates
-```
+1. Check logs for specific errors: `sudo journalctl -u aionui-webui.service`
+2. Confirm AionUi executable path is correct
+3. Check disk space: `df -h`
+4. Check memory usage: `free -h`
 
 ---
 
