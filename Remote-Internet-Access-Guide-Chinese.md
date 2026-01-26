@@ -43,32 +43,12 @@ AionUi 支持三种远程连接方式，根据您的使用场景选择：
 | **🔐 Tailscale** | 安装软件，登录账号，就能用 | 需要跨网络访问的人 |
 | **🖥️ 服务器部署** | 在云服务器上部署，直接公网访问 | 有云服务器，需要多人使用的人 |
 
-### 💡 两种方案的区别
-
-**Tailscale：**
-- 安装软件，登录账号即可使用
-- 适合跨网络访问（如公司访问家里）
-- 适合个人使用
-
-**服务器部署：**
-- 需要购买云服务器（如阿里云、腾讯云等）
-- 部署后可以直接通过公网 IP 或域名访问
-- 适合多人使用，24/7 运行
-
 ### 详细对比
 
 | 方案 | 难不难？ | 需要什么？ | 适用场景 |
 |:---:|:---:|:---|:---|
 | **Tailscale** | ⭐ 很简单 | 安装软件 | 跨网络访问，个人使用 |
 | **服务器部署** | ⭐⭐ 中等 | 云服务器 | 多人使用，24/7 运行 |
-
----
-
-## 📑 快速导航
-
-| [📋 方案对比](#方案对比) | [🔐 Tailscale](#方案一使用-tailscale最推荐) | [🖥️ 服务器部署](#方案二服务器部署) |
-|:---:|:---:|:---:|
-| [🔒 安全建议](#安全建议) | [🛠️ 故障排除](#故障排除) |
 
 ---
 
@@ -85,17 +65,125 @@ AionUi 支持三种远程连接方式，根据您的使用场景选择：
 
 ### 怎么用？
 
-#### 步骤 1：安装 Tailscale
+<video width="100%" controls>
+  <source src="assets/video/1月26日(1).mp4" type="video/mp4">
+  您的浏览器不支持视频播放。
+</video>
 
-在运行 AionUi 的电脑和要访问的设备上，都安装 Tailscale 并登录同一个账号。
+> 💡 **视频教程**：上面的视频演示了完整的配置流程。如果视频无法播放，请参考下方的文字步骤。
 
-访问下载页面：**https://tailscale.com/download**
+#### 步骤 1：在 AionUi 界面中启动 WebUI
 
-![Tailscale 下载页面](assets/Images/remote-tail-download.png)
+在运行 AionUi 的电脑上，打开 AionUi 应用，在界面中启动 WebUI 服务：
 
-#### 步骤 2：启动 AionUi
+1. 打开 AionUi 应用
+2. 点击左侧菜单中的 **"WebUI"** 选项
+3. 在 WebUI 设置页面中：
+   - 打开 **"启用 WebUI"** 开关
+   - 打开 **"允许局域网访问"** 开关
+4. 启动成功后，界面会显示：
+   - 访问地址（如：`http://192.168.2.XXX:25808`）
+   - 登录信息（用户名和密码）
 
-在运行 AionUi 的电脑上，使用 `--remote` 参数启动：
+<div align="center">
+  <img src="assets/Images/remote-webuisetting1.png" alt="AionUi WebUI 设置" width="600" />
+</div>
+
+> 💡 **提示**：如果你更喜欢使用命令行，也可以使用 `--webui --remote` 参数启动（详见下方"其他启动方式"）。
+
+#### 步骤 2：在运行 AionUi 的电脑上安装并登录 Tailscale
+
+1. 访问下载页面：**https://tailscale.com/download**
+2. 下载并安装 Tailscale 桌面版
+3. 打开 Tailscale 并登录你的账号（如果还没有账号，需要先注册）
+
+<div align="center">
+  <img src="assets/Images/remote-tail-download.png" alt="Tailscale 下载页面" width="600" />
+</div>
+
+#### 步骤 3：获取 Tailscale IP 并组合访问地址
+
+登录成功后，Tailscale 会为你的设备分配一个虚拟 IP 地址（通常是 `100.x.x.x` 格式）。
+
+在 Tailscale 客户端界面中，你可以看到分配给当前设备的 IP 地址：
+
+<div align="center">
+  <img src="assets/Images/remote-tail-desktop.png" alt="Tailscale 登录后显示的 IP 地址" width="600" />
+</div>
+
+**组合访问地址**：
+- 复制 Tailscale IP 地址（如：`100.XX.5.123`）
+- 在后面加上端口号 `:25808`
+- 完整的访问地址格式：`http://100.XX.5.123:25808`
+
+> ⚠️ **重要**：
+> - **你想在哪个设备上运行 AionUi，就用那个设备的 Tailscale IP 地址**
+> - **访问地址格式**：`http://Tailscale的IP地址:25808`
+> - **示例**：如果 Tailscale IP 是 `100.XX.5.123`，那么访问地址就是 `http://100.XX.5.123:25808`
+
+> 💡 **提示**：你也可以在命令行运行 `tailscale ip` 来查看 IP 地址。
+
+#### 步骤 4：在远程设备（手机）上安装并登录 Tailscale
+
+在要访问 AionUi 的设备上（以手机为例），需要完成以下操作：
+
+| 步骤 | 操作说明 |
+|:---:|:---|
+| **1. 安装 Tailscale** | 在手机应用商店搜索 "Tailscale" 并下载安装<br>或访问 **https://tailscale.com/download** 下载手机版 |
+| **2. 登录 Tailscale** | 打开 Tailscale 应用<br>使用**与步骤 2 中相同的账号**登录<br>确保显示为"已连接"状态 |
+
+<div align="center">
+  <img src="assets/Images/remote-tail-login-1.png" alt="手机登录 Tailscale" width="300" />
+</div>
+
+#### 步骤 5：在远程设备浏览器中访问 AionUi
+
+1. **打开浏览器**：打开手机浏览器（Safari、Chrome 等）
+
+2. **输入访问地址**：在地址栏输入步骤 3 中组合的访问地址：
+
+   ```
+   http://100.XX.5.123:25808
+   ```
+   
+   把 `100.XX.5.123` 替换为步骤 3 中获取的实际 Tailscale IP 地址。
+
+3. **查看登录页面**：输入地址后，会显示 AionUi 的登录页面
+
+   <div align="center">
+     <img src="assets/Images/remote-tail-login-page.jpg" alt="AionUi 登录页面" width="300" />
+   </div>
+
+4. **登录**：使用步骤 1 中 AionUi 界面显示的登录信息
+   - 用户名：`admin`
+   - 密码：步骤 1 中 AionUi WebUI 设置界面显示的初始密码
+   
+   <div align="center">
+     <img src="assets/Images/remote-cheak-password.png" alt="查看密码" width="300" />
+   </div>
+
+5. **进入聊天界面**：登录成功后，会进入 AionUi 的聊天界面，现在就可以在手机上使用 AionUi 了
+
+   <div align="center">
+     <img src="assets/Images/remote-tail-talk-homepage.jpg" alt="AionUi 聊天界面" width="300" />
+   </div>
+
+6. **开始对话**：发起会话后，就可以开始与 AionUi 对话了
+
+   <div align="center">
+     <img src="assets/Images/remote-tail-talk-chatdetail.jpg" alt="AionUi 会话界面" width="300" />
+   </div>
+
+> 💡 **提示**：
+> - 如果无法访问，检查两台设备的 Tailscale 是否都显示为"已连接"
+> - 确保运行 AionUi 的设备上已开启"允许局域网访问"选项
+> - 首次访问时，浏览器可能会提示安全警告，这是正常的，点击"继续访问"即可
+
+---
+
+### 其他启动方式：命令行启动
+
+如果你更喜欢使用命令行启动 WebUI，可以在运行 AionUi 的电脑上，使用以下命令：
 
 **Windows：**
 ```cmd
@@ -112,13 +200,9 @@ AionUi.exe --webui --remote
 AionUi --webui --remote
 ```
 
-#### 步骤 3：获取 Tailscale IP 并访问
+启动成功后，终端会显示访问地址和初始密码。
 
-在运行 AionUi 的电脑上，运行 `tailscale ip` 获取 IP 地址（类似 `100.123.45.67`），然后在其他设备上访问：
-
-```
-http://100.123.45.67:25808
-```
+---
 
 ### 常用命令
 

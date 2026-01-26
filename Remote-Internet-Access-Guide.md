@@ -44,32 +44,12 @@ AionUi supports three remote connection methods. Choose based on your use case:
 | **🔐 Tailscale** | Install software, log in, and you're done | People who need cross-network access |
 | **🖥️ Server Deployment** | Deploy on cloud server for direct internet access | People with cloud server, need multi-user access |
 
-### 💡 Differences Between Two Solutions
-
-**Tailscale:**
-- Install software and log in to use
-- Good for cross-network access (e.g., office to home)
-- Good for personal use
-
-**Server Deployment:**
-- Need to purchase cloud server (e.g., AWS, Alibaba Cloud, etc.)
-- After deployment, can access directly via public IP or domain
-- Good for multi-user access, 24/7 operation
-
 ### Detailed Comparison
 
 | Solution | Difficulty | Requirements | Use Case |
 |:---:|:---:|:---|:---|
 | **Tailscale** | ⭐ Very Easy | Install software | Cross-network access, personal use |
 | **Server Deployment** | ⭐⭐ Medium | Cloud server | Multi-user access, 24/7 operation |
-
----
-
-## 📑 Quick Navigation
-
-| [📋 Solution Comparison](#solution-comparison) | [🔐 Tailscale](#solution-1-tailscale-most-recommended) | [🖥️ Server Deployment](#solution-2-server-deployment) |
-|:---:|:---:|:---:|
-| [🔒 Security Tips](#security-recommendations) | [🛠️ Troubleshooting](#troubleshooting) |
 
 ---
 
@@ -86,17 +66,125 @@ AionUi supports three remote connection methods. Choose based on your use case:
 
 ### How to Use?
 
-#### Step 1: Install Tailscale
+<video width="100%" controls>
+  <source src="assets/video/1月26日(1).mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
-Install Tailscale on both the computer running AionUi and the device you want to access from, and log in with the same account.
+> 💡 **Video Tutorial**: The video above demonstrates the complete configuration process. If the video cannot play, please refer to the text steps below.
 
-Visit download page: **https://tailscale.com/download**
+#### Step 1: Start WebUI in AionUi Interface
 
-![Tailscale Download Page](assets/Images/remote-tail-download.png)
+On the computer running AionUi, open the AionUi application and start the WebUI service from the interface:
 
-#### Step 2: Start AionUi
+1. Open the AionUi application
+2. Click **"WebUI"** in the left menu
+3. In the WebUI settings page:
+   - Toggle on **"Enable WebUI"** switch
+   - Toggle on **"Allow LAN Access"** switch
+4. After starting successfully, the interface will display:
+   - Access URL (e.g., `http://192.168.2.XXX:25808`)
+   - Login information (username and password)
 
-On the computer running AionUi, start with `--remote` parameter:
+<div align="center">
+  <img src="assets/Images/remote-webuisetting1.png" alt="AionUi WebUI Settings" width="600" />
+</div>
+
+> 💡 **Tip**: If you prefer using the command line, you can also start with `--webui --remote` parameter (see "Alternative: Command Line Start" below).
+
+#### Step 2: Install and Log in to Tailscale on the Computer Running AionUi
+
+1. Visit download page: **https://tailscale.com/download**
+2. Download and install Tailscale desktop version
+3. Open Tailscale and log in with your account (register if you don't have an account)
+
+<div align="center">
+  <img src="assets/Images/remote-tail-download.png" alt="Tailscale Download Page" width="600" />
+</div>
+
+#### Step 3: Get Tailscale IP and Combine Access URL
+
+After successful login, Tailscale will assign a virtual IP address to your device (typically in the format `100.x.x.x`).
+
+In the Tailscale client interface, you can see the IP address assigned to the current device:
+
+<div align="center">
+  <img src="assets/Images/remote-tail-desktop.png" alt="Tailscale IP Address Display" width="600" />
+</div>
+
+**Combine Access URL**:
+- Copy the Tailscale IP address (e.g., `100.XX.5.123`)
+- Add port number `:25808` after it
+- Complete access URL format: `http://100.XX.5.123:25808`
+
+> ⚠️ **Important**:
+> - **Use the Tailscale IP address of the device where you want to run AionUi**
+> - **Access URL format**: `http://Tailscale-IP-Address:25808`
+> - **Example**: If the Tailscale IP is `100.XX.5.123`, then the access URL is `http://100.XX.5.123:25808`
+
+> 💡 **Tip**: You can also run `tailscale ip` in the command line to view the IP address.
+
+#### Step 4: Install and Log in to Tailscale on Remote Device (Mobile)
+
+On the device you want to access AionUi from (using mobile phone as example), you need to complete the following:
+
+| Step | Instructions |
+|:---:|:---|
+| **1. Install Tailscale** | Search for "Tailscale" in your phone's app store and download<br>Or visit **https://tailscale.com/download** to download mobile version |
+| **2. Log in to Tailscale** | Open Tailscale app<br>Log in with the **same account as in Step 2**<br>Make sure it shows as "Connected" |
+
+<div align="center">
+  <img src="assets/Images/remote-tail-login-1.png" alt="Mobile Tailscale Login" width="300" />
+</div>
+
+#### Step 5: Access AionUi in Remote Device Browser
+
+1. **Open Browser**: Open your phone browser (Safari, Chrome, etc.)
+
+2. **Enter Access URL**: Enter the access URL you combined in Step 3:
+
+   ```
+   http://100.XX.5.123:25808
+   ```
+   
+   Replace `100.XX.5.123` with the actual Tailscale IP address you got in Step 3.
+
+3. **View Login Page**: After entering the address, you'll see the AionUi login page
+
+   <div align="center">
+     <img src="assets/Images/remote-tail-login-page.jpg" alt="AionUi Login Page" width="300" />
+   </div>
+
+4. **Login**: Use the login information shown in Step 1 AionUi interface
+   - Username: `admin`
+   - Password: initial password shown in Step 1 WebUI settings
+   
+   <div align="center">
+     <img src="assets/Images/remote-cheak-password.png" alt="Check Password" width="300" />
+   </div>
+
+5. **Enter Chat Interface**: After successful login, you'll enter the AionUi chat interface. Now you can use AionUi on your phone
+
+   <div align="center">
+     <img src="assets/Images/remote-tail-talk-homepage.jpg" alt="AionUi Chat Interface" width="300" />
+   </div>
+
+6. **Start Conversation**: After starting a conversation, you can begin chatting with AionUi
+
+   <div align="center">
+     <img src="assets/Images/remote-tail-talk-chatdetail.jpg" alt="AionUi Conversation Interface" width="300" />
+   </div>
+
+> 💡 **Tips**:
+> - If you can't access, check if Tailscale on both devices shows as "Connected"
+> - Make sure "Allow LAN Access" is enabled on the device running AionUi
+> - On first access, the browser may show a security warning, which is normal - click "Continue" to proceed
+
+---
+
+### Alternative: Command Line Start
+
+If you prefer using the command line to start WebUI, you can use the following commands on the computer running AionUi:
 
 **Windows:**
 ```cmd
@@ -113,13 +201,9 @@ AionUi.exe --webui --remote
 AionUi --webui --remote
 ```
 
-#### Step 3: Get Tailscale IP and Access
+After starting successfully, the terminal will display the access URL and initial password.
 
-On the computer running AionUi, run `tailscale ip` to get the IP address (like `100.123.45.67`), then access from other devices:
-
-```
-http://100.123.45.67:25808
-```
+---
 
 ### Common Commands
 
