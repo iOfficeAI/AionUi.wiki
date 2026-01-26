@@ -45,7 +45,8 @@ WebUI 模式让您通过浏览器访问 AionUi，支持任意浏览器、远程�
 
 | [📋 命令参考](#commands) | [🚀 快速开始](#quick-start) | [🔐 认证设置](#auth) | [🔐 Tailscale](#tailscale) | [🌍 远程访问](#remote) |
 |:---:|:---:|:---:|:---:|:---:|
-| [🖥️ 服务器部署](#server) | [🔑 密码管理](#password) | [🛠️ 故障排除](#troubleshooting) | [📝 命令行选项](#cli) | [💡 最佳实践](#best-practices) |
+| [🌐 远程外网连接](#internet-access) | [🖥️ 服务器部署](#server) | [🔑 密码管理](#password) | [🛠️ 故障排除](#troubleshooting) | [📝 命令行选项](#cli) |
+| [💡 最佳实践](#best-practices) |
 
 ---
 
@@ -271,11 +272,48 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 
 > **适用场景**：不在同一网络也能访问（如：公司电脑访问家里服务器，或手机用流量访问）
 
-使用 Tailscale 可以跨网络访问，无需配置路由器或公网 IP：
+Tailscale 是最简单、最安全的跨网络访问方案，无需配置路由器或公网 IP。
 
-1. 在服务器和客户端设备安装 Tailscale
-2. 登录同一 Tailscale 账号
-3. 使用 Tailscale 分配的虚拟 IP（通常是 `100.x.x.x:25808`）访问
+### 快速开始
+
+1. **在服务器和客户端设备安装 Tailscale**
+   - 访问 [tailscale.com/download](https://tailscale.com/download) 下载客户端
+   - 支持 Windows、macOS、Linux、iOS、Android
+
+2. **登录同一 Tailscale 账号**
+   - 首次使用会引导注册账号
+   - 所有设备使用同一账号登录
+
+3. **启动 AionUi 并启用远程访问**
+   ```bash
+   AionUi --webui --remote
+   ```
+
+4. **获取 Tailscale 虚拟 IP 并访问**
+   ```bash
+   tailscale ip  # 查看虚拟 IP（通常是 100.x.x.x）
+   ```
+   在浏览器中访问：`http://100.x.x.x:25808`
+
+### 为什么推荐 Tailscale？
+
+- ✅ **零配置**：无需配置路由器或公网 IP
+- ✅ **高安全性**：端到端加密，基于 WireGuard
+- ✅ **简单易用**：安装即用，无需技术背景
+- ✅ **跨平台**：支持所有主流操作系统
+- ✅ **免费**：个人使用完全免费
+
+### 📖 详细教程
+
+完整的 Tailscale 配置步骤、高级设置和故障排除，请查看：
+
+👉 **[🌐 远程外网连接完整教程](Remote-Internet-Access-Guide-Chinese#方案一使用-tailscale最推荐)**
+
+该教程包含：
+- 🔐 **Tailscale 详细配置**：各平台安装步骤和配置说明
+- 🎯 **高级功能**：子网路由、设备命名等
+- 🛠️ **故障排除**：常见问题和解决方案
+- 🔄 **其他方案**：反向代理、端口转发、内网穿透等备选方案
 
 ---
 
@@ -308,6 +346,47 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 在其他设备（手机、平板等）的浏览器中打开显示的地址，使用您的凭证登录即可。
 
 ⚠️ **注意**：仅在受信任的网络上使用远程模式。
+
+---
+
+<a id="internet-access"></a>
+## 🌐 远程外网连接教程
+
+> **适用场景**：从互联网任何地方访问您的 AionUi 实例（如：出差时访问家里的服务器，或让团队成员远程访问）
+
+通过配置公网访问，您可以从任何有网络的地方访问您的 AionUi。本教程介绍几种常见的外网连接方案。
+
+### 快速概览
+
+**简单来说：**
+
+- **🔐 Tailscale（最推荐）**：安装软件就能用，最简单、最安全
+- **🔄 反向代理**：需要域名，配置较复杂，但支持 HTTPS
+- **🔌 端口转发**：需要公网 IP，在路由器上设置
+- **🌐 内网穿透**：需要 VPS 服务器，适合没有公网 IP 的情况
+
+**详细对比：**
+
+| 方案 | 难不难？ | 安全吗？ | 需要什么？ | 推荐度 |
+|:---:|:---:|:---:|:---|:---:|
+| **Tailscale** | ⭐ 很简单 | ⭐⭐⭐⭐⭐ 很安全 | 只需要安装软件 | ⭐⭐⭐⭐⭐ |
+| **反向代理** | ⭐⭐⭐ 有点难 | ⭐⭐⭐⭐⭐ 很安全 | 需要域名和服务器 | ⭐⭐⭐⭐ |
+| **端口转发** | ⭐⭐ 中等 | ⭐⭐⭐ 一般 | 需要公网 IP | ⭐⭐⭐ |
+| **内网穿透** | ⭐⭐ 中等 | ⭐⭐⭐⭐ 较安全 | 需要 VPS 服务器 | ⭐⭐⭐ |
+
+### 📖 详细教程
+
+完整的配置步骤、安全建议和故障排除指南，请查看：
+
+👉 **[🌐 远程外网连接完整教程](Remote-Internet-Access-Guide-Chinese)**
+
+该教程包含：
+- 🔐 **Tailscale 配置（最推荐）**：零配置、高安全性的跨网络访问方案
+- 🔄 **反向代理配置**：Nginx 和 Caddy 详细配置步骤（含 SSL/HTTPS）
+- 🔌 **端口转发设置**：路由器配置和公网 IP 访问
+- 🌐 **内网穿透方案**：frp、Ngrok、Cloudflare Tunnel 等工具使用
+- 🔒 **安全最佳实践**：HTTPS、防火墙、密码管理等
+- 🛠️ **故障排除指南**：常见问题和解决方案
 
 ---
 
@@ -560,6 +639,7 @@ AionUi --webui 2>&1 | tee aionui.log
 - [⚙️ 大模型配置](LLM-Configuration-Chinese) - 配置 AI 模型
 - [🤖 多 Agent 设置](ACP-Setup-Chinese) - 集成终端 AI 代理
 - [🔌 MCP 配置](MCP-Configuration-Guide-Chinese) - Model Context Protocol 设置
+- [🌐 远程外网连接教程](Remote-Internet-Access-Guide-Chinese) - 配置公网访问和 HTTPS
 - [❓ 常见问题](FAQ-Chinese) - 常见问题和解决方案
 
 ---
