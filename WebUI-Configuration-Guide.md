@@ -23,7 +23,7 @@ Select your use case:
 
 - 🏠 **[Local Use Only](#quick-start)**: Step 1 → Step 2
 - 📱 **[LAN Access](#remote)**: Step 1 → Step 2 → Step 3 (same network)
-- 🌐 **[Cross-Network Access](#tailscale)**: Step 1 → Step 2 → Step 3 (Tailscale)
+- 🌐 **[Cross-Network Access](#tailscale)** (Recommended): Step 1 → Step 2 → Step 3 (Tailscale)
 - 🖥️ **[Server Deployment](#server)**: Step 1 → Step 2 → Step 4
 
 ---
@@ -291,17 +291,25 @@ You can add more users through the WebUI:
 ---
 
 <a id="tailscale"></a>
-## 🔐 Using Tailscale for Cross-Network Access (Recommended)
+# 🌐 Cross-Network Remote Access
 
 > **Use Case**: Access from different networks (e.g., office computer accessing home server, or mobile data access)
 
-Using Tailscale allows cross-network access without router configuration or public IP:
+By configuring cross-network remote access, you can access your AionUi instance from any network environment without configuring routers or public IPs.
 
-1. Install Tailscale on both server and client devices
-2. Log in with the same Tailscale account
-3. Access using Tailscale's virtual IP (typically `100.x.x.x:25808`)
+> 💡 **Recommended Solution**: You can use remote software like Tailscale for cross-network access. After installing Tailscale, log in with the same account on both server and client devices, then access using the virtual IP assigned by Tailscale (typically `100.x.x.x:25808`).
 
-> 💡 **Detailed Tutorial**: For complete configuration steps and troubleshooting, see [Remote Internet Access Tutorial](Remote-Internet-Access-Guide)
+---
+
+<div align="center">
+
+# 📖 Detailed Tutorial
+
+**For complete configuration steps and troubleshooting, see:**
+
+## [🌐 Remote Internet Access Tutorial →](Remote-Internet-Access-Guide)
+
+</div>
 
 ---
 
