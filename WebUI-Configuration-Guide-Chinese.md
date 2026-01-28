@@ -256,14 +256,6 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 - **会话令牌**：使用 JWT 令牌进行安全会话管理
 - **Cookie 保护**：使用 HttpOnly 和 SameSite Cookie 防止 CSRF 攻击
 
-### 添加多个用户
-
-您可以通过 WebUI 添加更多用户：
-
-1. 以 admin 身份登录
-2. 导航到用户设置
-3. 添加具有自定义凭证的新用户
-
 ---
 
 <a id="tailscale"></a>
