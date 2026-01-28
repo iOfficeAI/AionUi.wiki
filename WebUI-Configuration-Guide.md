@@ -280,13 +280,6 @@ When AionUi starts in WebUI mode for the first time, a default admin user is aut
 - **Session Tokens**: JWT tokens for secure session management
 - **Cookie Protection**: HttpOnly and SameSite cookies for CSRF protection
 
-### Adding Multiple Users
-
-You can add more users through the WebUI:
-
-1. Log in as admin
-2. Navigate to User Settings
-3. Add new users with custom credentials
 
 ---
 
