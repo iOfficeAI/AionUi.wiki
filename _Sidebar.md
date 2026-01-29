@@ -24,7 +24,7 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [🎨 Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
 - [🔌 MCP Configuration](MCP-Configuration-Guide)
 - [🌐 WebUI Configuration(by Commond Line)](WebUI-Configuration-Guide)
-- [AionUi Remote Internet Access Tutorial](AionUi-Remote-Internet-Access-Tutorial)
+- [🌐 AionUi Remote Internet Access Tutorial](AionUi-Remote-Internet-Access-Tutorial)
 
 ### Support
 - [❓ FAQ](FAQ)
