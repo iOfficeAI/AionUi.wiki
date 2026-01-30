@@ -6,6 +6,12 @@ This tutorial explains how to configure AionUi for internet access, allowing you
 
 ---
 
+<div align="center">
+  <img src="assets/Images/login setting.png" alt="WebUI Login Settings" width="600" />
+</div>
+
+---
+
 ## 🎯 Use Cases
 
 - Access your home server while traveling

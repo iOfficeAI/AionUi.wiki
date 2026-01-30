@@ -6,6 +6,12 @@
 
 ---
 
+<div align="center">
+  <img src="assets/Images/login setting.png" alt="WebUI 登录设置" width="600" />
+</div>
+
+---
+
 ## 🎯 适用场景
 
 - 出差时访问家里的服务器
