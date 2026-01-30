@@ -7,7 +7,7 @@
 ---
 
 <div align="center">
-  <img src="assets/Images/login setting.png" alt="WebUI 登录设置" width="600" />
+  <img src="assets/Images/remote-telegram.png" alt="远程访问示意图" width="600" />
 </div>
 
 ---
