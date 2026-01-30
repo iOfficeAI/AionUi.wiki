@@ -161,6 +161,10 @@ AionUi 支持三种远程连接方式，根据您的使用场景选择：
    - 在登录页面使用手机扫描二维码，即可一键登录，无需输入密码
    - 更方便快捷，推荐使用此方式
    
+   <div align="center">
+     <img src="assets/Images/scan qr code.png" alt="扫描二维码登录" width="300" />
+   </div>
+   
    **方式二：用户名密码登录**
    
    - 用户名：`admin`

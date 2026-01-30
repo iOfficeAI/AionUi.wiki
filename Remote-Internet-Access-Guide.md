@@ -162,6 +162,10 @@ On the device you want to access AionUi from (using mobile phone as example), yo
    - On the login page, scan the QR code with your phone to log in instantly without entering a password
    - More convenient and faster, recommended to use this method
    
+   <div align="center">
+     <img src="assets/Images/scan qr code.png" alt="Scan QR Code to Login" width="300" />
+   </div>
+   
    **Method 2: Username and Password Login**
    
    - Username: `admin`
