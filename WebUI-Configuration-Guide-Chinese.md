@@ -23,9 +23,9 @@ WebUI 模式让您通过浏览器访问 AionUi，支持任意浏览器、局域�
 
 根据您的需求，选择对应的使用场景：
 
-- 🏠 **[仅本地使用](#quick-start)**：步骤 1 → 步骤 2
-- 📱 **[局域网访问](#remote)**：步骤 1 → 步骤 2 → 步骤 3（同一网络）
 - 🌐 **[跨网络访问](#tailscale)**（推荐）：步骤 1 → 步骤 2 → 步骤 3（Tailscale）
+- 📱 **[局域网访问](#remote)**：步骤 1 → 步骤 2 → 步骤 3（同一网络）
+- 🏠 **[仅本地使用](#quick-start)**：步骤 1 → 步骤 2
 - 🖥️ **[服务器部署](#server)**：步骤 1 → 步骤 2 → 步骤 4
 
 ---
@@ -35,12 +35,12 @@ WebUI 模式让您通过浏览器访问 AionUi，支持任意浏览器、局域�
 
 在开始之前，这里是各平台启动 WebUI 的常用命令：
 
-| 平台 | 本地访问 | 网络访问（局域网） |
+| 平台 | 本地访问 | **网络访问（局域网）** ⭐ |
 |------|---------|-------------------|
-| **Windows** | `AionUi.exe --webui` | `AionUi.exe --webui --remote` |
-| **macOS** | `/Applications/AionUi.app/Contents/MacOS/AionUi --webui` | `/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote` |
-| **Linux** | `AionUi --webui` | `AionUi --webui --remote` |
-| **Android** | `AionUi --no-sandbox --webui` | `AionUi --no-sandbox --webui --remote` |
+| **Windows** | `AionUi.exe --webui` | **`AionUi.exe --webui --remote`** |
+| **macOS** | `/Applications/AionUi.app/Contents/MacOS/AionUi --webui` | **`/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote`** |
+| **Linux** | `AionUi --webui` | **`AionUi --webui --remote`** |
+| **Android** | `AionUi --no-sandbox --webui` | **`AionUi --no-sandbox --webui --remote`** |
 
 > **提示**：如果命令找不到，请使用完整路径（见下方各平台详细说明）。Linux root 用户和 Android 需要添加 `--no-sandbox` 参数。
 
@@ -239,25 +239,6 @@ which AionUi
 
 ---
 
-<a id="auth"></a>
-## 🔐 认证设置
-
-### 默认凭证
-
-AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户：
-
-- **用户名**：`admin`
-- **密码**：随机生成的 12 位密码（在控制台显示）
-
-### 安全功能
-
-- **速率限制**：登录尝试受到速率限制（15 分钟内 5 次尝试）
-- **密码哈希**：使用 bcrypt 对密码进行哈希处理
-- **会话令牌**：使用 JWT 令牌进行安全会话管理
-- **Cookie 保护**：使用 HttpOnly 和 SameSite Cookie 防止 CSRF 攻击
-
----
-
 <a id="tailscale"></a>
 # 🌐 跨网络远程
 
@@ -313,26 +294,30 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 
 ---
 
-<a id="internet-access"></a>
-## 🌐 远程外网连接教程
+<a id="auth"></a>
+## 🔐 认证设置
 
-> **适用场景**：从互联网任何地方访问您的 AionUi 实例（如：出差时访问家里的服务器，或让团队成员远程访问）
+### 默认凭证
 
-通过配置公网访问，您可以从任何有网络的地方访问您的 AionUi。
+AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户：
 
-### 推荐方案：Tailscale
+- **用户名**：`admin`
+- **密码**：随机生成的 12 位密码（在控制台显示）
 
-使用 Tailscale 可以跨网络访问，无需配置路由器或公网 IP：
+### 安全功能
 
-1. 在服务器和客户端设备安装 Tailscale
-2. 登录同一 Tailscale 账号
-3. 使用 Tailscale 分配的虚拟 IP（通常是 `100.x.x.x:25808`）访问
+- **速率限制**：登录尝试受到速率限制（15 分钟内 5 次尝试）
+- **密码哈希**：使用 bcrypt 对密码进行哈希处理
+- **会话令牌**：使用 JWT 令牌进行安全会话管理
+- **Cookie 保护**：使用 HttpOnly 和 SameSite Cookie 防止 CSRF 攻击
 
----
+### 添加多个用户
 
-### 👉 **[🌐 远程外网连接完整教程](Remote-Internet-Access-Guide-Chinese)** 👈
+您可以通过 WebUI 添加更多用户：
 
-> 该教程包含 Tailscale 详细配置、反向代理、端口转发、内网穿透等所有方案的完整说明。
+1. 以 admin 身份登录
+2. 导航到用户设置
+3. 添加具有自定义凭证的新用户
 
 ---
 

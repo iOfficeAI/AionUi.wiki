@@ -21,9 +21,9 @@ WebUI mode allows you to access AionUi through a browser, supporting any browser
 
 Select your use case:
 
-- 🏠 **[Local Use Only](#quick-start)**: Step 1 → Step 2
-- 📱 **[LAN Access](#remote)**: Step 1 → Step 2 → Step 3 (same network)
 - 🌐 **[Cross-Network Access](#tailscale)** (Recommended): Step 1 → Step 2 → Step 3 (Tailscale)
+- 📱 **[LAN Access](#remote)**: Step 1 → Step 2 → Step 3 (same network)
+- 🏠 **[Local Use Only](#quick-start)**: Step 1 → Step 2
 - 🖥️ **[Server Deployment](#server)**: Step 1 → Step 2 → Step 4
 
 ---
@@ -33,12 +33,12 @@ Select your use case:
 
 Before starting, here are the common commands for starting WebUI on each platform:
 
-| Platform | Local Access | Network Access (LAN) |
+| Platform | Local Access | **Network Access (LAN)** ⭐ |
 |:---:|:---:|:---:|
-| **Windows** | `AionUi.exe --webui` | `AionUi.exe --webui --remote` |
-| **macOS** | `/Applications/AionUi.app/Contents/MacOS/AionUi --webui` | `/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote` |
-| **Linux** | `AionUi --webui` | `AionUi --webui --remote` |
-| **Android** | `AionUi --no-sandbox --webui` | `AionUi --no-sandbox --webui --remote` |
+| **Windows** | `AionUi.exe --webui` | **`AionUi.exe --webui --remote`** |
+| **macOS** | `/Applications/AionUi.app/Contents/MacOS/AionUi --webui` | **`/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote`** |
+| **Linux** | `AionUi --webui` | **`AionUi --webui --remote`** |
+| **Android** | `AionUi --no-sandbox --webui` | **`AionUi --no-sandbox --webui --remote`** |
 
 > **Tip**: If the command is not found, use the full path (see detailed instructions below for each platform). Linux root users and Android need to add the `--no-sandbox` parameter.
 
@@ -263,26 +263,6 @@ On first launch, you'll see your initial credentials:
 
 ---
 
-<a id="auth"></a>
-## 🔐 Authentication Setup
-
-### Default Credentials
-
-When AionUi starts in WebUI mode for the first time, a default admin user is automatically created:
-
-- **Username**: `admin`
-- **Password**: Randomly generated 12-character password (displayed in console)
-
-### Security Features
-
-- **Rate Limiting**: Login attempts are rate-limited (5 attempts per 15 minutes)
-- **Password Hashing**: Passwords are hashed using bcrypt
-- **Session Tokens**: JWT tokens for secure session management
-- **Cookie Protection**: HttpOnly and SameSite cookies for CSRF protection
-
-
----
-
 <a id="tailscale"></a>
 # 🌐 Cross-Network Remote Access
 
@@ -338,26 +318,30 @@ Open the displayed address in a browser on other devices (phone, tablet, etc.) a
 
 ---
 
-<a id="internet-access"></a>
-## 🌐 Remote Internet Access Tutorial
+<a id="auth"></a>
+## 🔐 Authentication Setup
 
-> **Use Case**: Access your AionUi instance from anywhere on the internet (e.g., accessing home server while traveling, or allowing team members to access remotely)
+### Default Credentials
 
-By configuring public internet access, you can access your AionUi from anywhere with an internet connection.
+When AionUi starts in WebUI mode for the first time, a default admin user is automatically created:
 
-### Recommended Solution: Tailscale
+- **Username**: `admin`
+- **Password**: Randomly generated 12-character password (displayed in console)
 
-Using Tailscale allows cross-network access without router configuration or public IP:
+### Security Features
 
-1. Install Tailscale on both server and client devices
-2. Log in with the same Tailscale account
-3. Access using Tailscale's virtual IP (typically `100.x.x.x:25808`)
+- **Rate Limiting**: Login attempts are rate-limited (5 attempts per 15 minutes)
+- **Password Hashing**: Passwords are hashed using bcrypt
+- **Session Tokens**: JWT tokens for secure session management
+- **Cookie Protection**: HttpOnly and SameSite cookies for CSRF protection
 
----
+### Adding Multiple Users
 
-### 👉 **[🌐 Complete Remote Internet Access Tutorial](Remote-Internet-Access-Guide)** 👈
+You can add more users through the WebUI:
 
-> This tutorial includes detailed Tailscale configuration, reverse proxy, port forwarding, tunneling, and all other solutions.
+1. Log in as admin
+2. Navigate to User Settings
+3. Add new users with custom credentials
 
 ---
 
