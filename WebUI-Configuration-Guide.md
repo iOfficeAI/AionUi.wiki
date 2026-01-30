@@ -6,14 +6,7 @@ This guide covers how to configure and use AionUi in WebUI mode, enabling browse
 
 ## 🎯 WebUI Mode Overview
 
-WebUI mode allows you to access AionUi through a browser, supporting any browser, remote access, secure login, and server deployment.
-
-**Configuration Process (4 Steps):**
-
-1. **Start WebUI** → Select platform, run startup command
-2. **First Login** → Open `http://localhost:25808` in browser, create account
-3. **LAN Access** (optional) → Use `--remote` for same network, Tailscale for cross-network
-4. **Server Deployment** (optional) → macOS uses LaunchAgent, Linux uses systemd
+WebUI mode allows you to access AionUi through a browser, supporting any browser, LAN access, cross-network remote access, and server deployment.
 
 ---
 
