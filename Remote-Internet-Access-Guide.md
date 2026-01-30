@@ -12,6 +12,17 @@ This tutorial explains how to configure AionUi for internet access, allowing you
 
 ---
 
+> 💡 **Turn AionUi into Your 24/7 Remote Assistant**
+> 
+> With this tutorial, you can easily configure AionUi's remote access features to achieve:
+> - 🌐 **Access from Anywhere**: Access your AionUi instance from anywhere with internet
+> - 📱 **Convenient Login**: Support QR code scan for one-click login, no need to remember complex passwords
+> - ⚡ **Quick Setup**: Complete configuration and start using in just 3-5 minutes
+> 
+> Whether accessing your home server while traveling or enabling remote collaboration for team members, it's all easy to achieve!
+
+---
+
 ## 🎯 Use Cases
 
 - Access your home server while traveling
