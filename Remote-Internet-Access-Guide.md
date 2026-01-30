@@ -155,7 +155,15 @@ On the device you want to access AionUi from (using mobile phone as example), yo
      <img src="assets/Images/remote-tail-login-page.jpg" alt="AionUi Login Page" width="300" />
    </div>
 
-4. **Login**: Use the login information shown in Step 1 AionUi interface
+4. **Login**: There are two login methods
+
+   **Method 1: QR Code Scan One-Click Login (Recommended)** ⭐
+   
+   - On the login page, scan the QR code with your phone to log in instantly without entering a password
+   - More convenient and faster, recommended to use this method
+   
+   **Method 2: Username and Password Login**
+   
    - Username: `admin`
    - Password: initial password shown in Step 1 WebUI settings
    
