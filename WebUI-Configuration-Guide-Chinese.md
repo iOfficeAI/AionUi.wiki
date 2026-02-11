@@ -26,7 +26,9 @@ WebUI 模式让您通过浏览器访问 AionUi，支持任意浏览器、局域�
 <a id="commands"></a>
 ## 📋 快速命令参考
 
-在开始之前，这里是各平台启动 WebUI 的常用命令：
+> 💡 **推荐**：优先使用界面方式启动 WebUI（见下方"快速开始"部分），更简单直观。
+
+如果您需要使用命令行，这里是各平台启动 WebUI 的常用命令：
 
 | 平台 | 本地访问 | **网络访问（局域网）** ⭐ |
 |------|---------|-------------------|
@@ -45,16 +47,52 @@ WebUI 模式让您通过浏览器访问 AionUi，支持任意浏览器、局域�
 <a id="quick-start"></a>
 ## 🚀 快速开始
 
-### 第一步：启动 WebUI 模式
+### 方式一：在界面中启动（推荐）⭐
+
+1. **打开 AionUi 应用**
+2. **进入 WebUI 设置**：点击左侧菜单中的 "WebUI" 选项
+3. **启用 WebUI**：
+   - 打开 "启用 WebUI" 开关
+   - 如需局域网访问，同时打开 "允许局域网访问" 开关
+4. **查看访问地址**：启动成功后，界面会显示访问地址和登录信息
+
+<div align="center">
+  <img src="assets/Images/webui setting.png" alt="AionUi WebUI 设置界面" width="600" />
+</div>
+
+> 💡 **提示**：界面操作更简单直观，推荐使用此方式启动 WebUI。
+
+### 配置 Channels（可选）
+
+在 WebUI 设置页面中，您还可以配置 Channels，将 AionUi 连接到 Telegram、Lark 等聊天平台：
+
+1. **在 WebUI 设置页面中**，向下滚动到 **"Channels"** 部分
+2. **添加 Channel**：
+   - 点击 "添加 Channel" 或相应的配置按钮
+   - 选择要连接的平台（如 Telegram、Lark 等）
+   - 按照提示完成配置（通常需要提供 Bot Token 或 Webhook URL）
+3. **使用 Channel**：配置完成后，您可以通过对应的聊天平台与 AionUi 对话
+
+> 💡 **提示**：Channels 配置是可选的，主要用于通过第三方聊天平台访问 AionUi。如果只需要通过浏览器访问，可以跳过此步骤。
 
 ---
 
-### 🪟 Windows
+### 方式二：命令行启动（备选方案）
+
+如果您更喜欢使用命令行，可以在终端运行以下命令：
+
+#### 🪟 Windows
 
 **打开命令提示符或 PowerShell，运行：**
 
 ```cmd
 AionUi.exe --webui
+```
+
+如需局域网访问：
+
+```cmd
+AionUi.exe --webui --remote
 ```
 
 如果命令找不到，使用完整路径：
@@ -63,9 +101,7 @@ AionUi.exe --webui
 "C:\Program Files\AionUi\AionUi.exe" --webui
 ```
 
----
-
-### 🍎 macOS
+#### 🍎 macOS
 
 **打开终端，运行：**
 
@@ -73,11 +109,13 @@ AionUi.exe --webui
 /Applications/AionUi.app/Contents/MacOS/AionUi --webui
 ```
 
----
+如需局域网访问：
 
-### 🐧 Linux
+```bash
+/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote
+```
 
-**打开终端，运行：**
+#### 🐧 Linux
 
 **桌面环境（非 root 用户）：**
 
@@ -262,6 +300,15 @@ which AionUi
 
 ### 步骤 1：启用局域网访问
 
+**方式一：在界面中启用（推荐）⭐**
+
+1. 打开 AionUi 应用
+2. 进入 WebUI 设置页面
+3. 打开 "启用 WebUI" 开关
+4. 打开 "允许局域网访问" 开关
+
+**方式二：使用命令行（备选方案）**
+
 在启动命令中添加 `--remote` 标志：
 
 - **Windows**: `AionUi.exe --webui --remote`
@@ -304,13 +351,9 @@ AionUi 首次在 WebUI 模式下启动时，会自动创建默认管理员用户
 - **会话令牌**：使用 JWT 令牌进行安全会话管理
 - **Cookie 保护**：使用 HttpOnly 和 SameSite Cookie 防止 CSRF 攻击
 
-### 添加多个用户
+### 用户说明
 
-您可以通过 WebUI 添加更多用户：
-
-1. 以 admin 身份登录
-2. 导航到用户设置
-3. 添加具有自定义凭证的新用户
+> ⚠️ **重要**：WebUI 目前仅支持单用户（admin）。多用户功能正在开发中。
 
 ---
 
@@ -412,24 +455,41 @@ sudo journalctl -u aionui-webui.service | grep "WebUI"
 <a id="password"></a>
 ## 🔑 密码管理
 
-### 重置管理员密码
+### 在界面中管理密码（推荐）⭐
 
-> 💡 **提示**：目前 WebUI 暂不支持在界面中自定义修改密码。如需修改密码，请使用 `--resetpass` 命令重置为新的随机密码。
+在 AionUi 应用界面中，您可以方便地管理 WebUI 密码：
 
-如果您忘记管理员密码或需要修改密码，可以在终端运行 `--resetpass` 命令：
+1. **打开 AionUi 应用**
+2. **进入 WebUI 设置**：点击左侧菜单中的 "WebUI" 选项
+3. **查看密码**：
+   - 首次启动时，密码会以明文显示，可以直接复制
+   - 复制后密码会自动隐藏为 `******`
+4. **重置密码**：
+   - 点击密码旁边的刷新图标 🔄
+   - 会弹出设置新密码的对话框
+   - 可以设置自定义密码，或生成随机密码
+5. **修改密码**：
+   - 在设置新密码对话框中输入新密码并确认
+   - 密码设置成功后，之前的会话令牌会失效，需要重新登录
+
+> 💡 **提示**：界面操作更简单直观，推荐使用此方式管理密码。
+
+### 使用命令行重置密码（备选方案）
+
+如果您更喜欢使用命令行，也可以在终端运行 `--resetpass` 命令：
 
 **各平台命令：**
 
-- **Windows**: `AionUi.exe --resetpass`（或 `AionUi.exe --resetpass username` 指定用户）
-- **macOS**: `/Applications/AionUi.app/Contents/MacOS/AionUi --resetpass`（或指定用户）
-- **Linux**: `AionUi --resetpass`（或 `AionUi --resetpass username` 指定用户）
+- **Windows**: `AionUi.exe --resetpass`
+- **macOS**: `/Applications/AionUi.app/Contents/MacOS/AionUi --resetpass`
+- **Linux**: `AionUi --resetpass`
 
-> **提示**：如果命令找不到，请使用完整路径（参考上方"快速开始"部分的路径）。
+> **提示**：如果命令找不到，请使用完整路径（参考下方"命令行启动方式"部分的路径）。
 
 **运行 `--resetpass` 时会发生什么：**
 
 1. 连接到数据库
-2. 找到指定的用户（默认：`admin`）
+2. 找到 admin 用户
 3. 生成新的随机 12 位密码
 4. 更新数据库中的密码哈希
 5. 轮换 JWT 密钥（使所有先前的令牌无效）

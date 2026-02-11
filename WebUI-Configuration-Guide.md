@@ -24,7 +24,9 @@ Select your use case:
 <a id="commands"></a>
 ## 📋 Quick Command Reference
 
-Before starting, here are the common commands for starting WebUI on each platform:
+> 💡 **Recommended**: Prefer using the interface method to start WebUI (see "Quick Start" section below), which is simpler and more intuitive.
+
+If you need to use command line, here are the common commands for starting WebUI on each platform:
 
 | Platform | Local Access | **Network Access (LAN)** ⭐ |
 |:---:|:---:|:---:|
@@ -43,29 +45,61 @@ Before starting, here are the common commands for starting WebUI on each platfor
 <a id="quick-start"></a>
 ## 🚀 Quick Start
 
-### Step 1: Start WebUI Mode
+### Method 1: Start in Interface (Recommended) ⭐
+
+1. **Open AionUi Application**
+2. **Go to WebUI Settings**: Click "WebUI" option in the left menu
+3. **Enable WebUI**:
+   - Turn on the "Enable WebUI" switch
+   - For LAN access, also turn on the "Allow LAN Access" switch
+4. **View Access Address**: After successful startup, the interface will display the access address and login information
+
+<div align="center">
+  <img src="assets/Images/webui setting.png" alt="AionUi WebUI Settings Interface" width="600" />
+</div>
+
+> 💡 **Tip**: Interface operations are simpler and more intuitive. This method is recommended.
+
+### Configure Channels (Optional)
+
+In the WebUI settings page, you can also configure Channels to connect AionUi to chat platforms like Telegram, Lark, etc.:
+
+1. **In the WebUI Settings page**, scroll down to the **"Channels"** section
+2. **Add Channel**:
+   - Click "Add Channel" or the corresponding configuration button
+   - Select the platform to connect (e.g., Telegram, Lark, etc.)
+   - Follow the prompts to complete the configuration (usually requires providing Bot Token or Webhook URL)
+3. **Use Channel**: After configuration, you can chat with AionUi through the corresponding chat platform
+
+> 💡 **Tip**: Channels configuration is optional and mainly used to access AionUi through third-party chat platforms. If you only need browser access, you can skip this step.
 
 ---
 
-### 🪟 Windows
+### Method 2: Start via Command Line (Alternative)
+
+If you prefer using command line, you can run the following commands in terminal:
+
+#### 🪟 Windows
 
 **Open Command Prompt or PowerShell, and run:**
-
-Method 1: Using full path
-
-```cmd
-"C:\Program Files\AionUi\AionUi.exe" --webui
-```
-
-Method 2: If AionUi is in your PATH
 
 ```cmd
 AionUi.exe --webui
 ```
 
----
+For LAN access:
 
-### 🍎 macOS
+```cmd
+AionUi.exe --webui --remote
+```
+
+If command not found, use full path:
+
+```cmd
+"C:\Program Files\AionUi\AionUi.exe" --webui
+```
+
+#### 🍎 macOS
 
 **Open Terminal, and run:**
 
@@ -73,13 +107,15 @@ AionUi.exe --webui
 /Applications/AionUi.app/Contents/MacOS/AionUi --webui
 ```
 
----
+For LAN access:
 
-### 🐧 Linux
+```bash
+/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote
+```
 
-**Open Terminal, and select the command based on your user type:**
+#### 🐧 Linux
 
-Desktop Environment (Non-root User):
+**Desktop Environment (Non-root User):**
 
 Local Access:
 
@@ -93,43 +129,19 @@ Network Access (LAN):
 AionUi --webui --remote
 ```
 
-Alternative Methods:
-
-Using system path:
-
-```bash
-AionUi --webui
-```
-
-Or using full path:
-
-```bash
-/usr/bin/AionUi --webui
-```
-
-For AppImage:
-
-```bash
-./AionUi-*.AppImage --webui
-```
-
----
-
 **Root User:**
 
-If using root user, you need to add `--no-sandbox` flag.
-
-Local Access:
+If using root user, you need to add `--no-sandbox` flag:
 
 ```bash
 sudo AionUi --webui --no-sandbox
-```
-
-Network Access (LAN):
-
-```bash
 sudo AionUi --webui --remote --no-sandbox
 ```
+
+**Alternative Methods:**
+
+- Using full path: `/usr/bin/AionUi --webui`
+- Using AppImage: `./AionUi-*.AppImage --webui`
 
 ---
 
@@ -286,6 +298,15 @@ By configuring cross-network remote access, you can access your AionUi instance 
 
 ### Step 1: Enable LAN Access
 
+**Method 1: Enable in Interface (Recommended) ⭐**
+
+1. Open AionUi application
+2. Go to WebUI Settings page
+3. Turn on the "Enable WebUI" switch
+4. Turn on the "Allow LAN Access" switch
+
+**Method 2: Use Command Line (Alternative)**
+
 Add the `--remote` flag to your startup command:
 
 - **Windows**: `AionUi.exe --webui --remote`
@@ -328,13 +349,9 @@ When AionUi starts in WebUI mode for the first time, a default admin user is aut
 - **Session Tokens**: JWT tokens for secure session management
 - **Cookie Protection**: HttpOnly and SameSite cookies for CSRF protection
 
-### Adding Multiple Users
+### User Information
 
-You can add more users through the WebUI:
-
-1. Log in as admin
-2. Navigate to User Settings
-3. Add new users with custom credentials
+> ⚠️ **Important**: WebUI currently supports single user (admin) only. Multi-user functionality is under development.
 
 ---
 
@@ -436,11 +453,28 @@ sudo journalctl -u aionui-webui.service | grep "WebUI"
 <a id="password"></a>
 ## 🔑 Password Management
 
-### Reset Admin Password
+### Manage Password in Interface (Recommended) ⭐
 
-> 💡 **Tip**: Currently, WebUI does not support custom password changes in the interface. To change your password, use the `--resetpass` command to reset it to a new random password.
+In the AionUi application interface, you can easily manage WebUI passwords:
 
-If you forget your admin password or need to change it, run the `--resetpass` command in terminal:
+1. **Open AionUi Application**
+2. **Go to WebUI Settings**: Click "WebUI" option in the left menu
+3. **View Password**:
+   - On first startup, password is displayed in plaintext and can be copied directly
+   - After copying, password automatically hides as `******`
+4. **Reset Password**:
+   - Click the refresh icon 🔄 next to the password
+   - A dialog will pop up to set a new password
+   - You can set a custom password or generate a random one
+5. **Change Password**:
+   - Enter and confirm the new password in the dialog
+   - After successful password change, previous session tokens will be invalidated and you need to log in again
+
+> 💡 **Tip**: Interface operations are simpler and more intuitive. This method is recommended.
+
+### Reset Password via Command Line (Alternative)
+
+If you prefer using command line, you can also run the `--resetpass` command in terminal:
 
 #### Windows
 

@@ -375,8 +375,11 @@ Open port 25808 in "System Settings" → "Network" → "Firewall".
 ### 💡 Server Deployment Advantages
 
 - ✅ **24/7 Operation**: Server auto-restarts, no manual maintenance needed
-- ✅ **Multi-user Access**: Supports multiple users simultaneously
 - ✅ **Stable and Reliable**: Cloud servers typically have better network and stability
+- ✅ **Public Network Access**: Access your AionUi instance directly via public IP or domain
+- ✅ **Remote Access**: Access your AionUi instance from anywhere
+
+> ⚠️ **Note**: WebUI currently supports single user (admin) only. Multi-user functionality is under development.
 - ✅ **Public Internet Access**: Direct access via public IP or domain
 
 ---
