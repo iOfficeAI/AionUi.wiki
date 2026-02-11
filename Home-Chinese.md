@@ -10,6 +10,8 @@ AionUi 是基于 Google Gemini CLI 改造而来的桌面 GUI 应用，是一个�
 
 ### 核心功能
 - **多代理模式**: 无缝集成多个终端 AI 代理（Gemini CLI、Claude Code、Qwen Code、CodeX、iFlow CLI、Goose、Augment Code、Kimi CLI、OpenCode、Factory Droid 等）
+- **WebUI 模式**: 基于浏览器的访问，支持远程连接、二维码登录和 24/7 远程助手功能
+- **Channels 集成**: 连接 Telegram、Lark 等聊天平台，实现无缝 AI 交互
 - **AI 图像生成与编辑**: 由 Gemini 2.5 Flash Image Preview 驱动的智能图像生成、编辑和识别
 - **文件管理**: 批量重命名、自动整理、智能分类、文件合并
 - **多任务处理**: 多会话管理，无任务混淆，独立记忆，双倍效率

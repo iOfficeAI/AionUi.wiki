@@ -10,6 +10,8 @@ AionUi is a desktop GUI application based on Google Gemini CLI, a free AI assist
 
 ### Key Features
 - **Multi-Agent Mode**: Seamlessly integrate multiple terminal AI agents (Gemini CLI, Claude Code, Qwen Code, CodeX, iFlow CLI, Goose, Augment Code, Kimi CLI, OpenCode, Factory Droid, etc.)
+- **WebUI Mode**: Browser-based access with remote connection support, QR code login, and 24/7 remote assistant capabilities
+- **Channels Integration**: Connect to Telegram, Lark, and other chat platforms for seamless AI interaction
 - **AI Image Generation & Editing**: Intelligent image generation, editing, and recognition powered by Gemini 2.5 Flash Image Preview
 - **File Management**: Batch renaming, auto organization, smart classification, file merging
 - **Multi-Task Processing**: Multiple conversations, no task confusion, independent memory, double efficiency
