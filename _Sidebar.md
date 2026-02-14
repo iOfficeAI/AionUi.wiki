@@ -25,6 +25,7 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [🔌 MCP Configuration](MCP-Configuration-Guide)
 - [💻 WebUI Configuration(by Commond Line)](WebUI-Configuration-Guide)
 - [🌐 AionUi Remote Internet Access Tutorial](Remote-Internet-Access-Guide)
+- [🤖 DingTalk Bot Setup](DingTalk-Bot-Setup-Guide)
 
 ### Support
 - [❓ FAQ](FAQ)

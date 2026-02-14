@@ -54,6 +54,12 @@ Welcome to AionUi's comprehensive configuration and usage guides! This section p
 - Background service deployment
 - Password management
 
+### [DingTalk Bot Setup](DingTalk-Bot-Setup-Guide)
+**Create and configure DingTalk bot**
+- Create bot application on DingTalk Open Platform
+- Configure credentials in AionUi
+- Authorize users and start conversations
+- Troubleshooting common issues
 
 ## ❓ Support & Troubleshooting
 

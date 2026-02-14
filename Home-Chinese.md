@@ -30,6 +30,7 @@ AionUi 是基于 Google Gemini CLI 改造而来的桌面 GUI 应用，是一个�
 | [助手配置](Assistant-Configuration-Guide-Chinese) | 创建和配置自定义助手，设置Rules和Skills | 高级 | 10-15分钟 |
 | [MCP配置](MCP-Configuration-Guide-Chinese) | 配置Model Context Protocol服务，扩展AI助手功能 | 高级 | 10-15分钟 |
 | [WebUI配置](WebUI-Configuration-Guide-Chinese) | 配置WebUI模式实现浏览器访问和远程连接 | 中级 | 5-10分钟 |
+| [钉钉机器人设置](DingTalk-Bot-Setup-Guide-Chinese) | 创建和配置钉钉机器人以连接 AionUi | 中级 | 10-15分钟 |
 | [常见问题](FAQ-Chinese) | 常见问题和解决方案，故障排除指南 | - | - |
 
 ---

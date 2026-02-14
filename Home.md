@@ -30,6 +30,7 @@ AionUi is a desktop GUI application based on Google Gemini CLI, a free AI assist
 | [Assistant Configuration](Assistant-Configuration-Guide) | Create and configure custom assistants, set up Rules and Skills | Advanced | 10-15 minutes |
 | [MCP Configuration](MCP-Configuration-Guide) | Configure Model Context Protocol services to extend AI assistant capabilities | Advanced | 10-15 minutes |
 | [WebUI Configuration](WebUI-Configuration-Guide) | Configure WebUI mode for browser access and remote connections | Intermediate | 5-10 minutes |
+| [DingTalk Bot Setup](DingTalk-Bot-Setup-Guide) | Create and configure DingTalk bot to connect with AionUi | Intermediate | 10-15 minutes |
 | [FAQ](FAQ) | Common questions and solutions, troubleshooting guide | - | - |
 
 ---
