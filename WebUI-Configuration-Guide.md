@@ -486,11 +486,7 @@ Open **Command Prompt** or **PowerShell**, and run:
 "C:\Program Files\AionUi\AionUi.exe" --resetpass
 ```
 
-**Or for a specific user:**
-
-```cmd
-"C:\Program Files\AionUi\AionUi.exe" --resetpass username
-```
+> ⚠️ **Note**: Currently only the `admin` user is supported. The `username` parameter is reserved for future multi-user functionality.
 
 #### macOS
 
@@ -502,11 +498,7 @@ Open **Terminal**, and run:
 /Applications/AionUi.app/Contents/MacOS/AionUi --resetpass
 ```
 
-**Or for a specific user:**
-
-```bash
-/Applications/AionUi.app/Contents/MacOS/AionUi --resetpass username
-```
+> ⚠️ **Note**: Currently only the `admin` user is supported. The `username` parameter is reserved for future multi-user functionality.
 
 #### Linux
 
@@ -518,11 +510,7 @@ Open **Terminal**, and run:
 AionUi --resetpass
 ```
 
-**Or for a specific user:**
-
-```bash
-AionUi --resetpass username
-```
+> ⚠️ **Note**: Currently only the `admin` user is supported. The `username` parameter is reserved for future multi-user functionality.
 
 **What happens when you run `--resetpass`:**
 

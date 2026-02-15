@@ -56,6 +56,15 @@
 
 ## 🤖 AI 模型与代理
 
+### Q: AionUi 是 Claude Cowork 的替代方案吗？
+
+**A:** 是的！AionUi 是一个**免费开源的 Claude Cowork 替代方案**，提供：
+- **多 Agent 协作** - 在统一图形界面中无缝集成和管理多个 AI Agent（Claude Code、Gemini CLI、Qwen Code、Codex 等 15+ 工具）
+- **自动化任务执行** - AI Agent 可独立执行任务、运行脚本、读写文件、操作工具，自动完成任务
+- **工作流自动化** - 完整的工作流自动化能力，类似 Claude Cowork，支持文件系统操作和任务自动完成
+- **跨平台支持** - 支持 macOS、Windows 和 Linux
+- **免费开源** - 完整的开源解决方案，无订阅费用
+
 ### Q: Gemini CLI 和多Agent模式有什么区别？
 
 **A:** 主要区别：
@@ -227,7 +236,12 @@
 
 ### Q: AionUi 是开源的吗？
 
-**A:** 是的！AionUi 是开源的，可在 GitHub 上获得。我们欢迎社区的贡献。
+**A:** 是的！AionUi **完全免费开源**，可在 GitHub 上获得。作为 Claude Cowork 开源替代方案，AionUi 提供：
+- 完整的源代码访问
+- 社区驱动的开发
+- 无订阅费用或隐藏成本
+- 透明的开发过程
+- 我们欢迎社区的贡献
 
 ---
 

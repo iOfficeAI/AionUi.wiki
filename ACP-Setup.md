@@ -6,9 +6,11 @@ This tutorial will detail how to configure and use Multi-Agent Mode in AionUi, i
 
 ## 🎯 Multi-Agent Mode Overview
 
-Multi-Agent Mode is one of AionUi's core features, allowing you to use different AI agents in a unified interface. These external CLI tools are integrated through ACP (Agent Communication Protocol) with the following characteristics:
+Multi-Agent Mode is one of AionUi's core features, making AionUi a **free and open source Claude Cowork alternative** with **multi-agent collaboration** capabilities. It allows you to use different AI agents in a unified interface. These external CLI tools are integrated through ACP (Agent Communication Protocol) with the following characteristics:
 
-- **Unified Interface Management**: All agents operate in the same interface
+- **Unified Interface Management**: All agents operate in the same interface - no more command line needed
+- **Automated Task Execution**: AI agents can independently execute tasks, run scripts, read/write files, and operate tools automatically
+- **Workflow Automation**: Complete workflow automation capabilities similar to Claude Cowork, with file system operations and task completion
 - **Independent Functionality**: Each agent maintains its original features and capabilities
 - **Protocol Standardization**: Standardized communication through ACP protocol
 - **Flexible Extension**: Supports integration of more CLI tools that comply with ACP protocol
@@ -27,6 +29,12 @@ Multi-Agent Mode is one of AionUi's core features, allowing you to use different
 | **Kimi CLI** | `kimi` | ✅ Supported |
 | **OpenCode** | `opencode` | ✅ Supported |
 | **Factory Droid** | `droid` | ✅ Supported |
+| **CodeBuddy** | `codebuddy` | ✅ Supported |
+| **GitHub Copilot** | `copilot` | ✅ Supported |
+| **Qoder CLI** | `qodercli` | ✅ Supported |
+| **Mistral Vibe** | `vibe-acp` | ✅ Supported |
+| **Nano Bot** | `nanobot` | ✅ Supported |
+| **OpenClaw** | `openclaw` | ✅ Supported |
 | **Gemini CLI** | Built into AionUi | ✅ Enabled by default |
 
 > 💡 **Tip**: AionUi also supports **Custom Agents**, allowing you to configure any CLI tool that complies with the ACP protocol in the settings.

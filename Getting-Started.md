@@ -1,6 +1,6 @@
 # 🚀 AionUi Quick Start Guide
 
-Welcome to AionUi! This guide will help you install, configure, and start using AionUi in just 5 minutes.
+Welcome to AionUi - the **free and open source Claude Cowork alternative**! This guide will help you install, configure, and start using AionUi in just 5 minutes. AionUi provides multi-agent collaboration, automated task execution, workflow automation, and file system operations - all in a unified graphical interface.
 
 **[English](Getting-Started)** | [简体中文](Getting-Started-Chinese)
 

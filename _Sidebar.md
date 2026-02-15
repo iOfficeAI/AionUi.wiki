@@ -26,6 +26,9 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [💻 WebUI Configuration(by Commond Line)](WebUI-Configuration-Guide)
 - [🌐 AionUi Remote Internet Access Tutorial](Remote-Internet-Access-Guide)
 - [🤖 DingTalk Bot Setup](DingTalk-Bot-Setup-Guide)
+- [⏰ Scheduled Tasks Guide](Scheduled-Tasks-Guide)
+- [🛠️ AI Assistants & Skills Ecosystem](AI-Assistants-Ecosystem-Guide)
+- [📄 Preview Panel Guide](Preview-Panel-Guide)
 
 ### Support
 - [❓ FAQ](FAQ)
@@ -62,6 +65,9 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [🎨 Image Generation](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
 - [🔌 MCP Configuration](MCP-Configuration-Guide)
 - [🌐 WebUI Configuration](WebUI-Configuration-Guide)
+- [⏰ Scheduled Tasks](Scheduled-Tasks-Guide)
+- [🛠️ AI Assistants & Skills](AI-Assistants-Ecosystem-Guide)
+- [📄 Preview Panel](Preview-Panel-Guide)
 - [❓ FAQ](FAQ)
 
 ---

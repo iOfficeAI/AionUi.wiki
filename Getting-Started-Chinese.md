@@ -1,6 +1,6 @@
 # 🚀 AionUi 快速入门指南
 
-欢迎使用 AionUi！本指南将帮助你在 5 分钟内完成安装、配置并开始使用 AionUi。
+欢迎使用 AionUi - **免费开源的 Claude Cowork 替代方案**！本指南将帮助你在 5 分钟内完成安装、配置并开始使用 AionUi。AionUi 提供多 Agent 协作、自动化任务执行、工作流自动化和文件系统操作 - 全部集成在统一图形界面中。
 
 [English](Getting-Started) | **[简体中文](Getting-Started-Chinese)**
 

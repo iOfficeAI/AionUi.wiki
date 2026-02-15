@@ -6,9 +6,11 @@
 
 ## 🎯 多Agent模式概览
 
-多Agent模式是 AionUi 的核心功能之一，让你可以在统一的界面中使用不同的 AI 代理。这些外部 CLI 工具通过 ACP（Agent Communication Protocol）协议接入，具有以下特点：
+多Agent模式是 AionUi 的核心功能之一，使 AionUi 成为具备**多 Agent 协作**能力的**免费开源 Claude Cowork 替代方案**。它让你可以在统一的界面中使用不同的 AI 代理。这些外部 CLI 工具通过 ACP（Agent Communication Protocol）协议接入，具有以下特点：
 
-- **统一界面管理**：所有代理都在同一个界面中操作
+- **统一界面管理**：所有代理都在同一个界面中操作 - 告别命令行
+- **自动化任务执行**：AI Agent 可独立执行任务、运行脚本、读写文件、操作工具，自动完成任务
+- **工作流自动化**：完整的工作流自动化能力，类似 Claude Cowork，支持文件系统操作和任务自动完成
 - **独立功能**：每个代理保持其原有的功能和特性
 - **协议标准化**：通过 ACP 协议实现标准化的通信
 - **灵活扩展**：支持接入更多符合 ACP 协议的 CLI 工具
@@ -27,6 +29,12 @@
 | **Kimi CLI** | `kimi` | ✅ 已支持 |
 | **OpenCode** | `opencode` | ✅ 已支持 |
 | **Factory Droid** | `droid` | ✅ 已支持 |
+| **CodeBuddy** | `codebuddy` | ✅ 已支持 |
+| **GitHub Copilot** | `copilot` | ✅ 已支持 |
+| **Qoder CLI** | `qodercli` | ✅ 已支持 |
+| **Mistral Vibe** | `vibe-acp` | ✅ 已支持 |
+| **Nano Bot** | `nanobot` | ✅ 已支持 |
+| **OpenClaw** | `openclaw` | ✅ 已支持 |
 | **Gemini CLI** | 内置在 AionUi 中 | ✅ 默认启用 |
 
 > 💡 **提示**：AionUi 还支持**自定义 Agent**，你可以在设置中配置任何符合 ACP 协议的 CLI 工具。

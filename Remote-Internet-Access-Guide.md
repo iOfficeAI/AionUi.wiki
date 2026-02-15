@@ -42,12 +42,14 @@ AionUi supports three remote connection methods. Choose based on your use case:
 |:---:|:---|:---|:---|
 | **1. [LAN Connection](WebUI-Configuration-Guide#remote)** | Access from devices on same WiFi/LAN | Phone and computer on same WiFi, use `--remote` parameter | [View Guide →](WebUI-Configuration-Guide#remote) |
 | **2. [Remote Software (Tailscale)](#solution-1-tailscale-most-recommended)** | Cross-network access (e.g., office to home) | Use VPN software like Tailscale, no public IP or server needed | [View Guide →](#solution-1-tailscale-most-recommended) |
-| **3. [Server Deployment](#solution-2-server-deployment)** | Multi-user access, 24/7 operation | Deploy on cloud server, access directly via public IP | [View Guide →](#solution-2-server-deployment) |
+| **3. [Server Deployment](#solution-2-server-deployment)** | 24/7 operation, public access | Deploy on cloud server, access directly via public IP | [View Guide →](#solution-2-server-deployment) |
 
 > 💡 **How to Choose?**
 > - Using on same WiFi → Choose **LAN Connection**
 > - Access from office to home, or mobile using cellular data → Choose **Remote Software (Tailscale)**
-> - Need multi-user access or 24/7 operation → Choose **Server Deployment**
+> - Need 24/7 operation or public internet access → Choose **Server Deployment**
+
+> ⚠️ **Note**: WebUI currently supports single user (admin) only. Multiple people can access using the same admin account, but separate user accounts are not supported yet.
 
 ---
 
@@ -59,14 +61,14 @@ AionUi supports three remote connection methods. Choose based on your use case:
 | Solution | One-Sentence Description | Who Should Use |
 |:---:|:---|:---|
 | **🔐 Tailscale** | Install software, log in, and you're done | People who need cross-network access |
-| **🖥️ Server Deployment** | Deploy on cloud server for direct internet access | People with cloud server, need multi-user access |
+| **🖥️ Server Deployment** | Deploy on cloud server for direct internet access | People with cloud server, need 24/7 operation or public access |
 
 ### Detailed Comparison
 
 | Solution | Difficulty | Requirements | Use Case |
 |:---:|:---:|:---|:---|
 | **Tailscale** | ⭐ Very Easy | Install software | Cross-network access, personal use |
-| **Server Deployment** | ⭐⭐ Medium | Cloud server | Multi-user access, 24/7 operation |
+| **Server Deployment** | ⭐⭐ Medium | Cloud server | 24/7 operation, public internet access |
 
 ---
 
@@ -248,10 +250,12 @@ If you have a cloud server (e.g., AWS, Alibaba Cloud, Tencent Cloud, etc.), you 
 
 ### When to Use?
 
-- Need multiple users to access simultaneously
 - Need 24/7 operation
 - Need stable public internet access
 - Have cloud server resources
+- Want to access from anywhere via public IP
+
+> ⚠️ **Note**: WebUI currently supports single user (admin) only. Multiple people can access using the same admin account, but separate user accounts are not supported yet.
 
 ### Prerequisites
 

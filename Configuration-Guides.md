@@ -61,6 +61,27 @@ Welcome to AionUi's comprehensive configuration and usage guides! This section p
 - Authorize users and start conversations
 - Troubleshooting common issues
 
+### [Scheduled Tasks Guide](Scheduled-Tasks-Guide)
+**Automate your work with scheduled tasks**
+- Natural language task setup
+- Cron expression guide
+- Task management and scheduling
+- Use cases and examples
+
+### [AI Assistants & Skills Ecosystem](AI-Assistants-Ecosystem-Guide)
+**Comprehensive guide to assistants and skills**
+- 11 built-in professional assistants
+- Built-in skills overview
+- Custom skill creation
+- Assistant configuration and usage
+
+### [Preview Panel Guide](Preview-Panel-Guide)
+**File preview and editing system**
+- Supported file formats (10+ formats)
+- Real-time editing capabilities
+- Multi-tab management
+- Version history and file tracking
+
 ## ❓ Support & Troubleshooting
 
 ### [FAQ](FAQ)

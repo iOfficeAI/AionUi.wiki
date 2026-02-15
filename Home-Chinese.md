@@ -6,16 +6,43 @@
 
 ## 🌟 什么是 AionUi？
 
-AionUi 是基于 Google Gemini CLI 改造而来的桌面 GUI 应用，是一个在您电脑上运行的免费 AI 助手。把它想象成一个智能助手，可以与您聊天并完成任务 - 从整理文件到分析数据，都通过简单的对话完成。
+AionUi 是一个**免费开源的 Claude Cowork 替代方案** - 为您的命令行 AI 工具提供统一图形界面的桌面 GUI 应用。基于 Google Gemini CLI，AionUi 作为强大的多 Agent 桌面应用，具备自动化任务执行、工作流自动化和文件系统操作能力。把它想象成一个智能助手，可以与您聊天并完成任务 - 从整理文件到分析数据，都通过简单的对话完成。
+
+**核心定位：**
+- 🆓 **免费开源** - 完整的 Claude Cowork 开源替代方案
+- 🤝 **多 Agent 协作** - 在统一界面中无缝集成和管理多个 AI Agent
+- ⚙️ **自动化任务执行** - AI Agent 可独立执行任务、运行脚本、操作工具，自动完成任务
+- 📁 **文件系统操作** - 完整的文件系统访问和操作能力，实现完整的工作流自动化
+- 🔄 **工作流自动化** - 完整的工作流自动化能力，类似 Claude Cowork
+- 🌐 **跨平台支持** - 支持 macOS、Windows 和 Linux
 
 ### 核心功能
-- **多代理模式**: 无缝集成多个终端 AI 代理（Gemini CLI、Claude Code、Qwen Code、CodeX、iFlow CLI、Goose、Augment Code、Kimi CLI、OpenCode、Factory Droid 等）
-- **WebUI 模式**: 基于浏览器的访问，支持远程连接、二维码登录和 24/7 远程助手功能
-- **Channels 集成**: 连接 Telegram、Lark 等聊天平台，实现无缝 AI 交互
-- **AI 图像生成与编辑**: 由 Gemini 2.5 Flash Image Preview 驱动的智能图像生成、编辑和识别
-- **文件管理**: 批量重命名、自动整理、智能分类、文件合并
-- **多任务处理**: 多会话管理，无任务混淆，独立记忆，双倍效率
-- **多 API Key 轮换服务**: 多密钥自动轮换，智能错误恢复，高可用性
+
+**🤝 多代理模式 - Claude Cowork 开源替代方案**
+- 无缝集成多个终端 AI 代理（Gemini CLI、Claude Code、Qwen Code、CodeX、iFlow CLI、Goose、Augment Code、Kimi CLI、OpenCode、Factory Droid、GitHub Copilot、Qoder CLI、Mistral Vibe、Nano Bot、CodeBuddy、OpenClaw 等）
+- **统一图形界面** - 一个界面管理所有 AI 工具，告别命令行
+- **自动化任务执行** - AI Agent 可独立执行任务、运行脚本、读写文件、操作工具，自动完成任务
+- **工作流自动化** - 完整的工作流自动化能力，类似 Claude Cowork，支持文件系统操作和任务自动完成
+
+**🌐 WebUI 模式与远程访问**
+- 基于浏览器的访问，支持远程连接、二维码登录和 24/7 远程助手功能
+- 支持跨网络访问、局域网访问和服务器部署
+
+**📱 Channels 集成**
+- 连接 Telegram、Lark、钉钉等聊天平台，实现无缝 AI 交互
+
+**🎨 AI 图像生成与编辑**
+- 由 Gemini 2.5 Flash Image Preview 驱动的智能图像生成、编辑和识别
+
+**📁 文件管理与操作**
+- 批量重命名、自动整理、智能分类、文件合并
+- 完整的文件系统操作能力，实现工作流自动化
+
+**💬 多任务处理**
+- 多会话管理，无任务混淆，独立记忆，双倍效率
+
+**🔑 多 API Key 轮换服务**
+- 多密钥自动轮换，智能错误恢复，高可用性
 
 ---
 

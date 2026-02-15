@@ -56,6 +56,15 @@ This FAQ covers the most common questions and issues users encounter when using 
 
 ## 🤖 AI Models & Agents
 
+### Q: Is AionUi a Claude Cowork alternative?
+
+**A:** Yes! AionUi is a **free and open source Claude Cowork alternative** that provides:
+- **Multi-Agent Collaboration** - Seamlessly integrate and manage multiple AI agents (Claude Code, Gemini CLI, Qwen Code, Codex, and 15+ more) in one unified graphical interface
+- **Automated Task Execution** - AI agents can independently execute tasks, run scripts, read/write files, and operate tools automatically
+- **Workflow Automation** - Complete workflow automation capabilities similar to Claude Cowork, with file system operations and task completion
+- **Cross-Platform Support** - Available on macOS, Windows, and Linux
+- **Free & Open Source** - Complete open source solution with no subscription fees
+
 ### Q: What's the difference between Gemini CLI and Multi-Agent Mode?
 
 **A:** Main differences:
@@ -228,7 +237,12 @@ This FAQ covers the most common questions and issues users encounter when using 
 
 ### Q: Is AionUi open source?
 
-**A:** Yes! AionUi is open source and available on GitHub. We welcome contributions from the community.
+**A:** Yes! AionUi is **completely free and open source** and available on GitHub. As a Claude Cowork open source alternative, AionUi provides:
+- Full source code access
+- Community-driven development
+- No subscription fees or hidden costs
+- Transparent development process
+- We welcome contributions from the community
 
 ---
 
