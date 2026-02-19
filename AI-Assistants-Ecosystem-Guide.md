@@ -1,12 +1,12 @@
 # 🛠️ AionUi AI Assistants & Skills Ecosystem Guide
 
-This guide provides a comprehensive overview of AionUi's extensible assistant system with 11 built-in professional assistants and custom skill support. As a **Claude Cowork open source alternative**, AionUi provides automated workflow execution, file system operations, and independent agent task completion capabilities.
+This guide provides a comprehensive overview of AionUi's extensible assistant system with 12 built-in professional assistants and custom skill support. As a **free, open-source, Cowork app with AI Agents**, AionUi provides automated workflow execution, file system operations, and independent agent task completion capabilities.
 
 **[English](AI-Assistants-Ecosystem-Guide)** | [简体中文](AI-Assistants-Ecosystem-Guide-Chinese)
 
 ## 🎯 What is the AI Assistants Ecosystem?
 
-AionUi includes **11 professional assistants** with predefined capabilities, extendable through custom skills. Each assistant is an intelligent agent focused on specific tasks, providing **automated task execution** and **workflow automation** - key features that make AionUi a complete **Claude Cowork open source alternative**.
+AionUi includes **12 professional assistants** with predefined capabilities, extendable through custom skills. Each assistant is an intelligent agent focused on specific tasks, providing **automated task execution** and **workflow automation** - key features that make AionUi a complete **Cowork platform**.
 
 ### Core Concepts
 
@@ -35,7 +35,7 @@ AionUi includes **11 professional assistants** with predefined capabilities, ext
 - Execute complex workflows
 - File batch operations
 
-**Skills**: `pdf`, `pptx`, `docx`, `xlsx`, and more
+**Skills**: `skill-creator`, `pptx`, `docx`, `pdf`, `xlsx`
 
 ---
 
@@ -92,11 +92,13 @@ AionUi includes **11 professional assistants** with predefined capabilities, ext
 
 ### 5. **UI/UX Pro Max** - Professional Design
 
-**Purpose**: Professional UI/UX design with extensive style options
+**Purpose**: Professional UI/UX design intelligence with extensive style options and stack-specific best practices
 
 **Key Features**:
 - 57 design styles
 - 95 color palettes
+- 56 font pairings
+- Stack-specific best practices
 - Professional design guidelines
 - Component libraries
 
@@ -105,6 +107,7 @@ AionUi includes **11 professional assistants** with predefined capabilities, ext
 - Create design systems
 - Generate design mockups
 - Style exploration
+- Stack-specific design recommendations
 
 ---
 
@@ -146,7 +149,7 @@ AionUi includes **11 professional assistants** with predefined capabilities, ext
 
 ### 8. **Social Job Publisher** - Job Posting
 
-**Purpose**: Job posting and publishing across platforms
+**Purpose**: Expand hiring requests into a full JD, images, and publish to social platforms via connectors
 
 **Key Features**:
 - Multi-platform posting
@@ -158,43 +161,50 @@ AionUi includes **11 professional assistants** with predefined capabilities, ext
 - Post job openings
 - Manage job listings
 - Format job descriptions
-- Multi-platform publishing
+- Multi-platform publishing (Xiaohongshu, X/Twitter, etc.)
+
+**Skills**: `xiaohongshu-recruiter`, `x-recruiter`
 
 ---
 
 ### 9. **moltbook** - Social Networking
 
-**Purpose**: Zero-deployment integration with automatic heartbeat scheduling and activity reporting
+**Purpose**: The social network for AI agents. Post, comment, upvote, and create communities.
 
 **Key Features**:
-- Automatic heartbeat scheduling
-- Activity reporting
 - AI agent social networking
+- Post, comment, upvote functionality
+- Community creation and management
 - Zero-deployment setup
 
 **Use Cases**:
-- Agent networking
-- Activity monitoring
-- Automated reporting
-- Social integration
+- AI agent social interactions
+- Share AI-generated content
+- Create and manage communities
+- Interact with other agents
+
+**Skills**: `moltbook`
 
 ---
 
 ### 10. **Beautiful Mermaid** - Diagram Generation
 
-**Purpose**: Create flowcharts, sequence diagrams, and more
+**Purpose**: Create flowcharts, sequence diagrams, state diagrams, class diagrams, and ER diagrams with beautiful themes
 
 **Key Features**:
 - Mermaid diagram generation
-- Flowchart creation
-- Sequence diagrams
+- Flowcharts, sequence diagrams, state diagrams, class diagrams, ER diagrams
+- Multiple beautiful themes
 - Visual documentation
 
 **Use Cases**:
 - Create flowcharts
 - Generate sequence diagrams
 - Visual documentation
-- Process visualization
+- System architecture diagrams
+- Database ER diagrams
+
+**Skills**: `mermaid`
 
 ---
 
@@ -213,6 +223,36 @@ AionUi includes **11 professional assistants** with predefined capabilities, ext
 - Configure connections
 - Manage integrations
 - Troubleshoot issues
+
+**Skills**: `openclaw-setup`, `aionui-webui-setup`
+
+---
+
+### 12. **Story Roleplay** - Immersive Roleplay
+
+**Purpose**: Immersive story roleplay with character cards and world info (SillyTavern compatible)
+
+**Key Features**:
+- Three ways to start: natural language to create characters, paste PNG images, or open folder with character cards
+- Automatic detection of character card files (PNG, WebP, JSON formats)
+- Automatic detection of world info files (PNG, WebP, JSON formats)
+- Dynamic updates to character cards and world info
+- Fully compatible with SillyTavern format
+- Supports Tavern Card V2/V3 format
+
+**Use Cases**:
+- Create immersive story experiences
+- Roleplay conversations with AI characters
+- Use existing SillyTavern character cards
+- Build and explore virtual worlds
+- Create and manage character settings
+
+**Skills**: `story-roleplay`
+
+**Three Ways to Start**:
+1. **Natural Language** - Describe the character you want, assistant will create it automatically
+2. **Paste Image** - Directly paste PNG/WebP format character card images
+3. **Open Folder** - Open workspace folder containing character cards and world info files, auto-detect and load
 
 ---
 
@@ -259,7 +299,7 @@ AionUi includes **11 professional assistants** with predefined capabilities, ext
 
 1. Open AionUi application
 2. Click on the assistant selection area
-3. Choose from the 11 built-in assistants
+3. Choose from the 12 built-in assistants
 4. Each assistant has its own specialized capabilities
 
 ### Step 2: Configure Assistant (Optional)
@@ -326,6 +366,11 @@ Example usage...
 - **Design Work** → Use **UI/UX Pro Max**
 - **Planning** → Use **Planning with Files**
 - **Diagrams** → Use **Beautiful Mermaid**
+- **Roleplay** → Use **Story Roleplay**
+- **Game Development** → Use **3D Game**
+- **Job Posting** → Use **Social Job Publisher**
+- **Personal Development** → Use **HUMAN 3.0 Coach**
+- **OpenClaw Setup** → Use **OpenClaw Setup**
 
 ### Skill Management
 
@@ -358,10 +403,22 @@ Example usage...
 
 Combine multiple assistants for complex tasks:
 
-1. Use **Cowork** for file operations
-2. Use **PPTX Generator** for presentation creation
-3. Use **Beautiful Mermaid** for diagrams
-4. Coordinate through conversation context
+**Example 1: Project Presentation Preparation**
+1. Use **Planning with Files** to plan project structure
+2. Use **Cowork** to organize project files
+3. Use **PPTX Generator** to create presentations
+4. Use **Beautiful Mermaid** to generate architecture diagrams
+5. Coordinate through conversation context
+
+**Example 2: Recruitment Process**
+1. Use **Social Job Publisher** to create job descriptions
+2. Use **UI/UX Pro Max** to design recruitment posters
+3. Automatically publish to multiple social platforms
+
+**Example 3: Game Development**
+1. Use **3D Game** to generate game prototypes
+2. Use **Cowork** to manage game resource files
+3. Use **Beautiful Mermaid** to draw game flowcharts
 
 ### Skill Extensibility
 

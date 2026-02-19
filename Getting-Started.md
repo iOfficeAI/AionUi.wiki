@@ -1,6 +1,6 @@
 # 🚀 AionUi Quick Start Guide
 
-Welcome to AionUi - the **free and open source Claude Cowork alternative**! This guide will help you install, configure, and start using AionUi in just 5 minutes. AionUi provides multi-agent collaboration, automated task execution, workflow automation, and file system operations - all in a unified graphical interface.
+Welcome to AionUi - the **free, open-source, Cowork app with AI Agents**! This guide will help you install, configure, and start using AionUi in just 5 minutes. AionUi ships with a complete AI agent engine built in, so it works the moment you install it - no CLI tools to install, no complex setup required.
 
 **[English](Getting-Started)** | [简体中文](Getting-Started-Chinese)
 
@@ -43,7 +43,7 @@ After installation, launch AionUi. You'll see the welcome interface on first sta
 ![Welcome interface screenshot - showing main interface and model selection](assets/Images/hello%20screen.png)
 
 ### Choose AI Agent Mode
-The default interface you see is Gemini CLI mode, which is AionUi's built-in Agent (used by default after download). AionUi also supports Multi-Agent Mode, including external CLI tools (requires users to install themselves). For detailed information, please refer to the [Multi-Agent Mode Configuration Tutorial](ACP-Setup).
+The default interface you see is AionUi's built-in Agent (used by default after installation). AionUi also supports Multi-Agent Mode, which allows you to integrate external CLI tools if you already have them installed. For detailed information, please refer to the [Multi-Agent Mode Configuration Tutorial](ACP-Setup).
 
 ---
 
@@ -105,7 +105,7 @@ To ensure complete functionality, it's recommended to enable the following APIs:
    - **AI Platform API**
    - **Vertex AI API**
 
-**Reference Documentation**: [Gemini CLI Authentication Documentation](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/authentication.md#workspace-gca)
+**Reference Documentation**: For advanced authentication options, refer to the [LLM Configuration Tutorial](LLM-Configuration).
 
 ### Method 2: API Key Configuration
 
@@ -193,7 +193,7 @@ Please help me analyze the content of this file
 
 ### Q: How to switch between different AI models?
 **A**: Model switching is not currently supported. Switching to different agents will automatically use their default models:
-- Gemini CLI mode: Uses configured default models
+- Built-in Agent mode: Uses configured default models
 - Multi-Agent mode: Choose different agents on the welcome page, each agent uses its default model
 
 ### Q: Where are conversation histories saved?
@@ -208,7 +208,7 @@ Please help me analyze the content of this file
 
 You have successfully completed the basic configuration of AionUi! Now you can:
 
-- ✅ Use Gemini CLI mode for daily AI conversations
+- ✅ Use the built-in Agent for daily AI conversations
 - ✅ Upload files for AI analysis and processing
 - ✅ Use image generation features to create images
 - ✅ Manage multiple conversation sessions

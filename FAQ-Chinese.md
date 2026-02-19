@@ -56,32 +56,33 @@
 
 ## 🤖 AI 模型与代理
 
-### Q: AionUi 是 Claude Cowork 的替代方案吗？
+### Q: AionUi 是什么？
 
-**A:** 是的！AionUi 是一个**免费开源的 Claude Cowork 替代方案**，提供：
-- **多 Agent 协作** - 在统一图形界面中无缝集成和管理多个 AI Agent（Claude Code、Gemini CLI、Qwen Code、Codex 等 15+ 工具）
+**A:** AionUi 是一个**免费开源的 Cowork 应用，内置 AI Agent** - 一个让 AI Agent 在您电脑上与您协同工作的桌面应用。AionUi 内置完整的 AI Agent 引擎，安装即可使用。主要特性包括：
+- **内置 Agent | 零配置** - 内置完整的 AI Agent 引擎，无需安装 CLI 工具
+- **多 Agent 协作** - 如果您已安装 CLI Agent（Claude Code、Qwen Code、Codex 等 15+ 工具），AionUi 会自动检测并集成它们
 - **自动化任务执行** - AI Agent 可独立执行任务、运行脚本、读写文件、操作工具，自动完成任务
-- **工作流自动化** - 完整的工作流自动化能力，类似 Claude Cowork，支持文件系统操作和任务自动完成
+- **工作流自动化** - 完整的工作流自动化能力，支持文件系统操作和任务自动完成
 - **跨平台支持** - 支持 macOS、Windows 和 Linux
 - **免费开源** - 完整的开源解决方案，无订阅费用
 
-### Q: Gemini CLI 和多Agent模式有什么区别？
+### Q: 内置 Agent 和多Agent模式有什么区别？
 
 **A:** 主要区别：
-- **Gemini CLI 模式**: AionUi 内置的核心功能，用户下载后默认使用，支持图像生成、工具调度等完整功能
-- **多Agent模式**: 需要用户自己安装外部 CLI 工具，AionUi 通过 ACP 协议识别后接入，目前功能相对简单，未来将开发 MCP 设置功能来增强集成
+- **内置 Agent 模式**: AionUi 内置的核心功能，安装后默认使用，支持图像生成、工具调度等完整功能 - 无需安装 CLI 工具
+- **多Agent模式**: 如果您已安装外部 CLI 工具，AionUi 会自动检测并通过 ACP 协议集成它们，目前功能相对简单，未来将开发 MCP 设置功能来增强集成
 
 ### Q: 我应该选择哪个代理？
 
 **A:** 选择建议：
-- **日常使用**: 推荐 Gemini CLI 模式，功能最完整，开箱即用
-- **专业需求**: 如果需要特定 CLI 工具的功能（如 Claude Code、Qwen Code 等），可以选择多Agent模式
+- **日常使用**: 推荐内置 Agent 模式，功能最完整，开箱即用 - 无需配置
+- **专业需求**: 如果您已安装特定 CLI 工具（如 Claude Code、Qwen Code 等），可以使用多Agent模式集成它们
 - **未来规划**: MCP 功能将让多Agent模式享受更多统一功能
 
 ### Q: 如何在不同的 AI 模型之间切换？
 
 **A:** 暂不支持模型切换，切换到各个 Agent 会自动使用它的默认模型：
-- Gemini CLI 模式：使用配置的默认模型
+- 内置 Agent 模式：使用配置的默认模型
 - 多Agent模式：在欢迎页面选择不同的代理，每个代理使用其默认模型
 
 ### Q: 为什么我看不到图像生成工具？
@@ -236,7 +237,7 @@
 
 ### Q: AionUi 是开源的吗？
 
-**A:** 是的！AionUi **完全免费开源**，可在 GitHub 上获得。作为 Claude Cowork 开源替代方案，AionUi 提供：
+**A:** 是的！AionUi **完全免费开源**，可在 GitHub 上获得。作为免费开源的 Cowork 应用，内置 AI Agent，AionUi 提供：
 - 完整的源代码访问
 - 社区驱动的开发
 - 无订阅费用或隐藏成本

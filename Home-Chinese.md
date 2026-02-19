@@ -6,23 +6,29 @@
 
 ## 🌟 什么是 AionUi？
 
-AionUi 是一个**免费开源的 Claude Cowork 替代方案** - 为您的命令行 AI 工具提供统一图形界面的桌面 GUI 应用。基于 Google Gemini CLI，AionUi 作为强大的多 Agent 桌面应用，具备自动化任务执行、工作流自动化和文件系统操作能力。把它想象成一个智能助手，可以与您聊天并完成任务 - 从整理文件到分析数据，都通过简单的对话完成。
+AionUi 是一个**免费开源的 Cowork 应用，内置 AI Agent** - 一个让 AI Agent 在您电脑上与您协同工作的桌面应用。AionUi 内置完整的 AI Agent 引擎，安装即可使用 - 无需安装 CLI 工具，无需复杂配置。把它想象成一个智能助手，可以与您聊天并完成任务 - 从整理文件到分析数据，都通过简单的对话完成。
 
 **核心定位：**
-- 🆓 **免费开源** - 完整的 Claude Cowork 开源替代方案
-- 🤝 **多 Agent 协作** - 在统一界面中无缝集成和管理多个 AI Agent
+- 🆓 **免费开源** - 完整的开源 Cowork 平台
+- 🚀 **内置 Agent | 零配置** - 内置完整的 AI Agent 引擎，安装后立即可用
 - ⚙️ **自动化任务执行** - AI Agent 可独立执行任务、运行脚本、操作工具，自动完成任务
 - 📁 **文件系统操作** - 完整的文件系统访问和操作能力，实现完整的工作流自动化
-- 🔄 **工作流自动化** - 完整的工作流自动化能力，类似 Claude Cowork
+- 🔄 **工作流自动化** - 完整的工作流自动化能力，支持文件系统操作和任务自动完成
 - 🌐 **跨平台支持** - 支持 macOS、Windows 和 Linux
 
 ### 核心功能
 
-**🤝 多代理模式 - Claude Cowork 开源替代方案**
-- 无缝集成多个终端 AI 代理（Gemini CLI、Claude Code、Qwen Code、CodeX、iFlow CLI、Goose、Augment Code、Kimi CLI、OpenCode、Factory Droid、GitHub Copilot、Qoder CLI、Mistral Vibe、Nano Bot、CodeBuddy、OpenClaw 等）
-- **统一图形界面** - 一个界面管理所有 AI 工具，告别命令行
+**🚀 内置 Agent — 安装即用，零配置**
+- **无需安装 CLI 工具** — Agent 引擎已内置
+- **无需复杂配置** — 使用 Google 账号登录或粘贴任何 API Key
+- **完整的 Agent 能力** — 文件读写、网络搜索、图像生成、MCP 工具
+- **开箱即用的助手** — 12+ 内置专业助手（Cowork、PPTX Generator、PDF to PPT、3D Game、UI/UX Pro Max 等）立即可用
+
+**🤝 多Agent模式 — 已有 CLI Agent？可以接入**
+- 如果您已使用 Claude Code、Codex 或 Qwen Code，AionUi 会自动检测并让您与它们协同工作 — 与内置 Agent 一起
+- 无缝集成多个终端 AI 代理（Claude Code、Qwen Code、CodeX、iFlow CLI、Goose、Augment Code、Kimi CLI、OpenCode、Factory Droid、GitHub Copilot、Qoder CLI、Mistral Vibe、Nano Bot、CodeBuddy、OpenClaw 等）
+- **统一界面** — 一个 Cowork 平台管理所有 AI Agent
 - **自动化任务执行** - AI Agent 可独立执行任务、运行脚本、读写文件、操作工具，自动完成任务
-- **工作流自动化** - 完整的工作流自动化能力，类似 Claude Cowork，支持文件系统操作和任务自动完成
 
 **🌐 WebUI 模式与远程访问**
 - 基于浏览器的访问，支持远程连接、二维码登录和 24/7 远程助手功能

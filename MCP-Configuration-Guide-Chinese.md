@@ -126,7 +126,7 @@ MCP 服务的 JSON 配置格式如下：
 
 2. **选择 CLI**
    - 在下拉菜单中选择已配置 MCP 的 CLI 工具
-   - 支持的 CLI：Gemini CLI、Claude Code、Qwen Code 等
+   - 支持的 Agent：内置 Agent（Gemini CLI）、Claude Code、Qwen Code 等
 
 #### 步骤 2：导入配置
 

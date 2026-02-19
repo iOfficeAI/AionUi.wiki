@@ -126,7 +126,7 @@ If you have already configured MCP in CLI tools, you can use the one-click impor
 
 2. **Choose CLI**
    - Select the CLI tool with configured MCP from the dropdown
-   - Supported CLIs: Gemini CLI, Claude Code, Qwen Code, etc.
+   - Supported agents: Built-in Agent, Claude Code, Qwen Code, etc.
 
 #### Step 2: Import Configuration
 

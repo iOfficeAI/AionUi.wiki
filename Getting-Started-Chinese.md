@@ -1,6 +1,6 @@
 # 🚀 AionUi 快速入门指南
 
-欢迎使用 AionUi - **免费开源的 Claude Cowork 替代方案**！本指南将帮助你在 5 分钟内完成安装、配置并开始使用 AionUi。AionUi 提供多 Agent 协作、自动化任务执行、工作流自动化和文件系统操作 - 全部集成在统一图形界面中。
+欢迎使用 AionUi - **免费开源的 Cowork 应用，内置 AI Agent**！本指南将帮助你在 5 分钟内完成安装、配置并开始使用 AionUi。AionUi 内置完整的 AI Agent 引擎，安装即可使用 - 无需安装 CLI 工具，无需复杂配置。
 
 [English](Getting-Started) | **[简体中文](Getting-Started-Chinese)**
 
@@ -43,7 +43,7 @@ brew install aionui
 ![欢迎界面截图位置 - 显示主界面和模型选择](assets/Images/hello%20screen.png)
 
 ### 选择 AI 代理模式
-您看到的默认界面就是 Gemini CLI 模式，这是 AionUi 的内置 Agent（用户下载后默认使用）。AionUi 还支持多Agent模式，包括外部 CLI 工具（需要用户自己下载安装），详细了解请参考 [多Agent模式配置教程](ACP-Setup-Chinese)。
+您看到的默认界面就是 AionUi 的内置 Agent（安装后默认使用）。AionUi 还支持多Agent模式，如果您已安装外部 CLI 工具，可以集成它们。详细了解请参考 [多Agent模式配置教程](ACP-Setup-Chinese)。
 
 ---
 
@@ -105,7 +105,7 @@ brew install aionui
    - **AI Platform API**
    - **Vertex AI API**
 
-**参考文档**：[Gemini CLI 认证文档](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/authentication.md#workspace-gca)
+**参考文档**：如需高级认证选项，请参考 [大模型配置教程](LLM-Configuration-Chinese)。
 
 ### 方式二：API Key 配置
 
@@ -193,7 +193,7 @@ brew install aionui
 
 ### Q: 如何切换不同的 AI 模型？
 **A**: 暂不支持模型切换，切换到各个 Agent 会自动使用它的默认模型：
-- Gemini CLI 模式：使用配置的默认模型
+- 内置 Agent 模式：使用配置的默认模型
 - 多Agent模式：在欢迎页面选择不同的代理，每个代理使用其默认模型
 
 ### Q: 对话历史保存在哪里？
@@ -208,7 +208,7 @@ brew install aionui
 
 你已经成功完成了 AionUi 的基本配置！现在可以：
 
-- ✅ 使用 Gemini CLI 模式进行日常 AI 对话
+- ✅ 使用内置 Agent 进行日常 AI 对话
 - ✅ 上传文件让 AI 帮你分析处理
 - ✅ 使用图像生成功能创建图片
 - ✅ 管理多个对话会话

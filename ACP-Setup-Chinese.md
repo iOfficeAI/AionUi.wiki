@@ -6,11 +6,12 @@
 
 ## 🎯 多Agent模式概览
 
-多Agent模式是 AionUi 的核心功能之一，使 AionUi 成为具备**多 Agent 协作**能力的**免费开源 Claude Cowork 替代方案**。它让你可以在统一的界面中使用不同的 AI 代理。这些外部 CLI 工具通过 ACP（Agent Communication Protocol）协议接入，具有以下特点：
+多Agent模式是一个可选功能，允许您集成已安装的外部 CLI 工具。如果您已使用 Claude Code、Codex 或 Qwen Code，AionUi 会自动检测并让您与它们协同工作 — 与内置 Agent 一起。这些外部 CLI 工具通过 ACP（Agent Communication Protocol）协议接入，具有以下特点：
 
-- **统一界面管理**：所有代理都在同一个界面中操作 - 告别命令行
+- **自动检测**：自动识别已安装的 CLI 工具
+- **统一界面**：一个 Cowork 平台管理所有 AI Agent
 - **自动化任务执行**：AI Agent 可独立执行任务、运行脚本、读写文件、操作工具，自动完成任务
-- **工作流自动化**：完整的工作流自动化能力，类似 Claude Cowork，支持文件系统操作和任务自动完成
+- **工作流自动化**：完整的工作流自动化能力，支持文件系统操作和任务自动完成
 - **独立功能**：每个代理保持其原有的功能和特性
 - **协议标准化**：通过 ACP 协议实现标准化的通信
 - **灵活扩展**：支持接入更多符合 ACP 协议的 CLI 工具
@@ -20,6 +21,7 @@
 
 | 代理 | CLI 命令 | 状态 |
 |------|----------|------|
+| **内置 Agent（Gemini CLI）** | 内置在 AionUi 中 | ✅ 默认启用 |
 | **Claude Code** | `claude` | ✅ 已支持 |
 | **Qwen Code** | `qwen` | ✅ 已支持 |
 | **CodeX** | `codex` | ✅ 已支持 |
@@ -35,16 +37,15 @@
 | **Mistral Vibe** | `vibe-acp` | ✅ 已支持 |
 | **Nano Bot** | `nanobot` | ✅ 已支持 |
 | **OpenClaw** | `openclaw` | ✅ 已支持 |
-| **Gemini CLI** | 内置在 AionUi 中 | ✅ 默认启用 |
 
 > 💡 **提示**：AionUi 还支持**自定义 Agent**，你可以在设置中配置任何符合 ACP 协议的 CLI 工具。
 
-### 多Agent模式 vs Gemini CLI 模式
+### 多Agent模式 vs 内置 Agent 模式
 
-| 特性 | Gemini CLI 模式 | 多Agent模式 |
+| 特性 | 内置 Agent 模式 | 多Agent模式 |
 |------|-----------------|--------------|
-| **安装要求** | **AionUi 内置，用户下载后默认使用** | **需要用户自己下载安装，AionUi 识别后接入** |
-| **技术架构** | AionUi 内置 Agent，基于 Google Gemini CLI 改造 | 通过 ACP 协议集成外部 CLI 工具 |
+| **安装要求** | **AionUi 内置，安装后默认使用** | **需要用户自己下载安装 CLI 工具，AionUi 自动检测后集成** |
+| **技术架构** | AionUi 内置 Agent 引擎 | 通过 ACP 协议集成外部 CLI 工具 |
 | **功能完整性** | 完整功能（图像生成、工具调度、多 API Key 轮换等） | 目前相对简单，主要通过 GUI 管理对话和工作空间 |
 | **配置集成** | 直接享受 AionUi 的所有配置功能 | 目前无法直接使用 AionUi 的 LLM 配置、图像生成等内置功能 |
 | **未来发展** | 功能最完整，持续优化 | ACP接入工具将逐步追赶，未来将开发统一管理功能 |
@@ -258,6 +259,146 @@
 > 📖 **官方文档**: [Factory Droid](https://www.factory.ai/)
 
 
+### CodeBuddy 安装
+
+1. **安装 CodeBuddy CLI**
+   ```bash
+   # 使用 npm 全局安装
+   npm install -g @tencent-ai/codebuddy-code
+   
+   # 或使用 npx（无需全局安装）
+   npx @tencent-ai/codebuddy-code
+   ```
+
+2. **验证安装**
+   ```bash
+   codebuddy --version
+   ```
+
+3. **启动 ACP 模式**
+   ```bash
+   # CodeBuddy 使用 --acp 参数
+   codebuddy --acp
+   ```
+
+> 📖 **官方文档**: [CodeBuddy GitHub](https://github.com/tencent-ai/codebuddy-code)
+
+
+### GitHub Copilot 安装
+
+1. **安装 GitHub Copilot CLI**
+   ```bash
+   # 使用 npm 全局安装
+   npm install -g @github/copilot-cli
+   ```
+
+2. **验证安装**
+   ```bash
+   copilot --version
+   ```
+
+3. **启动 ACP 模式**
+   ```bash
+   # GitHub Copilot 使用 --acp --stdio 参数
+   copilot --acp --stdio
+   ```
+
+> 📖 **官方文档**: [GitHub Copilot CLI](https://github.com/github/copilot-cli)
+
+
+### Qoder CLI 安装
+
+1. **安装 Qoder CLI**
+   ```bash
+   # 使用 npm 全局安装
+   npm install -g @qoder-ai/qoder-cli
+   ```
+
+2. **验证安装**
+   ```bash
+   qodercli --version
+   ```
+
+3. **启动 ACP 模式**
+   ```bash
+   # Qoder 使用 --acp 参数
+   qodercli --acp
+   ```
+
+> 📖 **官方文档**: [Qoder CLI GitHub](https://github.com/qoder-ai/qoder-cli)
+
+
+### Mistral Vibe 安装
+
+1. **安装 Mistral Vibe CLI**
+   ```bash
+   # 使用 pip 安装
+   pip install vibe-acp
+   
+   # 或使用 pipx（推荐）
+   pipx install vibe-acp
+   ```
+
+2. **验证安装**
+   ```bash
+   vibe-acp --version
+   ```
+
+3. **启动 ACP 模式**
+   ```bash
+   # Mistral Vibe 直接运行 vibe-acp 命令
+   vibe-acp
+   ```
+
+> 📖 **官方文档**: [Mistral Vibe](https://github.com/mistralai/vibe-acp)
+
+
+### Nanobot 安装
+
+1. **安装 Nanobot CLI**
+   ```bash
+   # 使用 npm 全局安装
+   npm install -g nanobot
+   ```
+
+2. **验证安装**
+   ```bash
+   nanobot --version
+   ```
+
+3. **启动 ACP 模式**
+   ```bash
+   # Nanobot 直接运行即可
+   nanobot
+   ```
+
+> 📖 **官方文档**: [Nanobot GitHub](https://github.com/nanobot-ai/nanobot)
+
+
+### OpenClaw 安装
+
+1. **安装 OpenClaw CLI**
+   ```bash
+   # 使用 npm 全局安装
+   npm install -g @openclaw/cli
+   ```
+
+2. **验证安装**
+   ```bash
+   openclaw --version
+   ```
+
+3. **启动 Gateway 模式**
+   ```bash
+   # OpenClaw 使用 gateway 子命令
+   openclaw gateway
+   ```
+
+> 📖 **官方文档**: [OpenClaw GitHub](https://github.com/openclaw/openclaw)
+> 
+> 💡 **提示**: OpenClaw 也可以通过 AionUi 的内置助手进行配置，详见 [OpenClaw Setup Assistant](https://github.com/iOfficeAI/AionUi/wiki/Assistant-Configuration-Guide-Chinese)
+
+
 ---
 
 ## 💬 第二步：使用多Agent模式
@@ -297,15 +438,15 @@
 
 ## ❓ 常见问题
 
-### Q: 多Agent模式和 Gemini CLI 模式有什么区别？
+### Q: 多Agent模式和内置 Agent 模式有什么区别？
 **A**: 主要区别：
-- **Gemini CLI 模式**: AionUi 内置的核心功能，用户下载后默认使用，支持图像生成、工具调度等完整功能
-- **多Agent模式**: 需要用户自己安装外部 CLI 工具，AionUi 通过 ACP 协议识别后接入，目前功能相对简单，未来将开发 MCP 设置功能来增强集成
+- **内置 Agent 模式**: AionUi 内置的核心功能，安装后默认使用，支持图像生成、工具调度等完整功能 - 无需安装 CLI 工具
+- **多Agent模式**: 如果您已安装外部 CLI 工具，AionUi 会自动检测并通过 ACP 协议集成它们，目前功能相对简单，未来将开发 MCP 设置功能来增强集成
 
 ### Q: 什么时候选择多Agent模式？
 **A**: 选择建议：
-- **日常使用**: 推荐 Gemini CLI 模式，功能最完整，开箱即用
-- **专业需求**: 如果需要特定 CLI 工具的功能（如 Claude Code、Qwen Code 等），可以选择多Agent模式
+- **日常使用**: 推荐内置 Agent 模式，功能最完整，开箱即用 - 无需配置
+- **专业需求**: 如果您已安装特定 CLI 工具（如 Claude Code、Qwen Code 等），可以使用多Agent模式集成它们
 - **未来规划**: MCP 功能将让多Agent模式享受更多统一功能
 
 ### Q: 如何知道多Agent模式是否正常工作？
@@ -338,6 +479,12 @@
    which kimi
    which opencode
    which droid
+   which codebuddy
+   which copilot
+   which qodercli
+   which vibe-acp
+   which nanobot
+   which openclaw
    
    # Windows
    where claude
@@ -348,6 +495,12 @@
    where kimi
    where opencode
    where droid
+   where codebuddy
+   where copilot
+   where qodercli
+   where vibe-acp
+   where nanobot
+   where openclaw
    ```
 
 2. **验证 CLI 在系统 PATH 中**
@@ -364,6 +517,12 @@
    kimi --version
    opencode --version
    droid --version
+   codebuddy --version
+   copilot --version
+   qodercli --version
+   vibe-acp --version
+   nanobot --version
+   openclaw --version
    ```
 
 4. **重启 AionUi 重新检测**

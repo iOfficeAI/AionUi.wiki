@@ -6,23 +6,29 @@ Welcome to the AionUi Wiki! Your comprehensive guide to installing, configuring,
 
 ## 🌟 What is AionUi?
 
-AionUi is a **free and open source Claude Cowork alternative** - a desktop GUI application that provides a unified graphical interface for your command-line AI tools. Based on Google Gemini CLI, AionUi serves as a powerful multi-agent desktop application with automated task execution, workflow automation, and file system operations capabilities. Think of it as having a smart helper that can chat with you and get things done - from organizing files to analyzing data, all through simple conversation.
+AionUi is a **free, open-source, Cowork app with AI Agents** - a desktop application where AI agents work alongside you on your computer. AionUi ships with a complete AI agent engine built in, so it works the moment you install it - no CLI tools to install, no complex setup required. Think of it as having a smart helper that can chat with you and get things done - from organizing files to analyzing data, all through simple conversation.
 
 **Key Positioning:**
-- 🆓 **Free & Open Source** - Complete open source alternative to Claude Cowork
-- 🤝 **Multi-Agent Collaboration** - Seamlessly integrate and manage multiple AI agents in one unified interface
+- 🆓 **Free & Open Source** - Complete open source Cowork platform
+- 🚀 **Built-in Agent | Zero Setup** - Complete AI agent engine built in, works immediately after installation
 - ⚙️ **Automated Task Execution** - AI agents can independently execute tasks, run scripts, and operate tools automatically
 - 📁 **File System Operations** - Full file system access and operations for complete workflow automation
-- 🔄 **Workflow Automation** - Complete workflow automation capabilities similar to Claude Cowork
+- 🔄 **Workflow Automation** - Complete workflow automation capabilities with file system operations and task completion
 - 🌐 **Cross-Platform** - Available on macOS, Windows, and Linux
 
 ### Key Features
 
-**🤝 Multi-Agent Mode - Claude Cowork Open Source Alternative**
-- Seamlessly integrate multiple terminal AI agents (Gemini CLI, Claude Code, Qwen Code, CodeX, iFlow CLI, Goose, Augment Code, Kimi CLI, OpenCode, Factory Droid, GitHub Copilot, Qoder CLI, Mistral Vibe, Nano Bot, CodeBuddy, OpenClaw, and more)
-- **Unified Graphical Interface** - One interface for all your AI tools, no more command line
+**🚀 Built-in Agent — Install & Go, Zero Configuration**
+- **No CLI tools to install** — the agent engine is built in
+- **No complex setup** — sign in with Google or paste any API key
+- **Full agent capabilities** — file read/write, web search, image generation, MCP tools
+- **Ready-to-use assistants** — 12+ built-in professional assistants (Cowork, PPTX Generator, PDF to PPT, 3D Game, UI/UX Pro Max, and more) ready to use immediately
+
+**🤝 Multi-Agent Mode — Already Have CLI Agents? Bring Them In**
+- If you already use Claude Code, Codex, or Qwen Code, AionUi auto-detects them and lets you Cowork with all of them — alongside the built-in agent
+- Seamlessly integrate multiple terminal AI agents (Claude Code, Qwen Code, CodeX, iFlow CLI, Goose, Augment Code, Kimi CLI, OpenCode, Factory Droid, GitHub Copilot, Qoder CLI, Mistral Vibe, Nano Bot, CodeBuddy, OpenClaw, and more)
+- **Unified Interface** — one Cowork platform for all your AI agents
 - **Automated Task Execution** - AI agents can independently execute tasks, run scripts, read/write files, and operate tools automatically
-- **Workflow Automation** - Complete workflow automation capabilities similar to Claude Cowork, with file system operations and task completion
 
 **🌐 WebUI Mode & Remote Access**
 - Browser-based access with remote connection support, QR code login, and 24/7 remote assistant capabilities

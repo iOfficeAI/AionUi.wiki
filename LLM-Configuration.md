@@ -6,16 +6,45 @@ This tutorial will detail how to configure various large language models in Aion
 
 ## 🎯 Configuration Overview
 
-AionUi supports multiple LLM platforms, each with different configuration methods:
+AionUi supports **25+ LLM platforms**, including official platforms, cloud providers, Chinese platforms, and international platforms. Each platform has different configuration methods:
 
-| Platform | Authentication | Multi-Key Support | Special Features |
-|----------|----------------|-------------------|------------------|
-| **Gemini** | API Key / Google Login | ✅ | Image generation, tool calling |
-| **OpenAI** | API Key | ✅ | Function calling, image generation |
-| **ModelScope** | API Key | ✅ | Chinese optimization |
-| **OpenRouter** | API Key | ✅ | Multi-model aggregation |
-| **Custom Platform** | API Key | ✅ | OpenAI-compatible interface |
-| **Vertex AI** | API Key | ✅ | Enterprise-grade AI services |
+### Platform Categories
+
+**Official Platforms**
+- **Gemini** - API Key / Google Login | ✅ Multi-Key Support | Image generation, tool calling
+- **Gemini (Vertex AI)** - API Key | ✅ Multi-Key Support | Enterprise-grade AI services
+- **OpenAI** - API Key | ✅ Multi-Key Support | Function calling, image generation
+- **Anthropic** - API Key | ✅ Multi-Key Support | Claude series models
+
+**Cloud Providers**
+- **AWS Bedrock** - Access Key / Profile | ❌ Multi-Key Support | AWS enterprise AI services
+- **New API** - API Key | ✅ Multi-Key Support | Unified multi-model gateway
+
+**Chinese Platforms**
+- **Dashscope (Qwen)** - API Key | ✅ Multi-Key Support | Qwen series
+- **Zhipu** - API Key | ✅ Multi-Key Support | Zhipu AI
+- **Moonshot (China)** - API Key | ✅ Multi-Key Support | Moonshot (China)
+- **Moonshot (Global)** - API Key | ✅ Multi-Key Support | Moonshot (Global)
+- **Qianfan** - API Key | ✅ Multi-Key Support | Baidu Qianfan
+- **Hunyuan** - API Key | ✅ Multi-Key Support | Tencent Hunyuan
+- **Lingyi** - API Key | ✅ Multi-Key Support | Lingyi Wanwu
+- **ModelScope** - API Key | ✅ Multi-Key Support | ModelScope community
+- **InfiniAI** - API Key | ✅ Multi-Key Support | InfiniAI
+- **Ctyun** - API Key | ✅ Multi-Key Support | China Telecom Cloud
+- **StepFun** - API Key | ✅ Multi-Key Support | StepFun
+
+**International Platforms**
+- **DeepSeek** - API Key | ✅ Multi-Key Support | DeepSeek models
+- **MiniMax** - API Key | ✅ Multi-Key Support | MiniMax AI
+- **OpenRouter** - API Key | ✅ Multi-Key Support | Multi-model aggregation gateway
+- **SiliconFlow-CN** - API Key | ✅ Multi-Key Support | SiliconFlow (China)
+- **SiliconFlow** - API Key | ✅ Multi-Key Support | SiliconFlow (Global)
+- **xAI** - API Key | ✅ Multi-Key Support | xAI Grok models
+- **Ark** - API Key | ✅ Multi-Key Support | Volcengine Ark
+- **Poe** - API Key | ✅ Multi-Key Support | Poe platform
+
+**Custom Platform**
+- **Custom** - API Key | ✅ Multi-Key Support | OpenAI-compatible interface (supports Ollama, LM Studio, and other local models)
 
 ---
 
@@ -80,7 +109,77 @@ If you encounter problems with Google login, try the following solutions:
    - System will automatically fetch available model list
 
 
+### New API Platform Configuration
+
+New API is a unified multi-model gateway that aggregates access to various LLM models.
+
+1. **Get New API Key**
+   - Visit [New API GitHub](https://github.com/QuantumNous/new-api) to learn about deployment
+   - Or use an existing New API service
+   - Get API Key
+
+2. **Configure in AionUi**
+   - Select platform: **New API**
+   - Enter Base URL (New API service address)
+   - Enter API Key
+   - Select models (supports multiple protocols: OpenAI, Gemini, Anthropic)
+   - Optional: Configure protocol overrides for specific models (modelProtocols)
+
+> 💡 **Tip**: New API supports configuring different protocols for different models, e.g., Gemini models use `gemini` protocol, Claude models use `anthropic` protocol.
+
+### AWS Bedrock Platform Configuration
+
+AWS Bedrock is AWS's enterprise AI service platform, supporting multiple authentication methods.
+
+1. **Prepare AWS Credentials**
+   - **Method 1: Access Key**
+     - Create a user in AWS IAM and generate Access Key ID and Secret Access Key
+     - Ensure the user has Bedrock access permissions
+   - **Method 2: Profile**
+     - Configure AWS CLI Profile locally (`aws configure --profile <profile-name>`)
+     - Use the configured Profile name
+
+2. **Configure in AionUi**
+   - Select platform: **AWS Bedrock**
+   - Select authentication method: **Access Key** or **Profile**
+   - **If selecting Access Key**:
+     - Enter AWS Region (e.g., `us-east-1`)
+     - Enter Access Key ID
+     - Enter Secret Access Key
+   - **If selecting Profile**:
+     - Enter AWS Region
+     - Enter Profile name (AWS CLI Profile configured locally)
+   - System will automatically fetch available Claude model list
+
+**Supported AWS Regions**:
+- `us-east-1` - US East (N. Virginia)
+- `us-west-2` - US West (Oregon)
+- `eu-west-1` - Europe (Ireland)
+- `eu-central-1` - Europe (Frankfurt)
+- `ap-southeast-1` - Asia Pacific (Singapore)
+- `ap-northeast-1` - Asia Pacific (Tokyo)
+- `ap-southeast-2` - Asia Pacific (Sydney)
+- `ca-central-1` - Canada (Central)
+
+### Gemini (Vertex AI) Platform Configuration
+
+Vertex AI is Google Cloud's enterprise AI service platform.
+
+1. **Get Vertex AI Credentials**
+   - Create a project in Google Cloud Console
+   - Enable Vertex AI API
+   - Create a service account and download JSON key file
+   - Or use Application Default Credentials (ADC)
+
+2. **Configure in AionUi**
+   - Select platform: **Gemini (Vertex AI)**
+   - Enter Google Cloud Project ID
+   - Enter API Key (or configure service account)
+   - System will automatically fetch available Vertex AI model list
+
 ### Custom Platform Configuration
+
+Custom platform allows you to configure any model service that supports OpenAI-compatible interface, including locally deployed models.
 
 1. **Get API Key**
    - Visit the corresponding platform's API Key management page
@@ -88,7 +187,7 @@ If you encounter problems with Google login, try the following solutions:
    - Copy API Key for later use
 
 2. **Configure in AionUi**
-   - Select platform: **Custom Platform**
+   - Select platform: **Custom**
    - Enter corresponding Base URL
    - Enter API Key
    - Select models to use
@@ -97,37 +196,72 @@ If you encounter problems with Google login, try the following solutions:
 - **OpenAI**: `https://api.openai.com/v1`
 - **Anthropic**: `https://api.anthropic.com/v1`
 - **xAI**: `https://api.x.ai/v1`
-- **DeepSeek**: `https://api.deepseek.com`
-- **Moonshot**: `https://api.moonshot.cn/v1`
+- **DeepSeek**: `https://api.deepseek.com/v1`
+- **Moonshot (China)**: `https://api.moonshot.cn/v1`
+- **Moonshot (Global)**: `https://api.moonshot.ai/v1`
 - **Zhipu**: `https://open.bigmodel.cn/api/paas/v4`
+- **Dashscope**: `https://dashscope.aliyuncs.com/compatible-mode/v1`
+- **SiliconFlow-CN**: `https://api.siliconflow.cn/v1`
+- **SiliconFlow**: `https://api.siliconflow.com/v1`
+- **Ark**: `https://ark.cn-beijing.volces.com/api/v3`
+- **Qianfan**: `https://qianfan.baidubce.com/v2`
+- **Hunyuan**: `https://api.hunyuan.cloud.tencent.com/v1`
+- **Lingyi**: `https://api.lingyiwanwu.com/v1`
+- **Poe**: `https://api.poe.com/v1`
+- **InfiniAI**: `https://cloud.infini-ai.com/maas/v1`
+- **Ctyun**: `https://wishub-x1.ctyun.cn/v1`
+- **StepFun**: `https://api.stepfun.com/v1`
+
+**Local Model Support**:
+- **Ollama**: `http://localhost:11434/v1` (local deployment)
+- **LM Studio**: `http://localhost:1234/v1` (local deployment)
 
 
-### ModelScope Platform Configuration
+### Preset Platform Quick Configuration
 
-1. **Get ModelScope API Key**
-   - Visit [ModelScope](https://modelscope.cn/my/myaccesstoken)
-   - Login with Alibaba Cloud account
-   - Create access token
+AionUi provides multiple preset platforms. After selection, Base URL is automatically filled. You only need to enter the API Key.
 
-2. **Configure in AionUi**
-   - Select platform: **ModelScope**
-   - Base URL: `https://api-inference.modelscope.cn/v1`
-   - Enter ModelScope API Key
-   - Select models (like qwen-turbo, qwen-plus, etc.)
+**Chinese Platform Configuration Examples**:
 
-
-### OpenRouter Platform Configuration
-
-1. **Get OpenRouter API Key**
-   - Visit [OpenRouter](https://openrouter.ai/keys)
-   - Register OpenRouter account
+1. **Dashscope (Qwen)**
+   - Visit [Dashscope Console](https://dashscope.console.aliyun.com/)
    - Create API Key
+   - In AionUi, select **Dashscope**, enter API Key
 
-2. **Configure in AionUi**
-   - Select platform: **OpenRouter**
-   - Base URL: `https://openrouter.ai/api/v1`
-   - Enter OpenRouter API Key
-   - Select models (supports various open-source and commercial models)
+2. **Zhipu (Zhipu AI)**
+   - Visit [Zhipu Open Platform](https://open.bigmodel.cn/)
+   - Create API Key
+   - In AionUi, select **Zhipu**, enter API Key
+
+3. **Moonshot**
+   - Visit [Moonshot Console](https://platform.moonshot.cn/)
+   - Create API Key
+   - In AionUi, select **Moonshot (China)** or **Moonshot (Global)**, enter API Key
+
+4. **ModelScope**
+   - Visit [ModelScope](https://modelscope.cn/my/myaccesstoken)
+   - Login with Alibaba Cloud account, create access token
+   - In AionUi, select **ModelScope**, enter API Key
+
+**International Platform Configuration Examples**:
+
+1. **OpenRouter**
+   - Visit [OpenRouter](https://openrouter.ai/keys)
+   - Register account and create API Key
+   - In AionUi, select **OpenRouter**, enter API Key
+   - Supports access to various open-source and commercial models
+
+2. **DeepSeek**
+   - Visit [DeepSeek Console](https://platform.deepseek.com/)
+   - Create API Key
+   - In AionUi, select **DeepSeek**, enter API Key
+
+3. **SiliconFlow**
+   - Visit [SiliconFlow](https://siliconflow.cn/) or [SiliconFlow Global](https://siliconflow.com/)
+   - Create API Key
+   - In AionUi, select **SiliconFlow-CN** or **SiliconFlow**, enter API Key
+
+> 💡 **Tip**: All preset platforms support multi-API key rotation. Simply enter multiple keys (comma or line break separated) in the API Key field.
 
 
 ---
@@ -157,11 +291,14 @@ AionUi supports automatic multi-API key rotation to improve service reliability 
 
 2. **Supported Platforms**
    - ✅ **Gemini**: Supports multi-key rotation
+   - ✅ **Gemini (Vertex AI)**: Supports multi-key rotation
    - ✅ **OpenAI**: Supports multi-key rotation
+   - ✅ **Anthropic**: Supports multi-key rotation
    - ✅ **Custom Platform**: Supports multi-key rotation (using OpenAI-compatible interface)
-   - ✅ **ModelScope**: Supports multi-key rotation (using OpenAI-compatible interface)
-   - ✅ **OpenRouter**: Supports multi-key rotation (using OpenAI-compatible interface)
-   - ✅ **Vertex AI**: Supports multi-key rotation
+   - ✅ **New API**: Supports multi-key rotation
+   - ✅ **All platforms using OpenAI-compatible interface**: Supports multi-key rotation
+     - ModelScope, OpenRouter, Dashscope, DeepSeek, MiniMax, SiliconFlow, Zhipu, Moonshot, xAI, Ark, Qianfan, Hunyuan, Lingyi, Poe, InfiniAI, Ctyun, StepFun, etc.
+   - ❌ **AWS Bedrock**: Does not support multi-key rotation (uses AWS credential authentication)
 
 ![Multi-API Key configuration screenshot - showing multiple key input format](assets/Images/multi-key.png)
 
@@ -193,8 +330,9 @@ AionUi supports automatic multi-API key rotation to improve service reliability 
 ### Q: Multi-API key rotation not working?
 **A**: Check points:
 - Ensure key format is correct (comma or line break separated)
-- Check if platform supports multi-key (supported platforms: Gemini, OpenAI, Custom Platform, ModelScope, OpenRouter, Vertex AI)
+- Check if platform supports multi-key (supported platforms: Gemini, Vertex AI, OpenAI, Anthropic, New API, and all platforms using OpenAI-compatible interface)
 - Check console logs to understand rotation status
+- Note: AWS Bedrock does not support multi-key rotation as it uses AWS credential authentication instead of API Key
 
 ### Q: Model list empty or loading failed?
 **A**: Possible reasons:

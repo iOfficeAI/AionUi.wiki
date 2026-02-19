@@ -480,16 +480,18 @@ sudo journalctl -u aionui-webui.service | grep "WebUI"
 
 **各平台命令：**
 
-- **Windows**: `AionUi.exe --resetpass`
-- **macOS**: `/Applications/AionUi.app/Contents/MacOS/AionUi --resetpass`
-- **Linux**: `AionUi --resetpass`
+- **Windows**: `AionUi.exe --resetpass` 或 `AionUi.exe --resetpass admin`
+- **macOS**: `/Applications/AionUi.app/Contents/MacOS/AionUi --resetpass` 或 `/Applications/AionUi.app/Contents/MacOS/AionUi --resetpass admin`
+- **Linux**: `AionUi --resetpass` 或 `AionUi --resetpass admin`
 
-> **提示**：如果命令找不到，请使用完整路径（参考下方"命令行启动方式"部分的路径）。
+> **提示**：
+> - 如果命令找不到，请使用完整路径（参考上方"命令行启动方式"部分的路径）
+> - 目前仅支持 `admin` 用户，`username` 参数保留用于未来的多用户功能
 
 **运行 `--resetpass` 时会发生什么：**
 
 1. 连接到数据库
-2. 找到 admin 用户
+2. 找到指定的用户（默认为 `admin`，可通过参数指定）
 3. 生成新的随机 12 位密码
 4. 更新数据库中的密码哈希
 5. 轮换 JWT 密钥（使所有先前的令牌无效）
@@ -528,13 +530,13 @@ sudo journalctl -u aionui-webui.service | grep "WebUI"
 
 ```cmd
 # 允许通过 Windows 防火墙
-netsh advfirewall firewall add rule name="AionUi WebUI" dir=in action=allow protocol=TCP localport=3000
+netsh advfirewall firewall add rule name="AionUi WebUI" dir=in action=allow protocol=TCP localport=25808
 ```
 
 **Linux (UFW):**
 
 ```bash
-sudo ufw allow 3000/tcp
+sudo ufw allow 25808/tcp
 ```
 
 **macOS:**
@@ -588,7 +590,69 @@ AionUi --webui 2>&1 | tee aionui.log
 | `--webui`        | 启动 WebUI 模式          |
 | `--remote`       | 允许远程网络访问         |
 | `--webui --remote` | 组合两个标志              |
-| `--resetpass`    | 重置管理员密码（见上文） |
+| `--port <端口>`  | 指定端口号（默认 25808） |
+| `--webui-port <端口>` | 指定 WebUI 端口（等同于 --port） |
+| `--resetpass [用户名]` | 重置管理员密码（默认 admin，见上文） |
+
+---
+
+<a id="env-config"></a>
+## ⚙️ 环境变量和配置文件
+
+### 环境变量
+
+您可以使用环境变量来自定义 WebUI 行为：
+
+**端口配置**：
+```bash
+# 设置端口（优先级高于配置文件）
+export AIONUI_PORT=8080
+# 或使用通用 PORT 变量
+export PORT=8080
+```
+
+**远程访问配置**：
+```bash
+# 启用远程访问（无需 --remote 参数）
+export AIONUI_ALLOW_REMOTE=true
+# 或使用 AIONUI_REMOTE
+export AIONUI_REMOTE=true
+# 或通过 HOST 设置（设置为 0.0.0.0 等同于启用远程访问）
+export AIONUI_HOST=0.0.0.0
+```
+
+**配置优先级**：
+1. CLI 参数（`--port`、`--remote`） - 最高优先级
+2. 环境变量（`AIONUI_PORT`、`AIONUI_ALLOW_REMOTE`）
+3. 配置文件（`webui.config.json`）
+4. 默认值（端口 25808，仅本地访问）
+
+### 配置文件
+
+从 v1.5.0+ 开始，您可以在配置文件中存储持久的 WebUI 设置：
+
+**配置文件位置**：
+
+| 平台 | 路径 |
+|------|------|
+| **Windows** | `%APPDATA%\AionUi\webui.config.json` |
+| **macOS** | `~/Library/Application Support/AionUi/webui.config.json` |
+| **Linux** | `~/.config/AionUi/webui.config.json` |
+
+**配置文件示例**：
+
+```json
+{
+  "port": 8080,
+  "allowRemote": true
+}
+```
+
+**使用配置文件**：
+- 创建或编辑上述路径的 `webui.config.json` 文件
+- 设置 `port` 和 `allowRemote` 选项
+- 重启 AionUi 后配置会自动生效
+- CLI 参数和环境变量会覆盖配置文件中的设置
 
 ---
 

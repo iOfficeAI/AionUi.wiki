@@ -484,6 +484,8 @@ Open **Command Prompt** or **PowerShell**, and run:
 
 ```cmd
 "C:\Program Files\AionUi\AionUi.exe" --resetpass
+# Or specify username explicitly
+"C:\Program Files\AionUi\AionUi.exe" --resetpass admin
 ```
 
 > ⚠️ **Note**: Currently only the `admin` user is supported. The `username` parameter is reserved for future multi-user functionality.
@@ -496,6 +498,8 @@ Open **Terminal**, and run:
 
 ```bash
 /Applications/AionUi.app/Contents/MacOS/AionUi --resetpass
+# Or specify username explicitly
+/Applications/AionUi.app/Contents/MacOS/AionUi --resetpass admin
 ```
 
 > ⚠️ **Note**: Currently only the `admin` user is supported. The `username` parameter is reserved for future multi-user functionality.
@@ -508,6 +512,8 @@ Open **Terminal**, and run:
 
 ```bash
 AionUi --resetpass
+# Or specify username explicitly
+AionUi --resetpass admin
 ```
 
 > ⚠️ **Note**: Currently only the `admin` user is supported. The `username` parameter is reserved for future multi-user functionality.
@@ -515,11 +521,13 @@ AionUi --resetpass
 **What happens when you run `--resetpass`:**
 
 1. Connects to the database
-2. Finds the specified user (default: `admin`)
+2. Finds the specified user (default: `admin`, can be specified via parameter)
 3. Generates a new random 12-character password
 4. Updates the password hash in the database
 5. Rotates the JWT secret (invalidating all previous tokens)
 6. Displays the new password in the terminal
+
+> ⚠️ **Note**: Currently only the `admin` user is supported. The `username` parameter is reserved for future multi-user functionality.
 
 **After running `--resetpass`:**
 
@@ -554,13 +562,13 @@ If port 25808 is already in use, AionUi will automatically try the next availabl
 
 ```cmd
 # Allow through Windows Firewall
-netsh advfirewall firewall add rule name="AionUi WebUI" dir=in action=allow protocol=TCP localport=3000
+netsh advfirewall firewall add rule name="AionUi WebUI" dir=in action=allow protocol=TCP localport=25808
 ```
 
 **Linux (UFW):**
 
 ```bash
-sudo ufw allow 3000/tcp
+sudo ufw allow 25808/tcp
 ```
 
 **macOS:**
@@ -614,7 +622,9 @@ AionUi --webui 2>&1 | tee aionui.log
 | `--webui`          | Start in WebUI mode                  |
 | `--remote`         | Allow remote network access           |
 | `--webui --remote` | Combine both flags                    |
-| `--resetpass`      | Reset admin password (usage above)    |
+| `--port <port>`    | Specify port number (default: 25808)  |
+| `--webui-port <port>` | Specify WebUI port (same as --port) |
+| `--resetpass [username]` | Reset admin password (default: admin, see above) |
 
 ---
 

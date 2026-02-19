@@ -56,32 +56,33 @@ This FAQ covers the most common questions and issues users encounter when using 
 
 ## 🤖 AI Models & Agents
 
-### Q: Is AionUi a Claude Cowork alternative?
+### Q: What is AionUi?
 
-**A:** Yes! AionUi is a **free and open source Claude Cowork alternative** that provides:
-- **Multi-Agent Collaboration** - Seamlessly integrate and manage multiple AI agents (Claude Code, Gemini CLI, Qwen Code, Codex, and 15+ more) in one unified graphical interface
+**A:** AionUi is a **free, open-source, Cowork app with AI Agents** - a desktop application where AI agents work alongside you on your computer. AionUi ships with a complete AI agent engine built in, so it works the moment you install it. Key features include:
+- **Built-in Agent | Zero Setup** - Complete AI agent engine built in, no CLI tools to install
+- **Multi-Agent Collaboration** - If you already have CLI agents (Claude Code, Qwen Code, Codex, and 15+ more), AionUi auto-detects and integrates them
 - **Automated Task Execution** - AI agents can independently execute tasks, run scripts, read/write files, and operate tools automatically
-- **Workflow Automation** - Complete workflow automation capabilities similar to Claude Cowork, with file system operations and task completion
+- **Workflow Automation** - Complete workflow automation capabilities with file system operations and task completion
 - **Cross-Platform Support** - Available on macOS, Windows, and Linux
 - **Free & Open Source** - Complete open source solution with no subscription fees
 
-### Q: What's the difference between Gemini CLI and Multi-Agent Mode?
+### Q: What's the difference between Built-in Agent and Multi-Agent Mode?
 
 **A:** Main differences:
-- **Gemini CLI Mode**: AionUi's built-in core functionality, used by default after download, supports image generation, tool scheduling and other complete features
-- **Multi-Agent Mode**: Requires users to install external CLI tools themselves, AionUi recognizes and integrates them through ACP protocol, currently has relatively simple functionality, future MCP settings will enhance integration
+- **Built-in Agent Mode**: AionUi's built-in core functionality, used by default after installation, supports image generation, tool scheduling and other complete features - no CLI tools to install
+- **Multi-Agent Mode**: If you already have external CLI tools installed, AionUi auto-detects and integrates them through ACP protocol, currently has relatively simple functionality, future MCP settings will enhance integration
 
 ### Q: Which agent should I choose?
 
 **A:** Selection recommendations:
-- **Daily use**: Recommend Gemini CLI mode, most complete functionality, ready to use out of the box
-- **Professional needs**: If you need specific CLI tool functionality (like Claude Code, Qwen Code, etc.), choose Multi-Agent Mode
+- **Daily use**: Recommend Built-in Agent mode, most complete functionality, ready to use out of the box - no setup required
+- **Professional needs**: If you already have specific CLI tools installed (like Claude Code, Qwen Code, etc.), you can use Multi-Agent Mode to integrate them
 - **Future planning**: MCP functionality will allow Multi-Agent Mode to enjoy more unified features
 
 ### Q: How do I switch between different AI models?
 
 **A:** Model switching is not currently supported. Switching to different agents will automatically use their default models:
-- Gemini CLI Mode: Uses configured default models
+- Built-in Agent Mode: Uses configured default models
 - Multi-Agent Mode: Choose different agents on the welcome page, each agent uses its default model
 - **Note**: Model switching during current conversation is not currently supported
 
@@ -237,7 +238,7 @@ This FAQ covers the most common questions and issues users encounter when using 
 
 ### Q: Is AionUi open source?
 
-**A:** Yes! AionUi is **completely free and open source** and available on GitHub. As a Claude Cowork open source alternative, AionUi provides:
+**A:** Yes! AionUi is **completely free and open source** and available on GitHub. As a free, open-source Cowork app with AI Agents, AionUi provides:
 - Full source code access
 - Community-driven development
 - No subscription fees or hidden costs

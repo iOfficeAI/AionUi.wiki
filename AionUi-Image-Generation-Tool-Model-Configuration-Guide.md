@@ -21,7 +21,7 @@
 ### 1.2 Bind Gemini in AionUi
 
 1. Open AionUi → Settings → LLM Settings.
-2. Add new model, select "Google" platform.
+2. Add new model, select "Gemini" platform.
 3. Enter Gemini API Key and save.
 
 ![Configure LLM Example](assets/Images/configure%20llm.png)
@@ -29,8 +29,9 @@
 ### 1.3 Configure Gemini Image Model
 
 1. Open AionUi → Settings → Tools Configuration → Image Generation Tool.
-2. Select Gemini model that supports image generation from Google platform.
-3. Confirm the model supports image generation functionality and save configuration.
+2. Select Gemini model that supports image generation (e.g., `gemini-2.5-flash-image-preview`) from Gemini platform.
+3. If Gemini platform has no image models, the system will automatically add `gemini-2.5-flash-image-preview` as default option.
+4. Confirm the model supports image generation functionality and save configuration.
 
 ![Set Tool LLM Example](assets/Images/set%20tool%20llm.png)
 
@@ -46,7 +47,7 @@
 
 ![Create API Key Example](assets/Images/open%20router%20create%20key.jpeg)
 
-**Important**: OpenRouter has discontinued free image models. You need to purchase credits to use paid models.
+**Important**: Most image models on OpenRouter platform require purchasing credits. However, the system will automatically add `google/gemini-2.5-flash-image-preview` as a free option (if no other image models exist on the platform).
 
 ### 2.2 Bind OpenRouter in AionUi
 
@@ -58,7 +59,8 @@
 
 1. Open AionUi → Settings → Tools Configuration → Image Generation Tool.
 2. In model selection, choose models with image generation capabilities from OpenRouter platform:
-   - Look for models containing keywords like `image`, `dall-e`, `midjourney`, `stable-diffusion`, `flux`
+   - Look for models containing keywords like `image`, `dall-e`, `midjourney`, `stable-diffusion`, `flux`, `diffusion`, `imagen`
+   - If OpenRouter platform has no image models, the system will automatically add `google/gemini-2.5-flash-image-preview` as free option
    - Select image generation models suitable for your needs
    - Pay attention to model pricing and usage limits
 
@@ -80,14 +82,19 @@
 
 In image generation tool settings, you need to select an image model. Choose appropriate model based on your needs:
 
-- **High Quality**: Recommend Gemini 2.5 Flash Image Preview
-- **Creative Design**: Choose models supporting high-quality image generation (like DALL-E series, Midjourney, etc.)
-- **Fast Generation**: Choose models with faster generation speed (like Flux series, Gemini image models, etc.)
+**By Quality**:
+- **High Quality**: Recommend `gemini-2.5-flash-image-preview` (Gemini official, free)
+- **Professional Grade**: Choose commercial models like DALL-E series, Midjourney, etc. (paid)
+- **Open Source**: Choose open-source models like Stable Diffusion, Flux series, etc.
 
-**Cost Considerations**:
-- **Official Models**: Choose Gemini official models
-- **Sufficient Budget**: Choose commercial image generation models for best quality
-- **Balanced Cost-Performance**: Choose cost-effective image generation models
+**By Speed**:
+- **Fast Generation**: Choose Gemini image models, Flux series, etc.
+- **Standard Speed**: Most commercial image generation models
+
+**By Cost**:
+- **Free Options**: `gemini-2.5-flash-image-preview` (Gemini official) or `google/gemini-2.5-flash-image-preview` (OpenRouter)
+- **Sufficient Budget**: Choose commercial image generation models for best quality (DALL-E, Midjourney, etc.)
+- **Balanced Cost-Performance**: Choose cost-effective image generation models (Flux, Stable Diffusion, etc.)
 
 ### 4.2 Configuration Issues
 - **Invalid API Key**: Check if key is correctly copied and activated
@@ -100,7 +107,21 @@ In image generation tool settings, you need to select an image model. Choose app
 - **Slow Generation Speed**: Choose models with faster generation speed or check network connection
 
 ### 4.4 Platform Support Information
-Currently AionUi supports image generation models from Gemini and OpenRouter platforms. We are continuously developing support for more platforms, including ModelScope, Hugging Face and other open-source model platforms. Stay tuned!
+
+**Currently Supported Platforms**:
+- **Gemini**: Official Gemini platform, supports image models like `gemini-2.5-flash-image-preview`
+- **OpenRouter**: Supports various image generation models (DALL-E, Midjourney, Flux, Stable Diffusion, etc.)
+- **New API**: If New API gateway provides image generation models, they can also be used
+- **Custom Platform**: Any model configured through custom platform with image generation keywords in model name can be used
+
+**Supported Image Model Keywords**:
+The system automatically recognizes model names containing these keywords: `flux`, `diffusion`, `stabilityai`, `sd-`, `dall`, `cogview`, `janus`, `midjourney`, `mj-`, `imagen`, `image`, etc.
+
+**Auto-Add Mechanism**:
+- Gemini platform: If no image models exist, system automatically adds `gemini-2.5-flash-image-preview`
+- OpenRouter platform: If no image models exist, system automatically adds `google/gemini-2.5-flash-image-preview` as free option
+
+We are continuously developing support for more platforms, including ModelScope, Hugging Face and other open-source model platforms. Stay tuned!
 
 ---
 
