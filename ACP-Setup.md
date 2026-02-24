@@ -1,12 +1,12 @@
 # 🤖 AionUi Multi-Agent Mode Configuration Tutorial
 
-This tutorial will detail how to configure and use Multi-Agent Mode in AionUi, including integration with external CLI tools like Claude Code, Qwen Code, CodeX, iFlow CLI, etc. These external tools are integrated through ACP (Agent Communication Protocol) for unified interface management.
+This tutorial will detail how to configure and use Multi-Agent Mode in AionUi, including integration with external CLI tools like Claude Code, Qwen Code, CodeX, iFlow CLI, etc. These external tools are integrated through ACP (Agent Client Protocol) for unified interface management.
 
 **[English](ACP-Setup)** | [简体中文](ACP-Setup-Chinese)
 
 ## 🎯 Multi-Agent Mode Overview
 
-Multi-Agent Mode is an optional feature that allows you to integrate external CLI tools you already have installed. If you already use Claude Code, Codex, or Qwen Code, AionUi auto-detects them and lets you Cowork with all of them — alongside the built-in agent. These external CLI tools are integrated through ACP (Agent Communication Protocol) with the following characteristics:
+Multi-Agent Mode is an optional feature that allows you to integrate external CLI tools you already have installed. If you already use Claude Code, Codex, or Qwen Code, AionUi auto-detects them and lets you Cowork with all of them — alongside the built-in agent. These external CLI tools are integrated through ACP (Agent Client Protocol) with the following characteristics:
 
 - **Auto Detection**: Automatically recognizes installed CLI tools
 - **Unified Interface**: One Cowork platform for all your AI agents

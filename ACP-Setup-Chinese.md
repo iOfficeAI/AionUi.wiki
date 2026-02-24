@@ -1,12 +1,12 @@
 # 🤖 AionUi 多Agent模式配置教程
 
-本教程将详细介绍如何在 AionUi 中配置和使用多Agent模式，包括 Claude Code、Qwen Code、CodeX、iFlow CLI 等外部 CLI 工具的集成。这些外部工具通过 ACP（Agent Communication Protocol）协议接入，实现统一的界面管理。
+本教程将详细介绍如何在 AionUi 中配置和使用多Agent模式，包括 Claude Code、Qwen Code、CodeX、iFlow CLI 等外部 CLI 工具的集成。这些外部工具通过 ACP（Agent Client Protocol，代理客户端协议）协议接入，实现统一的界面管理。
 
 [English](ACP-Setup) | **[简体中文](ACP-Setup-Chinese)**
 
 ## 🎯 多Agent模式概览
 
-多Agent模式是一个可选功能，允许您集成已安装的外部 CLI 工具。如果您已使用 Claude Code、Codex 或 Qwen Code，AionUi 会自动检测并让您与它们协同工作 — 与内置 Agent 一起。这些外部 CLI 工具通过 ACP（Agent Communication Protocol）协议接入，具有以下特点：
+多Agent模式是一个可选功能，允许您集成已安装的外部 CLI 工具。如果您已使用 Claude Code、Codex 或 Qwen Code，AionUi 会自动检测并让您与它们协同工作 — 与内置 Agent 一起。这些外部 CLI 工具通过 ACP（Agent Client Protocol，代理客户端协议）协议接入，具有以下特点：
 
 - **自动检测**：自动识别已安装的 CLI 工具
 - **统一界面**：一个 Cowork 平台管理所有 AI Agent
