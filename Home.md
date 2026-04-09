@@ -60,6 +60,7 @@ AionUi is a **free, open-source, Cowork app with AI Agents** - a desktop applica
 | [Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide) | Configure AI image generation features and model selection | Intermediate | 5-10 minutes |
 | [LLM Configuration](LLM-Configuration) | Configure AI models and platforms, including Google login and API key setup | Intermediate | 10-15 minutes |
 | [Multi-Agent Mode Setup](ACP-Setup) | Connect external CLI tools (Claude Code, Qwen Code, CodeX, iFlow CLI, etc.) | Advanced | 15-20 minutes |
+| [Remote Agent Setup](Remote-Agent-Guide) | Connect to remote AI agent services via WebSocket, no local CLI needed | Intermediate | 5-10 minutes |
 | [Assistant Configuration](Assistant-Configuration-Guide) | Create and configure custom assistants, set up Rules and Skills | Advanced | 10-15 minutes |
 | [MCP Configuration](MCP-Configuration-Guide) | Configure Model Context Protocol services to extend AI assistant capabilities | Advanced | 10-15 minutes |
 | [WebUI Configuration](WebUI-Configuration-Guide) | Configure WebUI mode for browser access and remote connections | Intermediate | 5-10 minutes |

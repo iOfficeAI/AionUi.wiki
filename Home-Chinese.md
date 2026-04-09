@@ -60,6 +60,7 @@ AionUi 是一个**免费开源的 Cowork 应用，内置 AI Agent** - 一个让 
 | [图像生成配置](AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese) | 配置AI图像生成功能和模型选择 | 中级 | 5-10分钟 |
 | [大模型配置](LLM-Configuration-Chinese) | 配置AI模型和平台，包括Google登录和API Key设置 | 中级 | 10-15分钟 |
 | [多Agent模式配置](ACP-Setup-Chinese) | 连接外部CLI工具（Claude Code、Qwen Code、CodeX、iFlow CLI等） | 高级 | 15-20分钟 |
+| [远程Agent配置](Remote-Agent-Guide-Chinese) | 通过WebSocket连接远程AI Agent服务，无需本地安装CLI | 中级 | 5-10分钟 |
 | [助手配置](Assistant-Configuration-Guide-Chinese) | 创建和配置自定义助手，设置Rules和Skills | 高级 | 10-15分钟 |
 | [MCP配置](MCP-Configuration-Guide-Chinese) | 配置Model Context Protocol服务，扩展AI助手功能 | 高级 | 10-15分钟 |
 | [WebUI配置](WebUI-Configuration-Guide-Chinese) | 配置WebUI模式实现浏览器访问和远程连接 | 中级 | 5-10分钟 |
