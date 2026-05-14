@@ -295,13 +295,9 @@ aionui-web help
 
 **Manual tarball install** (if `install-web.sh` does not fit your environment):
 
-> ⚠️ **macOS users:** always extract the tarball **from a terminal** with
-> `tar -xzf …`. Do **not** double-click the `.tar.gz` — Finder's built-in
-> Archive Utility propagates the parent tarball's `com.apple.quarantine`
-> xattr onto every extracted file, and Gatekeeper then blocks the first
-> launch with "aionui-web is damaged and can't be opened". Terminal `tar`
-> does not carry quarantine through, so the extracted `aionui-web` runs
-> fine.
+> ⚠️ **macOS users:** if Gatekeeper blocks launch with
+> `"aionui-web" is damaged and can't be opened`, clear the extracted
+> folder's quarantine xattr first, then launch again from a terminal.
 
 > ⚠️ **First launch must run from a terminal** so you can see the initial
 > admin password. The password is printed to stdout once; if you launched
@@ -311,6 +307,7 @@ aionui-web help
 ```bash
 tar -xzf aionui-web-1.9.26-darwin-arm64.tar.gz
 cd aionui-web
+xattr -dr com.apple.quarantine .
 ./aionui-web                           # prints "Generated initial admin password: …"
 ```
 

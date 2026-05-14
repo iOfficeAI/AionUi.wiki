@@ -276,15 +276,14 @@ aionui-web help
 
 **手动解压 tarball**(如果 `install-web.sh` 不适用于你的环境):
 
-> ⚠️ **macOS 用户注意**:**必须用终端 `tar -xzf` 解压**,不要在 Finder 里
-> 双击 `.tar.gz`。Finder 自带的 Archive Utility 会把父 tarball 的 quarantine
-> xattr 传播到每个解压出的文件,导致首次启动被 Gatekeeper 拦住报
-> "aionui-web" is damaged and can't be opened。终端 tar 解压出来的文件不带
-> quarantine xattr,Gatekeeper 不拦。
+> ⚠️ **macOS 用户注意**:如果系统拦截启动并弹出
+> `"aionui-web" is damaged and can't be opened`,先清掉解压目录的
+> quarantine xattr,然后再从终端启动。
 
 ```bash
 tar -xzf aionui-web-1.9.26-darwin-arm64.tar.gz
 cd aionui-web
+xattr -dr com.apple.quarantine .
 ./aionui-web                         # ⚠️ 必须在终端里跑(见下条)
 ```
 
