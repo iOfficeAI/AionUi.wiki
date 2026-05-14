@@ -1,8 +1,24 @@
-# 🌐 AionUi WebUI 配置教程
-
-本教程详细介绍如何在 WebUI 模式下配置和使用 AionUi，实现基于浏览器的访问和远程连接本地 AI 助手。
+# AionUi WebUI 配置指南
 
 [English](WebUI-Configuration-Guide) | **[简体中文](WebUI-Configuration-Guide-Chinese)**
+
+AionUi 的 WebUI 在 `v2.0.0` 版本线发生了明显变化。请按你当前安装的版本选择文档，否则命令、界面说明和实际行为很容易对不上。
+
+## 版本选择
+
+- **AionUi `v2.0.0` 及之后版本**：[打开当前指南](WebUI-Configuration-Guide-Chinese-v2)
+- **AionUi `v2.0.0` 之前版本**：继续留在本页，使用下面的旧版指南
+
+## 如何确认当前版本
+
+- 桌面应用：运行 `AionUi --version`（Windows 为 `AionUi.exe --version`）
+- 独立 WebUI CLI：运行 `aionui-web version`
+- 从 GitHub Releases 安装：看安装包文件名或发布页上的版本号
+
+<a id="legacy-guide"></a>
+## AionUi `v2.0.0` 之前版本的旧版指南
+
+本教程详细介绍如何在 WebUI 模式下配置和使用 AionUi，实现基于浏览器的访问和远程连接本地 AI 助手。
 
 ---
 
@@ -716,4 +732,3 @@ export AIONUI_HOST=0.0.0.0
 ---
 
 **祝您愉快地使用 AionUi WebUI 模式！** 🚀
-

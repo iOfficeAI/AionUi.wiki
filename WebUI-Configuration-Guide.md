@@ -1,8 +1,24 @@
-# 🌐 AionUi WebUI Configuration Guide(by Commond Line)
-
-This guide covers how to configure and use AionUi in WebUI mode, enabling browser-based access and remote connections to your local AI assistant.
+# AionUi WebUI Configuration Guide
 
 **[English](WebUI-Configuration-Guide)** | [简体中文](WebUI-Configuration-Guide-Chinese)
+
+AionUi's WebUI changed significantly in the `v2.0.0` line. Use the guide that matches your installed version so the commands, screenshots, and behavior match the app you are actually running.
+
+## Version selection
+
+- **AionUi v2.0.0 and later**: [Open the current guide](WebUI-Configuration-Guide-v2)
+- **AionUi versions earlier than v2.0.0**: stay on this page and use the legacy guide below
+
+## How to check your version
+
+- Desktop app: run `AionUi --version` (`AionUi.exe --version` on Windows)
+- Standalone WebUI CLI: run `aionui-web version`
+- GitHub release installs: check the release tag in the package filename or release page
+
+<a id="legacy-guide"></a>
+## Legacy guide for AionUi versions earlier than v2.0.0
+
+This guide covers how to configure and use AionUi in WebUI mode, enabling browser-based access and remote connections to your local AI assistant.
 
 ## 🎯 WebUI Mode Overview
 
@@ -688,4 +704,3 @@ AionUi --webui 2>&1 | tee aionui.log
 ---
 
 **Happy using AionUi in WebUI mode!** 🚀
-
