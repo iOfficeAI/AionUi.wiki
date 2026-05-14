@@ -253,7 +253,7 @@ aionui-web/
 curl -fsSL https://github.com/iOfficeAI/AionUi/releases/latest/download/install-web.sh | bash
 
 # 锁定具体版本
-curl -fsSL https://github.com/iOfficeAI/AionUi/releases/download/v1.9.26/install-web.sh | bash
+curl -fsSL https://github.com/iOfficeAI/AionUi/releases/download/v2.0.0/install-web.sh | bash
 
 # 自定义安装目录
 curl -fsSL .../install-web.sh | INSTALL_DIR=/opt/aionui-web bash
@@ -281,7 +281,7 @@ aionui-web help
 > quarantine xattr,然后再从终端启动。
 
 ```bash
-tar -xzf aionui-web-1.9.26-darwin-arm64.tar.gz
+tar -xzf aionui-web-2.0.0-darwin-arm64.tar.gz
 cd aionui-web
 xattr -dr com.apple.quarantine .
 ./aionui-web                         # ⚠️ 必须在终端里跑(见下条)

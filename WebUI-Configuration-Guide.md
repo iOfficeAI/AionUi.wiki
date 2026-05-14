@@ -272,7 +272,7 @@ macOS `com.apple.quarantine` removal, and `~/.local/bin/aionui-web` symlink:
 curl -fsSL https://github.com/iOfficeAI/AionUi/releases/latest/download/install-web.sh | bash
 
 # Pin a specific version
-curl -fsSL https://github.com/iOfficeAI/AionUi/releases/download/v1.9.26/install-web.sh | bash
+curl -fsSL https://github.com/iOfficeAI/AionUi/releases/download/v2.0.0/install-web.sh | bash
 
 # Custom install dir
 curl -fsSL .../install-web.sh | INSTALL_DIR=/opt/aionui-web bash
@@ -305,7 +305,7 @@ aionui-web help
 > terminal to print a new one.
 
 ```bash
-tar -xzf aionui-web-1.9.26-darwin-arm64.tar.gz
+tar -xzf aionui-web-2.0.0-darwin-arm64.tar.gz
 cd aionui-web
 xattr -dr com.apple.quarantine .
 ./aionui-web                           # prints "Generated initial admin password: …"
