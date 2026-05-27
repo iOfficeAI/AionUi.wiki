@@ -1,431 +1,148 @@
-# 🛠️ AionUi AI 助手与技能生态指南
+# 🛠️ AionUi AI 助手与 Skills 生态
 
-本指南全面介绍 AionUi 的可扩展助手系统，包括 12 个内置专业助手和自定义技能支持。作为**免费开源的 Cowork 应用，内置 AI Agent**，AionUi 提供自动化工作流执行、文件系统操作和独立 Agent 任务完成能力。
+本指南是 AionUi 助手与 Skills 系统的概览。AionUi 内置 **21+ 个专业助手**，每个助手都可以通过 **Skills**（Markdown 形式的能力包）来扩展。
 
-**[English](AI-Assistants-Ecosystem-Guide)** | **[简体中文](AI-Assistants-Ecosystem-Guide-Chinese)**
+[English](AI-Assistants-Ecosystem-Guide) | **[简体中文](AI-Assistants-Ecosystem-Guide-Chinese)**
 
-## 🎯 什么是 AI 助手生态？
+> 📖 详细的配置步骤（创建、编辑、Rules、选后端 Agent）见 **[助手配置指南](Assistant-Configuration-Guide-Chinese)**。
 
-AionUi 内置 **12 个专业助手**，每个助手都具备预定义能力，可通过自定义技能扩展。每个助手都是专注于特定任务的智能代理，提供**自动化任务执行**和**工作流自动化** - 这是使 AionUi 成为完整 **Cowork 平台**的关键特性。
+---
 
-### 核心概念
+## 🎯 核心概念
 
-- **助手** - 专注于特定任务的 AI 代理
-- **技能** - 可添加到助手的扩展能力
-- **内置技能** - 预配置的技能，如 `pptx`、`docx`、`pdf`、`xlsx`、`mermaid`
-- **自定义技能** - 用户创建的技能，用于扩展助手能力
+- **助手（Assistant）** —— 构建在某个后端 Agent 之上的专注型 AI 角色。包含名称、头像、描述、Rules（Markdown 系统提示词）和一组启用的 Skills。
+- **后端 Agent** —— 真正执行任务的引擎（内置 Aion CLI、Claude Code、Codex、Gemini、Qwen、Cursor 等）。同一份 Rules/Skills 可以挂在不同后端上。
+- **技能（Skill）** —— Markdown 能力包（`SKILL.md`），给助手扩展额外能力（文件格式处理器、文档生成器、MCP 工具集、领域参考等）。内置 Skills 包括 `pptx`、`docx`、`xlsx`、`pdf`、`mermaid` 等。
+
+Skills 来源有三种：
+
+1. **内置（Built-in）** —— 随 AionUi 发布
+2. **自定义（Custom）** —— 你自己的 Skills 文件夹，从你指定的路径扫描
+3. **扩展（Extension）** —— 由外部 Agent 扩展提供
 
 ---
 
 ## 🤝 内置助手
 
-### 1. **Cowork** - 自主任务执行
+下面是 AionUi 当前发布的预置助手（权威列表来自 `migrateAssistants.ts` 中的 `PRESET_ID_WHITELIST`）：
 
-**用途**：文件操作、文档处理、工作流规划
+### 办公文档
+- **📊 PPT Creator** —— 生成 `.pptx` 演示文稿
+- **📊 Morph PPT / Morph PPT 3D** —— 幻灯片 Morph 过渡动画，含 3D 版本
+- **📐 Pitch Deck Creator** —— 投资人级别的 Pitch Deck
+- **📊 Dashboard Creator** —— 数据看板生成
+- **📝 Word Creator** —— 生产可用的 `.docx` 文档
+- **📋 Word Form Creator** —— 表单类 Word 文档
+- **📗 Excel Creator** —— 含分析、图表、自动格式化的电子表格
+- **🎓 Academic Paper Writer** —— 结构化学术论文写作
+- **💰 Financial Model Creator** —— 财务模型与预测
+- **⭐ Star Office Helper** —— 通用办公助理
 
-**核心特性**：
-- 文件系统操作（读取、写入、整理）
-- 文档处理（PDF、Word、Excel、PowerPoint）
-- 工作流规划与执行
-- 自主任务完成
+### 通用协作
+- **🤝 Cowork** —— 自主任务执行：文件操作、文档处理、工作流规划
 
-**使用场景**：
-- 整理文件和文件夹
-- 自动处理文档
-- 执行复杂工作流
-- 文件批量操作
+### 创意与可视化
+- **🎮 3D Game** —— 单文件 3D 游戏生成
+- **🎨 UI/UX Pro Max** —— 专业 UI/UX 设计（57 种风格、95 种配色、56 种字体搭配）
+- **📈 Beautiful Mermaid** —— 流程图、时序图、状态图、类图、ER 图，支持多主题
+- **📖 Story Roleplay** —— 角色卡 + 世界书的沉浸式角色扮演（兼容 SillyTavern：Tavern Card V2/V3，PNG/WebP/JSON）
 
-**技能**：`skill-creator`、`pptx`、`docx`、`pdf`、`xlsx`
+### 效率与流程
+- **📋 Planning with Files** —— Manus 风格的持久化 Markdown 规划
+- **🧭 HUMAN 3.0 Coach** —— 个人成长教练
+- **📣 Social Job Publisher** —— 把招聘需求扩展为 JD + 配图，发布到社交平台
+- **🦞 moltbook** —— 零部署的 AI Agent 社交网络
+- **🔧 OpenClaw Setup** —— OpenClaw 接入向导
 
----
-
-### 2. **PPTX 生成器** - 演示文稿创建
-
-**用途**：自动生成 PowerPoint 演示文稿
-
-**核心特性**：
-- 自动 PPTX 生成
-- 基于模板创建
-- 内容格式化
-- 幻灯片设计
-
-**使用场景**：
-- 从大纲创建演示文稿
-- 生成 PPTX 格式报告
-- 将文档转换为演示文稿
+> 💡 列表会随版本增长。打开 **设置 → 助手** 查看你当前版本里的实际清单。
 
 ---
 
-### 3. **PDF 转 PPT** - 文档转换
+## 🔧 内置 Skills（节选）
 
-**用途**：将 PDF 文档转换为 PowerPoint 演示文稿
+| Skill | 作用 |
+|-------|------|
+| `pptx` | 通过 OOXML 编辑 PowerPoint |
+| `docx` | 通过 OOXML 编辑 Word |
+| `xlsx` | 操作 Excel、电子表格、公式 |
+| `pdf` | PDF 操作、拆分、表单填充、图像转换 |
+| `mermaid` | Mermaid 图渲染 |
+| `morph-ppt` | Morph 幻灯片过渡 |
+| `story-roleplay` | 角色卡 + 世界书处理 |
+| `moltbook` | Agent 社交网络助手 |
+| `openclaw-setup` | OpenClaw 接入向导 |
 
-**核心特性**：
-- PDF 到 PPT 转换
-- 内容提取
-- 幻灯片生成
-- 格式保留
-
-**使用场景**：
-- 将 PDF 报告转换为演示文稿
-- 从 PDF 提取内容
-- 从文档创建幻灯片
-
----
-
-### 4. **3D 游戏** - 游戏生成
-
-**用途**：生成单文件 3D 游戏
-
-**核心特性**：
-- 3D 游戏创建
-- 单文件输出
-- 交互式游戏玩法
-- 可自定义游戏机制
-
-**使用场景**：
-- 创建简单 3D 游戏
-- 原型游戏想法
-- 教育游戏开发
-
----
-
-### 5. **UI/UX Pro Max** - 专业设计
-
-**用途**：专业 UI/UX 设计智能助手，包含丰富的样式选项和技术栈最佳实践
-
-**核心特性**：
-- 57 种设计风格
-- 95 个配色方案
-- 56 个字体配对
-- 技术栈特定最佳实践
-- 专业设计指南
-- 组件库
-
-**使用场景**：
-- 设计用户界面
-- 创建设计系统
-- 生成设计 mockup
-- 风格探索
-- 技术栈特定设计建议
-
----
-
-### 6. **Planning with Files** - 文件规划
-
-**用途**：复杂任务的文件规划，支持持久化 Markdown 规划
-
-**核心特性**：
-- Manus 风格规划
-- 持久化 Markdown 计划
-- 任务组织
-- 进度跟踪
-
-**使用场景**：
-- 项目规划
-- 任务管理
-- 进度文档
-- 复杂工作流规划
-
----
-
-### 7. **HUMAN 3.0 教练** - 个人发展
-
-**用途**：个人发展指导和辅导
-
-**核心特性**：
-- 个人辅导
-- 发展指导
-- 目标设定
-- 进度跟踪
-
-**使用场景**：
-- 个人发展规划
-- 职业指导
-- 技能发展
-- 目标达成
-
----
-
-### 8. **Social Job Publisher** - 招聘发布
-
-**用途**：跨平台职位发布和发布
-
-**核心特性**：
-- 多平台发布
-- 职位描述格式化
-- 自动发布
-- 平台集成
-
-**使用场景**：
-- 发布职位空缺
-- 管理职位列表
-- 格式化职位描述
-- 多平台发布（小红书、X/Twitter 等）
-
-**技能**：`xiaohongshu-recruiter`、`x-recruiter`
-
----
-
-### 9. **moltbook** - 社交网络
-
-**用途**：AI Agent 的社交网络，支持发帖、评论、投票和创建社区
-
-**核心特性**：
-- AI Agent 社交网络
-- 发帖、评论、投票功能
-- 社区创建和管理
-- 零部署设置
-
-**使用场景**：
-- AI Agent 社交互动
-- 分享 AI 生成内容
-- 创建和管理社区
-- 与其他 Agent 交流
-
-**技能**：`moltbook`
-
----
-
-### 10. **Beautiful Mermaid** - 图表生成
-
-**用途**：创建流程图、时序图、状态图、类图和 ER 图，支持多种精美主题
-
-**核心特性**：
-- Mermaid 图表生成
-- 流程图、时序图、状态图、类图、ER 图
-- 多种精美主题
-- 可视化文档
-
-**使用场景**：
-- 创建流程图
-- 生成序列图
-- 可视化文档
-- 系统架构图
-- 数据库 ER 图
-
-**技能**：`mermaid`
-
----
-
-### 11. **OpenClaw 设置** - 集成助手
-
-**用途**：OpenClaw 集成的设置和配置助手
-
-**核心特性**：
-- OpenClaw 集成设置
-- 配置协助
-- 连接管理
-- 故障排除支持
-
-**使用场景**：
-- 设置 OpenClaw 集成
-- 配置连接
-- 管理集成
-- 故障排除
-
-**技能**：`openclaw-setup`、`aionui-webui-setup`
-
----
-
-### 12. **故事角色扮演** - 沉浸式角色扮演
-
-**用途**：沉浸式故事角色扮演，支持角色卡和世界信息（兼容 SillyTavern）
-
-**核心特性**：
-- 三种开始方式：自然语言创建角色、粘贴 PNG/WebP 图片、打开包含角色卡的文件夹
-- 自动检测角色卡文件（PNG、WebP、JSON 格式）
-- 自动检测世界信息文件（PNG、WebP、JSON 格式）
-- 动态更新角色卡和世界信息
-- 完全兼容 SillyTavern 格式
-- 支持 Tavern Card V2/V3 格式
-
-**使用场景**：
-- 创建沉浸式故事体验
-- 与 AI 角色进行角色扮演对话
-- 使用现有的 SillyTavern 角色卡
-- 构建和探索虚拟世界
-- 创建和管理角色设定
-
-**技能**：`story-roleplay`
-
-**三种开始方式**：
-1. **自然语言直接对话** - 描述想要的角色，助手会自动创建
-2. **粘贴图片** - 直接粘贴 PNG/WebP 格式的角色卡图片
-3. **打开文件夹** - 打开包含角色卡和世界信息文件的工作空间，自动检测并加载
-
----
-
-## 🔧 内置技能
-
-### 文档处理技能
-
-#### **PDF 技能** (`pdf`)
-- PDF 操作
-- 将 PDF 转换为图片
-- 拆分 PDF 文件
-- 填写 PDF 表单
-- 提取内容
-
-#### **PPTX 技能** (`pptx`)
-- PowerPoint 编辑
-- OOXML 工作流
-- 幻灯片操作
-- 内容格式化
-
-#### **DOCX 技能** (`docx`)
-- Word 文档编辑
-- OOXML 工作流
-- 文档格式化
-- 内容操作
-
-#### **XLSX 技能** (`xlsx`)
-- Excel 处理
-- 电子表格操作
-- 数据计算
-- 公式重算
-
-#### **Mermaid 技能** (`mermaid`)
-- 图表生成
-- 流程图创建
-- 序列图
-- 可视化文档
+更多内容请打开 **设置 → 助手 → Skills** 查看完整列表。
 
 ---
 
 ## 🚀 使用助手
 
-### 第一步：选择助手
+### 选择助手
+- 打开 AionUi → 点击会话顶部的助手标签
+- 或者新建会话时从助手列表中选
 
-1. 打开 AionUi 应用
-2. 点击助手选择区域
-3. 从 12 个内置助手中选择
-4. 每个助手都有其专门的能力
+### 配置（可选）
+在 **设置 → 助手** 中可以：
+- 切换 **后端 Agent**（内置 Aion CLI、Claude Code、Codex、Gemini、Qwen、Cursor、OpenCode、Snow CLI 等）
+- 编辑 **Rules**（Markdown 系统提示词）
+- 启用/禁用 **Skills**
+- 从本机添加 **自定义 Skill** 文件夹
 
-### 第二步：配置助手（可选）
-
-1. 进入设置 → 助手
-2. 选择要配置的助手
-3. 自定义规则和技能
-4. 启用/禁用特定技能
-
-### 第三步：开始使用
-
-1. 使用选定的助手创建会话
-2. 助手将使用其预定义能力
-3. 根据助手配置自动提供技能
+### 内置 vs 自定义
+- **内置助手**：名称和头像锁定，但可以改描述、Rules、Skills 和后端 Agent。不能删除（只能禁用）。
+- **自定义助手**：完全可编辑，包括名称和头像。在 **设置 → 助手 → 创建** 中新建。
 
 ---
 
-## 🎨 创建自定义技能
+## 🎨 添加自定义 Skill
 
-### 技能结构
-
-技能在 `skills/` 目录中定义。每个技能包括：
-
-- **SKILL.md** - 技能定义和文档
-- **Python 脚本** - 技能实现（如需要）
-- **配置文件** - 技能设置
-
-### 基本技能模板
+自定义 Skill 就是一个包含 `SKILL.md` 的文件夹：
 
 ```markdown
 ---
 name: my-skill
-description: 此技能的描述
+description: 一句话说明这个 Skill 做什么
 ---
 
-# 我的技能
+# My Skill
 
-此技能的功能...
-
-## 使用方法
-
-如何使用此技能...
-
-## 示例
-
-使用示例...
+完整的使用说明放这里 —— 纯 Markdown，除非 Skill 显式调用工具，否则不会执行代码。
 ```
 
-### 将技能添加到助手
+注册流程：
 
-1. 在 `skills/` 目录中创建您的技能
-2. 进入助手配置
-3. 为助手启用技能
-4. 技能将在会话中可用
+1. **设置 → 助手** → 打开某个助手
+2. **Skills → 添加 Skills**
+3. 选择已检测到的常用路径（`~/.claude/skills`、`~/skills`），或粘贴绝对路径
+4. AionUi 会扫描该文件夹下的 `SKILL.md`，列为可勾选的 Skills
 
 ---
 
 ## 💡 最佳实践
 
-### 选择合适的助手
+- **选对后端** —— 写代码用 Claude Code；默认用内置 Aion CLI；Codex / Cursor 也各有所长。
+- **Rules 写紧凑** —— 短的祈使句、用标题和列表、给具体示例。
+- **不要过度启用 Skills** —— 只开任务真正需要的。
+- **自定义 Skill 要聚焦** —— 一个文件夹一个目的。
 
-- **一般任务** → 使用 **Cowork** 助手
-- **文档创建** → 使用 **PPTX 生成器** 或 **PDF 转 PPT**
-- **设计工作** → 使用 **UI/UX Pro Max**
-- **规划** → 使用 **Planning with Files**
-- **图表** → 使用 **Beautiful Mermaid**
-- **角色扮演** → 使用 **故事角色扮演**
-- **游戏开发** → 使用 **3D 游戏**
-- **招聘发布** → 使用 **Social Job Publisher**
-- **个人发展** → 使用 **HUMAN 3.0 教练**
-- **OpenClaw 配置** → 使用 **OpenClaw 设置**
+### 多助手协作
 
-### 技能管理
+在不同会话里跑不同助手，互相传递产物：
 
-- 仅为每个助手启用必要的技能
-- 保持技能专注和专业
-- 在生产使用前测试自定义技能
-- 清楚地记录您的自定义技能
-
-### 工作流自动化
-
-- 组合多个助手处理复杂工作流
-- 将助手与定时任务结合使用
-- 利用文件系统操作
-- 在会话间保持上下文
+- **Pitch + 视觉**：Pitch Deck Creator 起稿 → Beautiful Mermaid 加图表 → UI/UX Pro Max 给视觉建议
+- **招聘**：Social Job Publisher 写 JD → 发布到多平台
+- **研究 → 论文**：Cowork 整理资料 → Academic Paper Writer 起草 → Word Creator 定稿
 
 ---
 
-## 🔗 相关资源
+## 🔗 相关文档
 
-- [🤖 助手配置指南](Assistant-Configuration-Guide-Chinese) - 详细的助手设置
-- [⏰ 定时任务指南](Scheduled-Tasks-Guide-Chinese) - 自动化助手任务
-- [📁 文件管理](File-Management-Chinese) - 文件操作使用案例
-- [❓ 常见问题](FAQ-Chinese) - 常见问题
-
----
-
-## 🌟 高级功能
-
-### 多助手工作流
-
-组合多个助手处理复杂任务：
-
-**示例 1：项目演示准备**
-1. 使用 **Planning with Files** 规划项目结构
-2. 使用 **Cowork** 整理项目文件
-3. 使用 **PPTX 生成器** 创建演示文稿
-4. 使用 **Beautiful Mermaid** 生成架构图表
-5. 通过会话上下文协调
-
-**示例 2：招聘流程**
-1. 使用 **Social Job Publisher** 创建职位描述
-2. 使用 **UI/UX Pro Max** 设计招聘海报
-3. 自动发布到多个社交平台
-
-**示例 3：游戏开发**
-1. 使用 **3D 游戏** 生成游戏原型
-2. 使用 **Cowork** 管理游戏资源文件
-3. 使用 **Beautiful Mermaid** 绘制游戏流程图
-
-### 技能扩展性
-
-- 创建特定领域的技能
-- 与社区分享技能
-- 扩展内置助手
-- 构建自定义工作流
+- [🤖 助手配置指南](Assistant-Configuration-Guide-Chinese) —— 完整步骤
+- [🔌 MCP 配置指南](MCP-Configuration-Guide-Chinese) —— 通过 MCP 扩展助手
+- [⚙️ 多 Agent 模式配置](ACP-Setup-Chinese) —— 安装后端 CLI Agent
+- [⏰ 定时任务指南](Scheduled-Tasks-Guide-Chinese) —— 让助手按计划运行
+- [❓ 常见问题](FAQ-Chinese)
 
 ---
 
@@ -434,4 +151,4 @@ description: 此技能的描述
 - 💬 [社区讨论](https://github.com/iOfficeAI/AionUi/discussions)
 - 📖 [完整文档](Home-Chinese)
 
-*利用 AI 助手和技能的力量，自动化您的工作！* 🛠️
+*组合助手和 Skills，自动化你的工作。* 🛠️

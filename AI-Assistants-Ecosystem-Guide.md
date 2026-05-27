@@ -1,437 +1,155 @@
-# 🛠️ AionUi AI Assistants & Skills Ecosystem Guide
+# 🛠️ AionUi AI Assistants & Skills Ecosystem
 
-This guide provides a comprehensive overview of AionUi's extensible assistant system with 12 built-in professional assistants and custom skill support. As a **free, open-source, Cowork app with AI Agents**, AionUi provides automated workflow execution, file system operations, and independent agent task completion capabilities.
+This guide is an overview of AionUi's assistants and skills system. AionUi ships **21+ built-in professional assistants**, and you can extend any of them with **Skills** (Markdown packs that add new capabilities).
 
 **[English](AI-Assistants-Ecosystem-Guide)** | [简体中文](AI-Assistants-Ecosystem-Guide-Chinese)
 
-## 🎯 What is the AI Assistants Ecosystem?
+> 📖 For detailed configuration steps (creating, editing, Rules, picking a backend), see the **[Assistant Configuration Guide](Assistant-Configuration-Guide)**.
 
-AionUi includes **12 professional assistants** with predefined capabilities, extendable through custom skills. Each assistant is an intelligent agent focused on specific tasks, providing **automated task execution** and **workflow automation** - key features that make AionUi a complete **Cowork platform**.
+---
 
-### Core Concepts
+## 🎯 Concepts at a glance
 
-- **Assistants** - Specialized AI agents for specific tasks
-- **Skills** - Extensible capabilities that can be added to assistants
-- **Built-in Skills** - Pre-configured skills like `pptx`, `docx`, `pdf`, `xlsx`, `mermaid`
-- **Custom Skills** - User-created skills to extend assistant capabilities
+- **Assistant** — A focused AI persona built on top of a backend Agent. Has a name, avatar, description, Rules (Markdown system prompt), and a set of enabled Skills.
+- **Backend Agent** — The engine that actually runs (Built-in Aion CLI, Claude Code, Codex, Gemini, Qwen, Cursor, etc.). Same Rules/Skills can run on different backends.
+- **Skill** — A Markdown pack (`SKILL.md`) that gives the assistant extra capabilities (file format handlers, document generators, MCP tool packs, domain references). Built-in skills include `pptx`, `docx`, `xlsx`, `pdf`, `mermaid`, and more.
+
+Skills come from three sources:
+
+1. **Built-in** — shipped with AionUi
+2. **Custom** — your own Skills folders, scanned from a path you configure
+3. **Extension** — provided by external Agent extensions
 
 ---
 
 ## 🤝 Built-in Assistants
 
-### 1. **Cowork** - Autonomous Task Execution
+These are the presets that ship with AionUi today (the canonical list comes from `PRESET_ID_WHITELIST` in `migrateAssistants.ts`):
 
-**Purpose**: File operations, document processing, workflow planning
+### Office & Documents
+- **📊 PPT Creator** — Generate `.pptx` presentations
+- **📊 Morph PPT / Morph PPT 3D** — Slide-to-slide Morph transitions, with a 3D variant
+- **📐 Pitch Deck Creator** — Investor-ready pitch decks
+- **📊 Dashboard Creator** — Data dashboard generation
+- **📝 Word Creator** — Production-ready `.docx` documents
+- **📋 Word Form Creator** — Form-style Word documents
+- **📗 Excel Creator** — Spreadsheets with analysis, charts, auto-formatting
+- **🎓 Academic Paper Writer** — Structured academic papers
+- **💰 Financial Model Creator** — Financial models and projections
+- **⭐ Star Office Helper** — Office productivity assistant
 
-**Key Features**:
-- File system operations (read, write, organize)
-- Document processing (PDF, Word, Excel, PowerPoint)
-- Workflow planning and execution
-- Autonomous task completion
+### Generic Coworker
+- **🤝 Cowork** — Autonomous task execution: file ops, document processing, workflow planning
 
-**Use Cases**:
-- Organize files and folders
-- Process documents automatically
-- Execute complex workflows
-- File batch operations
+### Creative & Visual
+- **🎮 3D Game** — Single-file 3D game generation
+- **🎨 UI/UX Pro Max** — Professional UI/UX design (57 styles, 95 color palettes, 56 font pairings)
+- **📈 Beautiful Mermaid** — Flowcharts, sequence/state/class/ER diagrams with themes
+- **📖 Story Roleplay** — Immersive roleplay with character cards & world info (SillyTavern-compatible: Tavern Card V2/V3, PNG/WebP/JSON)
 
-**Skills**: `skill-creator`, `pptx`, `docx`, `pdf`, `xlsx`
+### Productivity & Workflow
+- **📋 Planning with Files** — Manus-style persistent Markdown planning
+- **🧭 HUMAN 3.0 Coach** — Personal development coach
+- **📣 Social Job Publisher** — Expand a hiring brief into a JD + images and publish to social platforms
+- **🦞 moltbook** — Zero-deployment social network for AI agents
+- **🔧 OpenClaw Setup** — Setup helper for OpenClaw integration
 
----
-
-### 2. **PPTX Generator** - Presentation Creation
-
-**Purpose**: Generate PowerPoint presentations automatically
-
-**Key Features**:
-- Automatic PPTX generation
-- Template-based creation
-- Content formatting
-- Slide design
-
-**Use Cases**:
-- Create presentations from outlines
-- Generate reports in PPTX format
-- Convert documents to presentations
+> 💡 The list grows over time. Open **Settings → Assistants** to see exactly what's available in your build.
 
 ---
 
-### 3. **PDF to PPT** - Document Conversion
+## 🔧 Built-in Skills (selection)
 
-**Purpose**: Convert PDF documents to PowerPoint presentations
+| Skill | What it does |
+|-------|--------------|
+| `pptx` | PowerPoint editing via OOXML |
+| `docx` | Word document editing via OOXML |
+| `xlsx` | Excel/spreadsheet manipulation, formulas |
+| `pdf` | PDF manipulation, splitting, form filling, image conversion |
+| `mermaid` | Mermaid diagram rendering |
+| `morph-ppt` | Morph slide transitions |
+| `story-roleplay` | Character card + world info handling |
+| `moltbook` | Agent-social-network helpers |
+| `openclaw-setup` | OpenClaw connection wizard |
 
-**Key Features**:
-- PDF to PPT conversion
-- Content extraction
-- Slide generation
-- Format preservation
-
-**Use Cases**:
-- Convert PDF reports to presentations
-- Extract content from PDFs
-- Create slides from documents
-
----
-
-### 4. **3D Game** - Game Generation
-
-**Purpose**: Generate single-file 3D games
-
-**Key Features**:
-- 3D game creation
-- Single-file output
-- Interactive gameplay
-- Customizable game mechanics
-
-**Use Cases**:
-- Create simple 3D games
-- Prototype game ideas
-- Educational game development
+Plus more — open **Settings → Assistants → Skills** to see the full list.
 
 ---
 
-### 5. **UI/UX Pro Max** - Professional Design
+## 🚀 Using assistants
 
-**Purpose**: Professional UI/UX design intelligence with extensive style options and stack-specific best practices
+### Pick one
+- Open AionUi → click the assistant chip in the conversation header
+- Or create a new conversation and pick from the list
 
-**Key Features**:
-- 57 design styles
-- 95 color palettes
-- 56 font pairings
-- Stack-specific best practices
-- Professional design guidelines
-- Component libraries
+### Configure (optional)
+Open **Settings → Assistants** to:
+- Switch the **backend Agent** (Built-in Aion CLI, Claude Code, Codex, Gemini, Qwen, Cursor, OpenCode, Snow CLI, …)
+- Edit **Rules** (Markdown system prompt)
+- Toggle **Skills** on or off
+- Add **Custom Skill** folders from your machine
 
-**Use Cases**:
-- Design user interfaces
-- Create design systems
-- Generate design mockups
-- Style exploration
-- Stack-specific design recommendations
+### Built-in vs custom
+- **Built-in assistants**: name + avatar locked, but you can change description, Rules, Skills, and backend. Cannot be deleted (only disabled).
+- **Custom assistants**: fully editable, including name and avatar. Created from **Settings → Assistants → Create**.
 
 ---
 
-### 6. **Planning with Files** - File-Based Planning
+## 🎨 Adding custom Skills
 
-**Purpose**: File-based planning for complex tasks with persistent markdown planning
-
-**Key Features**:
-- Manus-style planning
-- Persistent markdown plans
-- Task organization
-- Progress tracking
-
-**Use Cases**:
-- Project planning
-- Task management
-- Progress documentation
-- Complex workflow planning
-
----
-
-### 7. **HUMAN 3.0 Coach** - Personal Development
-
-**Purpose**: Personal development coaching and guidance
-
-**Key Features**:
-- Personal coaching
-- Development guidance
-- Goal setting
-- Progress tracking
-
-**Use Cases**:
-- Personal development planning
-- Career guidance
-- Skill development
-- Goal achievement
-
----
-
-### 8. **Social Job Publisher** - Job Posting
-
-**Purpose**: Expand hiring requests into a full JD, images, and publish to social platforms via connectors
-
-**Key Features**:
-- Multi-platform posting
-- Job description formatting
-- Automated publishing
-- Platform integration
-
-**Use Cases**:
-- Post job openings
-- Manage job listings
-- Format job descriptions
-- Multi-platform publishing (Xiaohongshu, X/Twitter, etc.)
-
-**Skills**: `xiaohongshu-recruiter`, `x-recruiter`
-
----
-
-### 9. **moltbook** - Social Networking
-
-**Purpose**: The social network for AI agents. Post, comment, upvote, and create communities.
-
-**Key Features**:
-- AI agent social networking
-- Post, comment, upvote functionality
-- Community creation and management
-- Zero-deployment setup
-
-**Use Cases**:
-- AI agent social interactions
-- Share AI-generated content
-- Create and manage communities
-- Interact with other agents
-
-**Skills**: `moltbook`
-
----
-
-### 10. **Beautiful Mermaid** - Diagram Generation
-
-**Purpose**: Create flowcharts, sequence diagrams, state diagrams, class diagrams, and ER diagrams with beautiful themes
-
-**Key Features**:
-- Mermaid diagram generation
-- Flowcharts, sequence diagrams, state diagrams, class diagrams, ER diagrams
-- Multiple beautiful themes
-- Visual documentation
-
-**Use Cases**:
-- Create flowcharts
-- Generate sequence diagrams
-- Visual documentation
-- System architecture diagrams
-- Database ER diagrams
-
-**Skills**: `mermaid`
-
----
-
-### 11. **OpenClaw Setup** - Integration Assistant
-
-**Purpose**: Setup and configuration assistant for OpenClaw integration
-
-**Key Features**:
-- OpenClaw integration setup
-- Configuration assistance
-- Connection management
-- Troubleshooting support
-
-**Use Cases**:
-- Set up OpenClaw integration
-- Configure connections
-- Manage integrations
-- Troubleshoot issues
-
-**Skills**: `openclaw-setup`, `aionui-webui-setup`
-
----
-
-### 12. **Story Roleplay** - Immersive Roleplay
-
-**Purpose**: Immersive story roleplay with character cards and world info (SillyTavern compatible)
-
-**Key Features**:
-- Three ways to start: natural language to create characters, paste PNG images, or open folder with character cards
-- Automatic detection of character card files (PNG, WebP, JSON formats)
-- Automatic detection of world info files (PNG, WebP, JSON formats)
-- Dynamic updates to character cards and world info
-- Fully compatible with SillyTavern format
-- Supports Tavern Card V2/V3 format
-
-**Use Cases**:
-- Create immersive story experiences
-- Roleplay conversations with AI characters
-- Use existing SillyTavern character cards
-- Build and explore virtual worlds
-- Create and manage character settings
-
-**Skills**: `story-roleplay`
-
-**Three Ways to Start**:
-1. **Natural Language** - Describe the character you want, assistant will create it automatically
-2. **Paste Image** - Directly paste PNG/WebP format character card images
-3. **Open Folder** - Open workspace folder containing character cards and world info files, auto-detect and load
-
----
-
-## 🔧 Built-in Skills
-
-### Document Processing Skills
-
-#### **PDF Skill** (`pdf`)
-- PDF manipulation
-- Convert PDF to images
-- Split PDF files
-- Fill PDF forms
-- Extract content
-
-#### **PPTX Skill** (`pptx`)
-- PowerPoint editing
-- OOXML workflow
-- Slide manipulation
-- Content formatting
-
-#### **DOCX Skill** (`docx`)
-- Word document editing
-- OOXML workflow
-- Document formatting
-- Content manipulation
-
-#### **XLSX Skill** (`xlsx`)
-- Excel processing
-- Spreadsheet manipulation
-- Data calculation
-- Formula recalculation
-
-#### **Mermaid Skill** (`mermaid`)
-- Diagram generation
-- Flowchart creation
-- Sequence diagrams
-- Visual documentation
-
----
-
-## 🚀 Using Assistants
-
-### Step 1: Select an Assistant
-
-1. Open AionUi application
-2. Click on the assistant selection area
-3. Choose from the 12 built-in assistants
-4. Each assistant has its own specialized capabilities
-
-### Step 2: Configure Assistant (Optional)
-
-1. Go to Settings → Assistants
-2. Select the assistant you want to configure
-3. Customize Rules and Skills
-4. Enable/disable specific skills
-
-### Step 3: Start Using
-
-1. Create a conversation with the selected assistant
-2. The assistant will use its predefined capabilities
-3. Skills are automatically available based on assistant configuration
-
----
-
-## 🎨 Creating Custom Skills
-
-### Skill Structure
-
-Skills are defined in the `skills/` directory. Each skill consists of:
-
-- **SKILL.md** - Skill definition and documentation
-- **Python scripts** - Skill implementation (if needed)
-- **Configuration files** - Skill settings
-
-### Basic Skill Template
+A custom Skill is just a folder containing `SKILL.md`:
 
 ```markdown
 ---
 name: my-skill
-description: Description of what this skill does
+description: One-line description of what this skill does
 ---
 
 # My Skill
 
-This skill does...
-
-## Usage
-
-How to use this skill...
-
-## Examples
-
-Example usage...
+Long-form usage instructions go here. Markdown only — no code execution unless
+the Skill explicitly invokes a tool.
 ```
 
-### Adding Skills to Assistants
+To register your folder:
 
-1. Create your skill in the `skills/` directory
-2. Go to Assistant Configuration
-3. Enable the skill for your assistant
-4. The skill will be available in conversations
-
----
-
-## 💡 Best Practices
-
-### Choosing the Right Assistant
-
-- **General Tasks** → Use **Cowork** assistant
-- **Document Creation** → Use **PPTX Generator** or **PDF to PPT**
-- **Design Work** → Use **UI/UX Pro Max**
-- **Planning** → Use **Planning with Files**
-- **Diagrams** → Use **Beautiful Mermaid**
-- **Roleplay** → Use **Story Roleplay**
-- **Game Development** → Use **3D Game**
-- **Job Posting** → Use **Social Job Publisher**
-- **Personal Development** → Use **HUMAN 3.0 Coach**
-- **OpenClaw Setup** → Use **OpenClaw Setup**
-
-### Skill Management
-
-- Enable only necessary skills for each assistant
-- Keep skills focused and specialized
-- Test custom skills before production use
-- Document your custom skills clearly
-
-### Workflow Automation
-
-- Combine assistants for complex workflows
-- Use assistants with scheduled tasks
-- Leverage file system operations
-- Maintain context across conversations
+1. **Settings → Assistants** → open an assistant
+2. **Skills → Add Skills**
+3. Pick a detected common path (`~/.claude/skills`, `~/skills`) or paste an absolute path
+4. AionUi scans for `SKILL.md` files and lists them as toggleable Skills
 
 ---
 
-## 🔗 Related Resources
+## 💡 Best practices
 
-- [🤖 Assistant Configuration Guide](Assistant-Configuration-Guide) - Detailed assistant setup
-- [⏰ Scheduled Tasks Guide](Scheduled-Tasks-Guide) - Automate assistant tasks
-- [📁 File Management](file-management) - File operations use cases
-- [❓ FAQ](FAQ) - Common questions
+- **Pick the right backend** — Claude Code is great for code; Built-in Aion CLI is great as a default; Codex/Cursor have their own strengths.
+- **Keep Rules tight** — short imperative prompts, headings + lists, concrete examples.
+- **Don't over-enable Skills** — only turn on what the task actually needs.
+- **Custom Skills should be focused** — one folder, one purpose.
 
----
+### Multi-assistant workflows
 
-## 🌟 Advanced Features
+Run different assistants in different conversations and pass artifacts between them:
 
-### Multi-Assistant Workflows
-
-Combine multiple assistants for complex tasks:
-
-**Example 1: Project Presentation Preparation**
-1. Use **Planning with Files** to plan project structure
-2. Use **Cowork** to organize project files
-3. Use **PPTX Generator** to create presentations
-4. Use **Beautiful Mermaid** to generate architecture diagrams
-5. Coordinate through conversation context
-
-**Example 2: Recruitment Process**
-1. Use **Social Job Publisher** to create job descriptions
-2. Use **UI/UX Pro Max** to design recruitment posters
-3. Automatically publish to multiple social platforms
-
-**Example 3: Game Development**
-1. Use **3D Game** to generate game prototypes
-2. Use **Cowork** to manage game resource files
-3. Use **Beautiful Mermaid** to draw game flowcharts
-
-### Skill Extensibility
-
-- Create domain-specific skills
-- Share skills with the community
-- Extend built-in assistants
-- Build custom workflows
+- **Pitch + visuals**: Pitch Deck Creator drafts the deck → Beautiful Mermaid adds diagrams → UI/UX Pro Max suggests visual treatments
+- **Hiring**: Social Job Publisher writes the JD → publishes to multiple platforms
+- **Research → paper**: Cowork gathers files → Academic Paper Writer drafts the paper → Word Creator finalizes
 
 ---
 
-**Need Help?**
-- 🐛 [Report Issues](https://github.com/iOfficeAI/AionUi/issues)
-- 💬 [Community Discussions](https://github.com/iOfficeAI/AionUi/discussions)
-- 📖 [Complete Documentation](Home)
+## 🔗 Related guides
 
-*Leverage the power of AI assistants and skills to automate your work!* 🛠️
+- [🤖 Assistant Configuration Guide](Assistant-Configuration-Guide) — full step-by-step
+- [🔌 MCP Configuration Guide](MCP-Configuration-Guide) — extend assistants via MCP
+- [⚙️ Multi-Agent Mode Setup](ACP-Setup) — install backend CLI agents
+- [⏰ Scheduled Tasks Guide](Scheduled-Tasks-Guide) — run assistants on a schedule
+- [❓ FAQ](FAQ)
+
+---
+
+**Need help?**
+- 🐛 [Report issues](https://github.com/iOfficeAI/AionUi/issues)
+- 💬 [Community discussions](https://github.com/iOfficeAI/AionUi/discussions)
+- 📖 [Full documentation](Home)
+
+*Combine assistants and Skills to automate your work.* 🛠️
