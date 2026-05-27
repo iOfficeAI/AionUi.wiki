@@ -1,51 +1,58 @@
 # AionUi Wiki
 
-Welcome to the AionUi Wiki! Your comprehensive guide to installing, configuring, and using AionUi - the powerful AI assistant that works right on your computer.
+Welcome to the AionUi Wiki — your comprehensive guide to installing, configuring, and using AionUi, the **Cowork app where AI agents work alongside you on your computer**.
 
 **[English](Home)** | [简体中文](Home-Chinese)
 
 ## 🌟 What is AionUi?
 
-AionUi is a **free, open-source, Cowork app with AI Agents** - a desktop application where AI agents work alongside you on your computer. AionUi ships with a complete AI agent engine built in, so it works the moment you install it - no CLI tools to install, no complex setup required. Think of it as having a smart helper that can chat with you and get things done - from organizing files to analyzing data, all through simple conversation.
+AionUi is a **free, open-source Cowork app with AI Agents** — a desktop application where AI agents work alongside you on your computer: reading files, writing code, browsing the web, generating images, and automating tasks. AionUi ships with a complete AI agent engine built in, so it works the moment you install it — no CLI tools to install, no complex setup required.
 
 **Key Positioning:**
-- 🆓 **Free & Open Source** - Complete open source Cowork platform
-- 🚀 **Built-in Agent | Zero Setup** - Complete AI agent engine built in, works immediately after installation
-- ⚙️ **Automated Task Execution** - AI agents can independently execute tasks, run scripts, and operate tools automatically
-- 📁 **File System Operations** - Full file system access and operations for complete workflow automation
-- 🔄 **Workflow Automation** - Complete workflow automation capabilities with file system operations and task completion
-- 🌐 **Cross-Platform** - Available on macOS, Windows, and Linux
+- 🆓 **Free & Open Source** — Apache 2.0, fully open Cowork platform
+- 🚀 **Built-in Agent | Zero Setup** — works immediately after installation
+- ⚙️ **Automated Task Execution** — agents can run multi-step tasks, scripts, and tools with your approval
+- 📁 **File System Operations** — full file access for end-to-end workflow automation
+- 🌐 **Cross-Platform** — macOS, Windows, and Linux
 
 ### Key Features
 
 **🚀 Built-in Agent — Install & Go, Zero Configuration**
 - **No CLI tools to install** — the agent engine is built in
-- **No complex setup** — sign in with Google or paste any API key
-- **Full agent capabilities** — file read/write, web search, image generation, MCP tools
-- **Ready-to-use assistants** — 12+ built-in professional assistants (Cowork, PPTX Generator, PDF to PPT, 3D Game, UI/UX Pro Max, and more) ready to use immediately
+- **No complex setup** — paste any API key and start
+- **Full agent capabilities** — file read/write, web search, image generation, MCP (Model Context Protocol) tools
+- **20+ ready-to-use assistants** — Cowork, PPT Creator, Word Creator, Excel Creator, Morph PPT 3D, Pitch Deck Creator, Dashboard Creator, Academic Paper Writer, Financial Model Creator, UI/UX Pro Max, 3D Game, and more
+
+**📄 OfficeCLI Integration — PPT, Word, Excel**
+- AionUi's built-in [**OfficeCLI**](https://github.com/iOfficeAI/OfficeCli) drives the office assistants
+- **PPT** — editable Morph `.pptx` with smooth slide-to-slide transitions
+- **Word** — production-ready `.docx` for papers, reports, and editable documents
+- **Excel** — `.xlsx` / `.xlsm` / `.csv` with formulas and charts
 
 **🤝 Multi-Agent Mode — Already Have CLI Agents? Bring Them In**
-- If you already use Claude Code, Codex, or Qwen Code, AionUi auto-detects them and lets you Cowork with all of them — alongside the built-in agent
-- Seamlessly integrate multiple terminal AI agents (Claude Code, Qwen Code, CodeX, iFlow CLI, Goose, Augment Code, Kimi CLI, OpenCode, Factory Droid, GitHub Copilot, Qoder CLI, Mistral Vibe, Nano Bot, CodeBuddy, OpenClaw, and more)
+- AionUi auto-detects installed CLI agents and lets you Cowork with all of them via ACP (Agent Client Protocol) — alongside the built-in agent
+- Supported: **Claude Code, Codex, Qwen Code, Kiro, Hermes Agent, Snow CLI, Cursor Agent, OpenClaw, OpenCode, Factory Droid, GitHub Copilot, Qoder, Mistral Vibe, Nano Bot, CodeBuddy, iFlow CLI, Goose, Augment Code, Kimi CLI, Gemini CLI** and more
 - **Unified Interface** — one Cowork platform for all your AI agents
-- **Automated Task Execution** - AI agents can independently execute tasks, run scripts, read/write files, and operate tools automatically
 
 **🌐 WebUI Mode & Remote Access**
 - Browser-based access with remote connection support, QR code login, and 24/7 remote assistant capabilities
 - Cross-network access, LAN access, and server deployment options
 
 **📱 Channels Integration**
-- Connect to Telegram, Lark, DingTalk, and other chat platforms for seamless AI interaction
+- Connect to **Telegram, Lark, DingTalk, WeChat, and WeCom** to chat with your AionUi assistants from messaging apps
 
 **🎨 AI Image Generation & Editing**
-- Intelligent image generation, editing, and recognition powered by Gemini 2.5 Flash Image Preview
+- Image generation, editing, and recognition powered by Gemini 2.5 Flash Image Preview (and other compatible models)
+
+**⏰ Scheduled Tasks (Cron)**
+- Schedule recurring tasks for 24/7 unattended automation
 
 **📁 File Management & Operations**
 - Batch renaming, auto organization, smart classification, file merging
-- Complete file system operations for workflow automation
+- Full file system operations for workflow automation
 
 **💬 Multi-Task Processing**
-- Multiple conversations, no task confusion, independent memory, double efficiency
+- Multiple parallel conversations with independent memory — no task confusion
 
 **🔑 Multi-API Key Rotation Service**
 - Multi-key automatic rotation, intelligent error recovery, high availability
@@ -56,16 +63,19 @@ AionUi is a **free, open-source, Cowork app with AI Agents** - a desktop applica
 
 | Guide | Description | Difficulty | Time |
 |-------|-------------|------------|------|
-| [Quick Start Guide](Getting-Started) | Start here for new users, includes download installation and first-time setup | Beginner | 5 minutes |
-| [Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide) | Configure AI image generation features and model selection | Intermediate | 5-10 minutes |
-| [LLM Configuration](LLM-Configuration) | Configure AI models and platforms, including Google login and API key setup | Intermediate | 10-15 minutes |
-| [Multi-Agent Mode Setup](ACP-Setup) | Connect external CLI tools (Claude Code, Qwen Code, CodeX, iFlow CLI, etc.) | Advanced | 15-20 minutes |
-| [Remote Agent Setup](Remote-Agent-Guide) | Connect to remote AI agent services via WebSocket, no local CLI needed | Intermediate | 5-10 minutes |
-| [Assistant Configuration](Assistant-Configuration-Guide) | Create and configure custom assistants, set up Rules and Skills | Advanced | 10-15 minutes |
-| [MCP Configuration](MCP-Configuration-Guide) | Configure Model Context Protocol services to extend AI assistant capabilities | Advanced | 10-15 minutes |
-| [WebUI Configuration](WebUI-Configuration-Guide) | Configure WebUI mode for browser access and remote connections | Intermediate | 5-10 minutes |
-| [DingTalk Bot Setup](DingTalk-Bot-Setup-Guide) | Create and configure DingTalk bot to connect with AionUi | Intermediate | 10-15 minutes |
-| [FAQ](FAQ) | Common questions and solutions, troubleshooting guide | - | - |
+| [Quick Start Guide](Getting-Started) | Start here for new users — download, install, and first-run setup | Beginner | 5 minutes |
+| [LLM Configuration](LLM-Configuration) | Add API keys for Gemini, OpenAI, Anthropic, ModelScope, OpenRouter, DeepSeek, and more | Intermediate | 10-15 minutes |
+| [Multi-Agent Mode Setup](ACP-Setup) | Connect external CLI agents (Claude Code, Codex, Qwen Code, etc.) via ACP | Advanced | 15-20 minutes |
+| [Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide) | Configure AI image generation features and models | Intermediate | 5-10 minutes |
+| [Assistant Configuration](Assistant-Configuration-Guide) | Create and configure custom assistants with Rules and Skills | Advanced | 10-15 minutes |
+| [MCP Configuration](MCP-Configuration-Guide) | Configure Model Context Protocol services to extend agent capabilities | Advanced | 10-15 minutes |
+| [WebUI Configuration](WebUI-Configuration-Guide) | Browser-based WebUI mode for remote access | Intermediate | 5-10 minutes |
+| [Remote Internet Access](Remote-Internet-Access-Guide) | Access your AionUi from anywhere — phone, browser, IM apps | Intermediate | 10-15 minutes |
+| [DingTalk Bot Setup](DingTalk-Bot-Setup-Guide) | Connect DingTalk to your AionUi assistants | Intermediate | 10-15 minutes |
+| [Scheduled Tasks](Scheduled-Tasks-Guide) | Cron-style scheduling for unattended 24/7 automation | Intermediate | 5-10 minutes |
+| [AI Assistants & Skills Ecosystem](AI-Assistants-Ecosystem-Guide) | Discover, install, and share assistants and skills | Intermediate | 10 minutes |
+| [Preview Panel](Preview-Panel-Guide) | Inline preview for Office docs, Markdown, code, and media | Beginner | 5 minutes |
+| [FAQ](FAQ) | Common questions, solutions, and troubleshooting | - | - |
 
 ---
 
