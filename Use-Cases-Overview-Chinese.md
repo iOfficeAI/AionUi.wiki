@@ -1,30 +1,32 @@
 # 🎯 应用案例库
 
+AionUi 在真实场景里的用法集合。社区不断有人分享新场景，欢迎到 [GitHub 讨论区](https://github.com/iOfficeAI/AionUi/discussions) 围观。
+
 [English](Use-Cases-Overview) | **[简体中文](Use-Cases-Overview-Chinese)**
 
 | 案例 | 描述 | 适用场景 |
 |------|------|----------|
 | [文件管理](File-Management-Chinese) | 智能文件整理、批量处理、重复文件清理 | 日常文件管理 |
-| [Excel 智能处理 (Coming Soon)](Excel-Smart-Processing-Chinese) | 自动数据填充、智能查询、图表制作 | 数据处理分析 |
-| [智能信息搜集 (Coming Soon)](Smart-Information-Gathering-Chinese) | 信息搜索记录、数据提取、多源整合 | 信息收集整理 |
-| [本地知识库应用 (Coming Soon)](Local-Knowledge-Base-Application-Chinese) | 风格学习、文档提取、知识问答 | 知识管理 |
-| [AI 学习助手 (Coming Soon)](AI-Learning-Assistant-Chinese) | 技术问题解决、概念解释、学习指导 | 学习辅助 |
-| [写作与内容创作 (Coming Soon)](Writing-Content-Creation-Chinese) | 邮件起草、报告大纲、内容润色 | 内容创作 |
+
+> 💡 更多场景仍在补充。在它们上线之前，看 AionUi 实战的最好地方是：
+> - **[内置助手](AI-Assistants-Ecosystem-Guide-Chinese)** —— 21+ 即开即用的角色（PPT Creator、Excel Creator、Academic Paper Writer 等）
+> - **[aionui.com 上的演示视频](https://aionui.com/)**
+> - **[社区讨论](https://github.com/iOfficeAI/AionUi/discussions)** —— 用户分享自己的工作流
 
 ---
 
 ## 🤝 加入社区
 
-发现了使用 AionUi 的新方法？与大家分享！我们很乐意让您为这个不断增长的 AI 用例集合做出贡献。
+发现 AionUi 的新玩法？分享出来，我们会收录进来。
 
-- **💬 [GitHub 讨论](https://github.com/iOfficeAI/AionUi/discussions)** - 分享您的用例并向他人学习
-- **🐛 [报告问题](https://github.com/iOfficeAI/AionUi/issues)** - 发现了错误或有功能请求？
-- **📦 [GitHub 发布](https://github.com/iOfficeAI/AionUi/releases)** - 了解最新功能更新
+- **💬 [GitHub 讨论](https://github.com/iOfficeAI/AionUi/discussions)** —— 分享你的工作流
+- **🐛 [报告问题](https://github.com/iOfficeAI/AionUi/issues)** —— Bug 与功能建议
+- **📦 [GitHub 发布](https://github.com/iOfficeAI/AionUi/releases)** —— 最新版本
 
 ---
 
 ## 🔗 快速链接
 
-- **[配置指南](Configuration-Guides-Chinese)** - 为最佳性能设置 AionUi
-- **[快速入门](Getting-Started-Chinese)** - 学习使用 AionUi 的基础知识
-- **[常见问题](FAQ-Chinese)** - 常见问题和故障排除
+- **[配置指南](Configuration-Guides-Chinese)**
+- **[快速入门](Getting-Started-Chinese)**
+- **[常见问题](FAQ-Chinese)**
