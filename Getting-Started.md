@@ -1,6 +1,6 @@
 # 🚀 AionUi Quick Start Guide
 
-Welcome to AionUi - the **free, open-source, Cowork app with AI Agents**! This guide will help you install, configure, and start using AionUi in just 5 minutes. AionUi ships with a complete AI agent engine built in, so it works the moment you install it - no CLI tools to install, no complex setup required.
+Welcome to AionUi — the **free, open-source Cowork app with AI Agents**. This guide walks you through installation and first-run setup in about 5 minutes. AionUi ships with a complete AI agent engine built in, so it works the moment you install it — no CLI tools to install, no complex setup required.
 
 **[English](Getting-Started)** | [简体中文](Getting-Started-Chinese)
 
@@ -8,7 +8,7 @@ Welcome to AionUi - the **free, open-source, Cowork app with AI Agents**! This g
 
 ### System Requirements
 - **macOS**: macOS 10.14 or higher
-- **Windows**: Windows 10 or higher  
+- **Windows**: Windows 10 or higher
 - **Linux**: Ubuntu 18.04+ or other mainstream distributions
 - **Memory**: At least 4GB RAM
 - **Storage**: At least 500MB available space
@@ -35,196 +35,121 @@ brew install aionui
 
 ---
 
-## 🎯 Step 2: First Launch Configuration
+## 🎯 Step 2: First Launch
 
-### Launch the Application
-After installation, launch AionUi. You'll see the welcome interface on first startup:
+After installation, launch AionUi. You'll see the welcome screen on first startup:
 
-![Welcome interface screenshot - showing main interface and model selection](assets/Images/hello%20screen.png)
+![Welcome screen — main interface and agent selection](assets/Images/hello%20screen.png)
 
-### Choose AI Agent Mode
-The default interface you see is AionUi's built-in Agent (used by default after installation). AionUi also supports Multi-Agent Mode, which allows you to integrate external CLI tools if you already have them installed. For detailed information, please refer to the [Multi-Agent Mode Configuration Tutorial](ACP-Setup).
+The default experience uses AionUi's **built-in Agent** — it's ready to use immediately. If you already have CLI agents installed (Claude Code, Codex, Qwen Code, etc.), AionUi auto-detects them and lets you Cowork with all of them through a unified interface. See the [Multi-Agent Mode Setup](ACP-Setup) guide for details.
 
 ---
 
-## ⚙️ Step 3: Configure Authentication
+## ⚙️ Step 3: Add a Model
 
-### Method 1: Google Account Login (Recommended)
+AionUi's built-in Agent needs at least one model provider before you can chat. Add an API key in **Settings → Models**:
 
-1. **Enter Settings**
-   - Click the "Settings" icon in the left sidebar
+1. Click the **Settings** icon in the left sidebar
+2. Open the **Models** page
+3. Click **Add Model** and pick a provider — Gemini, OpenAI, Anthropic, ModelScope, OpenRouter, DeepSeek, and more are supported
+4. Paste your API key and save
 
-2. **Configure Google Authentication**
-   - In the "Gemini Settings" page
-       - **Network Proxy Settings** (if needed):
-         - If you have a network proxy, recommend setting VPN to US
-         - Enter proxy address in proxy settings
-       - Click the "Google Login" button
-       - Complete Google account login in the popup browser window
-       - After successful login, the interface will display your Google account
+![Model configuration — provider selection and API key input](assets/Images/llm%20setting.png)
 
-   **💡 Login Troubleshooting**:
-   - **Network Issues**: Ensure VPN is set to US, enter proxy address
-   - **Project ID Issues**: Need to create Google Cloud Project, see detailed tutorial below
+> **Multi-key rotation**: You can paste multiple API keys (one per line). AionUi will auto-rotate them and skip invalid keys. See the [LLM Configuration Guide](LLM-Configuration) for the full provider list and per-platform tips.
 
-![Google login configuration screenshot - showing login button and account info](assets/Images/login%20setting.png)
-
-### 📋 Google Cloud Project ID Creation Detailed Tutorial
-
-If you encounter Project ID issues, follow these steps to create a Google Cloud Project:
-
-#### Step 1: Access Google Cloud Console
-1. Open your browser and visit [Google Cloud Console](https://console.cloud.google.com/)
-2. Sign in with your Google account
-
-#### Step 2: Create New Project
-1. At the top of the page, click the project selector (dropdown menu showing current project name)
-2. Click **"New Project"** button
-3. Fill in project information:
-   - **Project Name**: Enter a descriptive name (e.g., "AionUi-Gemini-Project")
-   - **Organization**: Select your organization (if any)
-   - **Location**: Choose project location
-4. Click **"Create"** button
-
-#### Step 3: Get Project ID
-1. After project creation, you can see the newly created project in the project selector
-2. Click the project name to enter the project details page
-3. In the project information card, find **"Project ID"** (format like: `my-project-123456`)
-4. Copy this Project ID
-
-#### Step 4: Configure in AionUi
-1. Return to AionUi's Gemini settings page
-2. Paste the copied Project ID in the Project ID input box
-3. Click save configuration
-
-#### Step 5: Enable Required APIs (Optional)
-To ensure complete functionality, it's recommended to enable the following APIs:
-1. In Google Cloud Console, click **"APIs & Services"** > **"Library"** in the left menu
-2. Search and enable:
-   - **Generative Language API**
-   - **AI Platform API**
-   - **Vertex AI API**
-
-**Reference Documentation**: For advanced authentication options, refer to the [LLM Configuration Tutorial](LLM-Configuration).
-
-### Method 2: API Key Configuration
-
-If you prefer using API keys, you can configure multiple platforms:
-
-1. **Enter Model Settings**
-   - Click the "Settings" icon in the left sidebar
-   - Select "Model Settings"
-
-2. **Add Platform**
-   - Click the "Add Model" button
-   - Select platform type (Gemini, OpenAI, ModelScope, OpenRouter, etc.)
-   - Enter API key and configuration information
-
-![Model configuration screenshot - showing platform selection and API key input](assets/Images/llm%20setting.png)
-
-**Detailed Configuration**: See the [LLM Configuration Tutorial](LLM-Configuration) for detailed configuration steps for each platform.
+**Already using a CLI agent?** If Claude Code, Codex, Qwen Code, or another supported CLI is installed on your machine, AionUi connects to it automatically via ACP (Agent Client Protocol). Open the welcome page and pick the detected agent — no extra setup needed. See [Multi-Agent Mode Setup](ACP-Setup) for the supported list.
 
 ---
 
 ## 💬 Step 4: Start Your First Conversation
 
-### Create New Conversation
-1. **Return to Main Interface**
-   - Click the "Chat" icon in the left sidebar
+### Create a New Conversation
+1. Click the **Chat** icon in the left sidebar
+2. **Pick an agent** — built-in Agent (default) or any detected CLI agent on the welcome page
+3. **Pick a model** — use the model selector at the bottom-left of the input box (each agent has its own list of available models)
+4. **Type your message** in the input box, then send
 
-2. **Select Model**
-   - Choose the AI model to use in the bottom left of the input box
-   - If using Google login, you'll see "Gemini Google Auth" option
+![Conversation interface — input box, model selector, send button](assets/gifs/file-management/file-organization.gif)
 
-3. **Enter Message**
-   - Type your question or request in the input box
-   - You can upload files or select a working directory
-
-![Conversation interface screenshot - showing input box, model selection, and send button](assets/gifs/file-management/file-organization.gif)
-
-### Example Conversations
-Try these simple conversations:
+### Try these prompts
 
 ```
 Hello, please introduce yourself
 ```
 
 ```
-Help me write a Python function to calculate Fibonacci sequence
+Help me write a Python function to calculate the Fibonacci sequence
 ```
 
 ```
-Please help me analyze the content of this file
+Please analyze the contents of this file
 ```
 
 ---
 
-## 🔧 Step 5: Basic Feature Experience
+## 🔧 Step 5: Core Features
 
 ### File Upload
-- **Drag and Drop**: Directly drag files to the input box
-- **Click Upload**: Click the "+" button to select files or folders
-- **Supported Formats**: Text files, images, code files, etc.
+- **Drag & drop**: drop files directly into the input box
+- **Pick from disk**: click the **+** button in the input box to choose files or folders
+- **Supported**: text files, images, code, PDFs, Office documents, and more
 
-### Multi-Session Management
-- **Create New Session**: Click "New Conversation" button
-- **Switch Sessions**: Click different sessions in the left session list
+### Multiple Conversations
+- **New conversation**: click **New Chat**
+- **Switch**: pick any conversation in the left history list — each conversation has independent memory
 
-### Working Directory Association
-- **Associate Working Directory**: Click the "+" button in the input box, select "Open Folder" from the dropdown
-- **Workspace Display**: After association, the "workspace" area will appear on the right side of the session, showing a directory tree
-- **File Selection**: You can quickly view and select files to add to the dialog
-- **Session Lock**: After working directory association, it cannot be modified during the session
+### Project (Working Folder)
+- **Open a project**: click the **+** button in the input box and select **Open Folder**
+- **Project panel**: once opened, the **Project** panel appears on the right with the folder tree
+- **Quick file picking**: browse and attach files to your message directly from the panel
+- **Locked per conversation**: the project folder cannot be changed mid-conversation — start a new chat to use a different folder
 
 ---
 
 ## ❓ Common Questions
 
-### Q: No models visible after startup?
-**A**: Please ensure authentication is configured:
-- Use Google login, or
-- Add at least one platform's API key in "Model Settings"
+### Q: I don't see any models after launch.
+**A**: Open **Settings → Models** and add at least one provider's API key. Or, if you have a CLI agent installed (Claude Code, Codex, Qwen Code, etc.), AionUi auto-detects it on the welcome page.
 
-### Q: Image generation not working?
-**A**: Check the following configuration:
-- Image generation is enabled in "Tool Configuration"
-- A model supporting image generation is selected
-- Refer to [Image Generation Configuration Guide](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
+### Q: Image generation isn't working.
+**A**: Check the following:
+- Image generation is enabled in **Settings → Tools**
+- A model that supports image generation is selected
+- See the [Image Generation Configuration Guide](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
 
-### Q: How to switch between different AI models?
-**A**: Model switching is not currently supported. Switching to different agents will automatically use their default models:
-- Built-in Agent mode: Uses configured default models
-- Multi-Agent mode: Choose different agents on the welcome page, each agent uses its default model
+### Q: How do I switch between AI models?
+**A**: Use the **model selector at the bottom-left of the input box**. Each agent (built-in, Claude Code, Codex, Qwen Code, etc.) exposes its own list of available models — switching the agent on the welcome page also switches the model list.
 
-### Q: Where are conversation histories saved?
-**A**: All conversations are saved locally:
+### Q: Where are my conversations stored?
+**A**: Everything is local:
 - **macOS**: `~/Library/Application Support/AionUi/`
 - **Windows**: `%APPDATA%/AionUi/`
 - **Linux**: `~/.config/AionUi/`
 
 ---
 
-## 🎉 Congratulations!
+## 🎉 You're Set!
 
-You have successfully completed the basic configuration of AionUi! Now you can:
+You've finished AionUi's basic setup. You can now:
 
-- ✅ Use the built-in Agent for daily AI conversations
-- ✅ Upload files for AI analysis and processing
-- ✅ Use image generation features to create images
-- ✅ Manage multiple conversation sessions
+- ✅ Chat with the built-in Agent for daily AI tasks
+- ✅ Upload files and folders for AI analysis and processing
+- ✅ Generate and edit images
+- ✅ Manage multiple parallel conversations
 
 ## 📚 Next Steps
 
-- **Deep Learning**: Check out [LLM Configuration Tutorial](LLM-Configuration)
-- **Advanced Features**: Learn about [Multi-Agent Mode Configuration](ACP-Setup)
-- **Practical Cases**: Browse [Application Case Library](Use-Cases-Overview)
-- **Troubleshooting**: Refer to [FAQ](FAQ)
+- **Provider details**: [LLM Configuration Guide](LLM-Configuration)
+- **Bring your CLI agents**: [Multi-Agent Mode Setup](ACP-Setup)
+- **Real-world examples**: [Use Cases Overview](Use-Cases-Overview)
+- **Troubleshooting**: [FAQ](FAQ)
 
 ---
 
-**Need Help?** 
-- 📖 [Complete Documentation](Home)
+**Need Help?**
+- 📖 [Full Documentation](Home)
 - 🐛 [Report Issues](https://github.com/iOfficeAI/AionUi/issues)
 - 💬 [Community Discussions](https://github.com/iOfficeAI/AionUi/discussions)
 
-*Let AI become your work assistant, making every day easier and more efficient!*
+*Let AI work alongside you — making every day easier and more efficient.*

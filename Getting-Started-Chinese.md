@@ -1,6 +1,6 @@
 # 🚀 AionUi 快速入门指南
 
-欢迎使用 AionUi - **免费开源的 Cowork 应用，内置 AI Agent**！本指南将帮助你在 5 分钟内完成安装、配置并开始使用 AionUi。AionUi 内置完整的 AI Agent 引擎，安装即可使用 - 无需安装 CLI 工具，无需复杂配置。
+欢迎使用 AionUi —— **免费开源的 Cowork 应用，内置 AI Agent**。本指南帮助你在 5 分钟内完成安装与首次配置。AionUi 内置完整的 AI Agent 引擎，安装即用 —— 不需要安装 CLI 工具，也不需要复杂配置。
 
 [English](Getting-Started) | **[简体中文](Getting-Started-Chinese)**
 
@@ -8,7 +8,7 @@
 
 ### 系统要求
 - **macOS**: macOS 10.14 或更高版本
-- **Windows**: Windows 10 或更高版本  
+- **Windows**: Windows 10 或更高版本
 - **Linux**: Ubuntu 18.04+ 或其他主流发行版
 - **内存**: 至少 4GB RAM
 - **存储**: 至少 500MB 可用空间
@@ -35,115 +35,44 @@ brew install aionui
 
 ---
 
-## 🎯 第二步：首次启动配置
+## 🎯 第二步：首次启动
 
-### 启动应用
-安装完成后，启动 AionUi。首次启动时会看到欢迎界面：
+安装完成后启动 AionUi，你会看到欢迎界面：
 
-![欢迎界面截图位置 - 显示主界面和模型选择](assets/Images/hello%20screen.png)
+![欢迎界面 - 主界面与 Agent 选择](assets/Images/hello%20screen.png)
 
-### 选择 AI 代理模式
-您看到的默认界面就是 AionUi 的内置 Agent（安装后默认使用）。AionUi 还支持多Agent模式，如果您已安装外部 CLI 工具，可以集成它们。详细了解请参考 [多Agent模式配置教程](ACP-Setup-Chinese)。
+默认使用的是 AionUi 的**内置 Agent**，开箱即用。如果你已经安装了 CLI Agent（Claude Code、Codex、Qwen Code 等），AionUi 会自动识别并把它们一起接入，让你在统一界面中和多个 Agent 协作。详见 [多 Agent 模式配置](ACP-Setup-Chinese)。
 
 ---
 
-## ⚙️ 第三步：配置认证信息
+## ⚙️ 第三步：添加模型
 
-### 方式一：Google 账号登录（推荐）
+内置 Agent 需要至少一个模型提供方才能开始对话。在 **设置 → 模型** 中添加 API Key：
 
-1. **进入设置页面**
-   - 点击左侧边栏的 "设置" 图标
+1. 点击左侧边栏的 **设置** 图标
+2. 打开 **模型** 页面
+3. 点击 **添加模型**，选择平台 —— 支持 Gemini、OpenAI、Anthropic、ModelScope、OpenRouter、DeepSeek 等
+4. 粘贴 API Key 并保存
 
-2. **配置 Google 认证**
-   - 在 "Gemini 设置" 页面
-       - **网络代理设置**（如有需要）：
-         - 如果有网络代理，建议将 VPN 挂在美国
-         - 在代理设置中填入代理地址
-       - 点击 "Google 登录" 按钮
-       - 在弹出的浏览器窗口中完成 Google 账号登录
-       - 登录成功后，界面会显示你的 Google 账号
+![模型配置 - 平台选择与 API Key 输入](assets/Images/llm%20setting.png)
 
-   **💡 登录问题解决**：
-   - **网络问题**：确保 VPN 挂在美国，填写代理地址
-   - **Project ID 问题**：需要创建 Google Cloud Project，详见下方详细教程
+> **多 Key 自动轮询**：可以一次粘贴多个 API Key（每行一个），AionUi 会自动轮询并跳过失效 Key。完整的平台列表和配置技巧见 [大模型配置教程](LLM-Configuration-Chinese)。
 
-![Google 登录配置截图位置 - 显示登录按钮和账号信息](assets/Images/login%20setting.png)
-
-### 📋 Google Cloud Project ID 创建详细教程
-
-如果遇到 Project ID 问题，请按照以下步骤创建 Google Cloud Project：
-
-#### 步骤 1：访问 Google Cloud Console
-1. 打开浏览器，访问 [Google Cloud Console](https://console.cloud.google.com/)
-2. 使用你的 Google 账号登录
-
-#### 步骤 2：创建新项目
-1. 在页面顶部，点击项目选择器（显示当前项目名称的下拉菜单）
-2. 点击 **"新建项目"** 按钮
-3. 填写项目信息：
-   - **项目名称**：输入一个描述性的名称（如 "AionUi-Gemini-Project"）
-   - **组织**：选择你的组织（如果有）
-   - **位置**：选择项目位置
-4. 点击 **"创建"** 按钮
-
-#### 步骤 3：获取 Project ID
-1. 项目创建完成后，在项目选择器中可以看到新创建的项目
-2. 点击项目名称进入项目详情页
-3. 在项目信息卡片中，找到 **"项目 ID"**（格式类似：`my-project-123456`）
-4. 复制这个 Project ID
-
-#### 步骤 4：在 AionUi 中配置
-1. 返回 AionUi 的 Gemini 设置页面
-2. 在 Project ID 输入框中粘贴刚才复制的 Project ID
-3. 点击保存配置
-
-#### 步骤 5：启用必要的 API（可选）
-为了确保功能完整，建议启用以下 API：
-1. 在 Google Cloud Console 中，点击左侧菜单的 **"API 和服务"** > **"库"**
-2. 搜索并启用：
-   - **Generative Language API**
-   - **AI Platform API**
-   - **Vertex AI API**
-
-**参考文档**：如需高级认证选项，请参考 [大模型配置教程](LLM-Configuration-Chinese)。
-
-### 方式二：API Key 配置
-
-如果你更喜欢使用 API Key，可以配置多个平台：
-
-1. **进入模型设置**
-   - 点击左侧边栏的 "设置" 图标
-   - 选择 "大模型设置"
-
-2. **添加平台**
-   - 点击 "添加模型" 按钮
-   - 选择平台类型（Gemini、OpenAI、ModelScope、OpenRouter 等）
-   - 输入 API Key 和配置信息
-
-![模型配置截图位置 - 显示平台选择和 API Key 输入](assets/Images/llm%20setting.png)
-
-**详细配置方法**：查看 [大模型配置教程](LLM-Configuration-Chinese) 了解各平台的详细配置步骤。
+**已经在用 CLI Agent？** 如果你机器上已安装 Claude Code、Codex、Qwen Code 或其他支持的 CLI，AionUi 会自动通过 ACP（Agent Client Protocol）接入。打开欢迎页直接选择识别到的 Agent 即可 —— 无需额外配置。支持的 CLI 列表见 [多 Agent 模式配置](ACP-Setup-Chinese)。
 
 ---
 
 ## 💬 第四步：开始第一次对话
 
 ### 创建新对话
-1. **返回主界面**
-   - 点击左侧边栏的 "聊天" 图标
+1. 点击左侧边栏的 **聊天** 图标
+2. **选择 Agent** —— 内置 Agent（默认）或欢迎页上识别到的任意 CLI Agent
+3. **选择模型** —— 输入框左下方的模型选择器（每个 Agent 有各自的可用模型列表）
+4. **输入消息** 后发送
 
-2. **选择模型**
-   - 在输入框左下方选择要使用的 AI 模型
-   - 如果是 Google 登录，会显示 "Gemini Google Auth" 选项
+![对话界面 - 输入框、模型选择、发送按钮](assets/gifs/file-management/file-organization.gif)
 
-3. **输入消息**
-   - 在输入框中输入你的问题或需求
-   - 可以上传文件或选择工作目录
-   
-![对话界面截图位置 - 显示输入框、模型选择和发送按钮](assets/gifs/file-management/file-organization.gif)
-
-### 示例对话
-试试这些简单的对话：
+### 试试这些提示词
 
 ```
 你好，请介绍一下你自己
@@ -159,72 +88,68 @@ brew install aionui
 
 ---
 
-## 🔧 第五步：基本功能体验
+## 🔧 第五步：核心功能
 
 ### 文件上传
-- **拖拽上传**: 直接将文件拖拽到输入框
-- **点击上传**: 点击 "+" 按钮选择文件或文件夹
-- **支持格式**: 文本文件、图片、代码文件等
+- **拖拽上传**：直接将文件拖到输入框
+- **从磁盘选择**：点击输入框中的 **+** 按钮选择文件或文件夹
+- **支持格式**：文本、图片、代码、PDF、Office 文档等
 
 ### 多会话管理
-- **创建新会话**: 点击 "新建对话" 按钮
-- **切换会话**: 在左侧会话列表中点击不同会话
+- **新建会话**：点击 **新建对话**
+- **切换会话**：在左侧历史列表中选择 —— 每个会话独立记忆
 
-### 工作目录关联
-- **关联工作目录**: 点击输入框中的 "+" 号，在下拉选项中选择"打开文件夹"
-- **工作空间显示**: 关联后会在会话右侧显示"workspace"区域，呈现目录树
-- **文件选择**: 可以快速查看和选择文件至对话框
-- **会话期间锁定**: 工作目录关联后，会话期间不允许修改
+### 项目（工作目录）
+- **打开项目**：点击输入框中的 **+** 按钮，选择 **打开文件夹**
+- **项目面板**：打开后，右侧出现 **项目** 面板，呈现目录树
+- **快速选文件**：可在面板中浏览并把文件附加到对话中
+- **会话期间锁定**：项目文件夹一旦关联，会话期间无法更改 —— 需要切换文件夹时请新建会话
 
 ---
 
 ## ❓ 常见问题
 
 ### Q: 启动后看不到任何模型？
-**A**: 请确保已完成认证配置：
-- 使用 Google 登录，或
-- 在 "大模型设置" 中添加至少一个平台的 API Key
+**A**: 打开 **设置 → 模型** 添加至少一个平台的 API Key；或者如果机器上已安装 CLI Agent（Claude Code、Codex、Qwen Code 等），AionUi 会在欢迎页自动识别。
 
 ### Q: 图像生成功能不工作？
 **A**: 检查以下配置：
-- 在 "工具配置" 中启用了图像生成
-- 选择了支持图像生成的模型
+- 在 **设置 → 工具** 中已启用图像生成
+- 已选择支持图像生成的模型
 - 参考 [图像生成配置指南](AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese)
 
 ### Q: 如何切换不同的 AI 模型？
-**A**: 暂不支持模型切换，切换到各个 Agent 会自动使用它的默认模型：
-- 内置 Agent 模式：使用配置的默认模型
-- 多Agent模式：在欢迎页面选择不同的代理，每个代理使用其默认模型
+**A**: 使用 **输入框左下方的模型选择器**。每个 Agent（内置、Claude Code、Codex、Qwen Code 等）有各自的可用模型列表 —— 在欢迎页切换 Agent 时，模型列表也会随之切换。
 
 ### Q: 对话历史保存在哪里？
-**A**: 所有对话都保存在本地：
+**A**: 全部保存在本地：
 - **macOS**: `~/Library/Application Support/AionUi/`
 - **Windows**: `%APPDATA%/AionUi/`
 - **Linux**: `~/.config/AionUi/`
 
 ---
 
-## 🎉 恭喜！
+## 🎉 完成！
 
-你已经成功完成了 AionUi 的基本配置！现在可以：
+AionUi 的基础配置已完成。现在你可以：
 
 - ✅ 使用内置 Agent 进行日常 AI 对话
-- ✅ 上传文件让 AI 帮你分析处理
-- ✅ 使用图像生成功能创建图片
-- ✅ 管理多个对话会话
+- ✅ 上传文件和文件夹让 AI 分析处理
+- ✅ 生成和编辑图像
+- ✅ 同时管理多个独立对话
 
 ## 📚 下一步
 
-- **深入学习**: 查看 [大模型配置教程](LLM-Configuration-Chinese)
-- **高级功能**: 了解 [多Agent模式配置](ACP-Setup-Chinese)
-- **实用案例**: 浏览 [应用案例库](Use-Cases-Overview-Chinese)
-- **问题解决**: 参考 [常见问题解答](FAQ-Chinese)
+- **平台详情**：[大模型配置教程](LLM-Configuration-Chinese)
+- **接入你的 CLI Agent**：[多 Agent 模式配置](ACP-Setup-Chinese)
+- **真实场景**：[应用案例库](Use-Cases-Overview-Chinese)
+- **问题排查**：[常见问题解答](FAQ-Chinese)
 
 ---
 
-**需要帮助？** 
+**需要帮助？**
 - 📖 [完整文档](Home-Chinese)
 - 🐛 [报告问题](https://github.com/iOfficeAI/AionUi/issues)
 - 💬 [社区讨论](https://github.com/iOfficeAI/AionUi/discussions)
 
-*让 AI 成为你的工作助手，让每一天都更轻松、更高效！*
+*让 AI 与你并肩协作，让每一天都更轻松、更高效。*
