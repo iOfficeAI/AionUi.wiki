@@ -1,566 +1,147 @@
 # 🤖 AionUi Multi-Agent Mode Configuration Tutorial
 
-This tutorial will detail how to configure and use Multi-Agent Mode in AionUi, including integration with external CLI tools like Claude Code, Qwen Code, CodeX, iFlow CLI, etc. These external tools are integrated through ACP (Agent Client Protocol) for unified interface management.
+This tutorial explains how Multi-Agent Mode works in AionUi and how to bring external CLI agents (Claude Code, Codex, Qwen Code, Cursor, Goose, OpenClaw, and more) into a single unified Cowork interface via ACP (Agent Client Protocol).
 
 **[English](ACP-Setup)** | [简体中文](ACP-Setup-Chinese)
 
 ## 🎯 Multi-Agent Mode Overview
 
-Multi-Agent Mode is an optional feature that allows you to integrate external CLI tools you already have installed. If you already use Claude Code, Codex, or Qwen Code, AionUi auto-detects them and lets you Cowork with all of them — alongside the built-in agent. These external CLI tools are integrated through ACP (Agent Client Protocol) with the following characteristics:
+Multi-Agent Mode is **optional**. AionUi already ships with a complete Built-in Agent (powered by **Aion CLI / `aionrs`**) — you can use AionUi without installing anything else. Multi-Agent Mode is for users who already use external CLI agents and want to drive them from AionUi's GUI alongside the built-in one.
 
-- **Auto Detection**: Automatically recognizes installed CLI tools
-- **Unified Interface**: One Cowork platform for all your AI agents
-- **Automated Task Execution**: AI agents can independently execute tasks, run scripts, read/write files, and operate tools automatically
-- **Workflow Automation**: Complete workflow automation capabilities with file system operations and task completion
-- **Independent Functionality**: Each agent maintains its original features and capabilities
-- **Protocol Standardization**: Standardized communication through ACP protocol
-- **Flexible Extension**: Supports integration of more CLI tools that comply with ACP protocol
+Key characteristics:
 
+- **Auto-detection** — AionUi scans your `PATH` on startup and lights up agents that are already installed
+- **Unified interface** — one Cowork window for all agents, instead of jumping between terminals
+- **ACP standardization** — every external agent talks to AionUi over the [Agent Client Protocol](https://github.com/modelcontextprotocol/agent-client-protocol)
+- **Independent capabilities** — each external agent keeps its own model, auth, tools, and behaviors
+- **Custom agents** — any ACP-compliant CLI can be added through Settings → Agent Management → Custom Agents
 
-### Supported External Agents
+### Supported Agents
 
-| Agent | CLI Command | Status |
-|-------|-------------|--------|
-| **Claude Code** | `claude` | ✅ Supported |
-| **Qwen Code** | `qwen` | ✅ Supported |
-| **CodeX** | `codex` | ✅ Supported |
-| **iFlow CLI** | `iflow` | ✅ Supported |
-| **Goose** | `goose` | ✅ Supported |
-| **Augment Code** | `auggie` | ✅ Supported |
-| **Kimi CLI** | `kimi` | ✅ Supported |
-| **OpenCode** | `opencode` | ✅ Supported |
-| **Factory Droid** | `droid` | ✅ Supported |
-| **CodeBuddy** | `codebuddy` | ✅ Supported |
-| **GitHub Copilot** | `copilot` | ✅ Supported |
-| **Qoder CLI** | `qodercli` | ✅ Supported |
-| **Mistral Vibe** | `vibe-acp` | ✅ Supported |
-| **Nano Bot** | `nanobot` | ✅ Supported |
-| **OpenClaw** | `openclaw` | ✅ Supported |
-| **Built-in Agent** | Built into AionUi | ✅ Enabled by default |
+The Built-in Agent (Aion CLI / `aionrs`) is always available with zero setup. The agents below are auto-detected if their CLI is on your `PATH`:
 
-> 💡 **Tip**: AionUi also supports **Custom Agents**, allowing you to configure any CLI tool that complies with the ACP protocol in the settings.
+| Agent | CLI Command | Notes |
+|-------|-------------|-------|
+| **Built-in Agent (Aion CLI)** | bundled | ✅ Default, no install required |
+| **Claude Code** | `claude` | Anthropic |
+| **Codex** | `codex` | OpenAI |
+| **Qwen Code** | `qwen` | Alibaba Qwen |
+| **Gemini CLI** | `gemini` | Google |
+| **Cursor Agent** | `cursor-agent` | Cursor |
+| **Snow CLI** | `snow` | Snow |
+| **Kiro** | `kiro` | Kiro |
+| **Hermes Agent** | `hermes` | Nous Research |
+| **Goose** | `goose` | Block |
+| **OpenCode** | `opencode` | OpenCode |
+| **OpenClaw** | `openclaw` | OpenClaw (gateway mode) |
+| **Augment Code** | `auggie` | Augment |
+| **CodeBuddy** | `codebuddy` | Tencent |
+| **Kimi CLI** | `kimi` | Moonshot |
+| **Factory Droid** | `droid` | Factory |
+| **GitHub Copilot CLI** | `copilot` | GitHub |
+| **Qoder CLI** | `qoder` | Qoder |
+| **Mistral Vibe** | `vibe-acp` | Mistral |
+| **Nanobot** | `nanobot` | Nanobot |
+
+> 💡 New ACP-compatible CLIs are added regularly. The exact set may grow with each AionUi release — check the welcome screen for the up-to-date list, or define your own under **Settings → Agent Management → Custom Agents**.
 
 ### Multi-Agent Mode vs Built-in Agent Mode
 
-| Feature | Built-in Agent Mode | Multi-Agent Mode |
-|---------|-----------------|----------------|
-| **Installation Requirements** | **Built into AionUi, users get it by default after installation** | **Requires users to download and install CLI tools themselves, then AionUi auto-detects and integrates** |
-| **Technical Architecture** | AionUi built-in Agent engine | External CLI tools integrated via ACP protocol |
-| **Feature Completeness** | Complete features (image generation, tool scheduling, multi-API key rotation, etc.) | Currently relatively simple, mainly GUI management of conversations and workspaces |
-| **Configuration Integration** | Direct access to all AionUi configuration features | Currently cannot directly use AionUi's LLM configuration, image generation, and other built-in features |
-| **Future Development** | Most complete functionality, continuous optimization | ACP-integrated tools will gradually catch up, unified management features planned |
-| **Use Cases** | Daily use, complete AI functionality experience | Professional users, specific CLI tool requirements |
+| Aspect | Built-in Agent Mode | Multi-Agent Mode |
+|--------|---------------------|------------------|
+| **Install requirements** | None — bundled with AionUi | You install the external CLI yourself; AionUi auto-detects it |
+| **Architecture** | AionUi's Aion CLI engine + ACP | External CLI processes spoken to over ACP |
+| **Feature integration** | Full integration: image generation, MCP tools, multi-key rotation, scheduled tasks, etc. | Agent's native features only — AionUi provides the chat/file UI |
+| **Configuration** | One AionUi config covers everything | Each external CLI handles its own auth & config |
+| **Best for** | Daily use, full AionUi feature surface | Power users who already live in a specific CLI |
 
 ---
 
-## 🚀 Step 1: Install CLI Tools
-
-Before configuring Multi-Agent Mode, you need to install the corresponding CLI tools first.
-
-### Claude Code Installation
-
-1. **Install Claude CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g @anthropic-ai/claude-code
-   ```
-
-2. **Verify Installation**
-   ```bash
-   claude --version
-   ```
-
-3. **Authentication Configuration**
-   ```bash
-   # Login to Claude account
-   claude login
-   ```
-
-> 📖 **Official Documentation**: [Claude Code GitHub](https://github.com/anthropics/claude-code)
-
-
-### Qwen Code Installation
-
-1. **Install Qwen CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g @qwen-code/qwen-code
-   ```
-
-2. **Verify Installation**
-   ```bash
-   qwen --version
-   ```
-
-3. **Authentication Configuration**
-   ```bash
-   # Login to Qwen account
-   qwen login
-   ```
-
-> 📖 **Official Documentation**: [Qwen Code GitHub](https://github.com/QwenLM/qwen-code)
-
-
-### CodeX Installation
-
-1. **Install CodeX CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g @openai/codex
-   ```
-
-2. **Verify Installation**
-   ```bash
-   # Check version
-   codex --version
-   ```
-
-3. **Authentication Configuration**
-   ```bash
-   # Login to OpenAI account
-   codex login
-   ```
-
-> 📖 **Official Documentation**: [OpenAI Codex CLI](https://developers.openai.com/codex/cli/)
-
-
-### iFlow CLI Installation
-
-1. **Install iFlow CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g @iflow-ai/iflow-cli
-   ```
-
-2. **Verify Installation**
-   ```bash
-   iflow --version
-   ```
-
-3. **Authentication Configuration**
-   ```bash
-   # Login to iFlow account
-   iflow login
-   ```
-
-> 📖 **Official Documentation**: [iFlow CLI GitHub](https://github.com/iflow-ai/iflow-cli)
-
-
-### Goose Installation
-
-1. **Install Goose CLI**
-   ```bash
-   # macOS using Homebrew
-   brew install block/tap/goose
-   
-   # Or using pipx
-   pipx install goose-ai
-   ```
-
-2. **Verify Installation**
-   ```bash
-   goose --version
-   ```
-
-3. **ACP Mode**
-   ```bash
-   # Goose uses subcommand for ACP
-   goose acp
-   ```
-
-> 📖 **Official Documentation**: [Goose GitHub](https://github.com/block/goose)
-
-
-### Augment Code Installation
-
-1. **Install Augment Code CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g @anthropic-ai/augment-code
-   ```
-
-2. **Verify Installation**
-   ```bash
-   auggie --version
-   ```
-
-3. **ACP Mode**
-   ```bash
-   # Auggie uses --acp flag
-   auggie --acp
-   ```
-
-> 📖 **Official Documentation**: [Augment Code](https://augmentcode.com/)
-
-
-### Kimi CLI Installation
-
-1. **Install Kimi CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g @anthropic-ai/kimi-cli
-   ```
-
-2. **Verify Installation**
-   ```bash
-   kimi --version
-   ```
-
-3. **ACP Mode**
-   ```bash
-   # Kimi uses --acp flag
-   kimi --acp
-   ```
-
-> 📖 **Official Documentation**: [Kimi CLI (Moonshot)](https://www.moonshot.cn/)
-
-
-### OpenCode Installation
-
-1. **Install OpenCode CLI**
-   ```bash
-   # Install with Go
-   go install github.com/opencode-ai/opencode@latest
-   ```
-
-2. **Verify Installation**
-   ```bash
-   opencode --version
-   ```
-
-3. **ACP Mode**
-   ```bash
-   # OpenCode uses subcommand for ACP
-   opencode acp
-   ```
-
-> 📖 **Official Documentation**: [OpenCode GitHub](https://github.com/opencode-ai/opencode)
-
-
-### Factory Droid Installation
-
-1. **Install Factory Droid CLI**
-   ```bash
-   # Refer to Factory official documentation for installation
-   # Requires FACTORY_API_KEY environment variable
-   ```
-
-2. **Verify Installation**
-   ```bash
-   droid --version
-   ```
-
-3. **ACP Mode**
-   ```bash
-   # Droid uses special exec command format
-   droid exec --output-format acp
-   ```
-
-> 📖 **Official Documentation**: [Factory Droid](https://www.factory.ai/)
-
-
-### CodeBuddy Installation
-
-1. **Install CodeBuddy CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g @tencent-ai/codebuddy-code
-   
-   # Or use npx (no global installation required)
-   npx @tencent-ai/codebuddy-code
-   ```
-
-2. **Verify Installation**
-   ```bash
-   codebuddy --version
-   ```
-
-3. **ACP Mode**
-   ```bash
-   # CodeBuddy uses --acp flag
-   codebuddy --acp
-   ```
-
-> 📖 **Official Documentation**: [CodeBuddy GitHub](https://github.com/tencent-ai/codebuddy-code)
-
-
-### GitHub Copilot Installation
-
-1. **Install GitHub Copilot CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g @github/copilot-cli
-   ```
-
-2. **Verify Installation**
-   ```bash
-   copilot --version
-   ```
-
-3. **ACP Mode**
-   ```bash
-   # GitHub Copilot uses --acp --stdio flags
-   copilot --acp --stdio
-   ```
-
-> 📖 **Official Documentation**: [GitHub Copilot CLI](https://github.com/github/copilot-cli)
-
-
-### Qoder CLI Installation
-
-1. **Install Qoder CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g @qoder-ai/qoder-cli
-   ```
-
-2. **Verify Installation**
-   ```bash
-   qodercli --version
-   ```
-
-3. **ACP Mode**
-   ```bash
-   # Qoder uses --acp flag
-   qodercli --acp
-   ```
-
-> 📖 **Official Documentation**: [Qoder CLI GitHub](https://github.com/qoder-ai/qoder-cli)
-
-
-### Mistral Vibe Installation
-
-1. **Install Mistral Vibe CLI**
-   ```bash
-   # Install with pip
-   pip install vibe-acp
-   
-   # Or use pipx (recommended)
-   pipx install vibe-acp
-   ```
-
-2. **Verify Installation**
-   ```bash
-   vibe-acp --version
-   ```
-
-3. **ACP Mode**
-   ```bash
-   # Mistral Vibe runs directly with vibe-acp command
-   vibe-acp
-   ```
-
-> 📖 **Official Documentation**: [Mistral Vibe](https://github.com/mistralai/vibe-acp)
-
-
-### Nanobot Installation
-
-1. **Install Nanobot CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g nanobot
-   ```
-
-2. **Verify Installation**
-   ```bash
-   nanobot --version
-   ```
-
-3. **ACP Mode**
-   ```bash
-   # Nanobot runs directly
-   nanobot
-   ```
-
-> 📖 **Official Documentation**: [Nanobot GitHub](https://github.com/nanobot-ai/nanobot)
-
-
-### OpenClaw Installation
-
-1. **Install OpenClaw CLI**
-   ```bash
-   # Install globally with npm
-   npm install -g @openclaw/cli
-   ```
-
-2. **Verify Installation**
-   ```bash
-   openclaw --version
-   ```
-
-3. **Gateway Mode**
-   ```bash
-   # OpenClaw uses gateway subcommand
-   openclaw gateway
-   ```
-
-> 📖 **Official Documentation**: [OpenClaw GitHub](https://github.com/openclaw/openclaw)
-> 
-> 💡 **Tip**: OpenClaw can also be configured through AionUi's built-in assistant. See [OpenClaw Setup Assistant](https://github.com/iOfficeAI/AionUi/wiki/Assistant-Configuration-Guide) for details.
-
+## 🚀 Step 1: Install the CLI You Want to Use
+
+AionUi does not ship external CLIs — install whichever ones you want, following the **vendor's official documentation**. The package names and install commands change frequently, so this guide intentionally points to upstream rather than copying outdated commands.
+
+| Agent | Where to install from |
+|-------|------------------------|
+| **Claude Code** | <https://docs.anthropic.com/claude/claude-code> |
+| **Codex** | <https://developers.openai.com/codex/cli/> |
+| **Qwen Code** | <https://github.com/QwenLM/qwen-code> |
+| **Gemini CLI** | <https://github.com/google-gemini/gemini-cli> |
+| **Cursor Agent** | <https://docs.cursor.com/> |
+| **Snow CLI** | <https://snowcli.dev/> |
+| **Kiro** | <https://kiro.dev/> |
+| **Hermes Agent** | <https://github.com/NousResearch/hermes-agent> |
+| **Goose** | <https://github.com/block/goose> |
+| **OpenCode** | <https://github.com/opencode-ai/opencode> |
+| **OpenClaw** | <https://github.com/openclaw/openclaw> |
+| **Augment Code** | <https://www.augmentcode.com/> |
+| **CodeBuddy** | <https://github.com/Tencent/CodeBuddy> |
+| **Kimi CLI** | <https://platform.moonshot.cn/> |
+| **Factory Droid** | <https://www.factory.ai/> |
+| **GitHub Copilot CLI** | <https://docs.github.com/en/copilot/github-copilot-in-the-cli> |
+| **Qoder CLI** | <https://qoder.com/> |
+| **Mistral Vibe** | <https://github.com/mistralai/vibe-acp> |
+| **Nanobot** | <https://github.com/nanobot-ai/nanobot> |
+
+> 📌 After installation, make sure the CLI command is callable from a fresh terminal (i.e. on your `PATH`). On macOS/Linux verify with `which <command>`; on Windows use `where <command>`.
+
+> 🔐 Each CLI handles authentication on its own — usually `claude login`, `qwen login`, an API key env var, or an OAuth flow. Follow the vendor docs.
 
 ---
 
-## 💬 Step 2: Using Multi-Agent Mode
+## 💬 Step 2: Use Multi-Agent Mode in AionUi
 
-### Create Multi-Agent Conversation
+1. **Open AionUi** — installed agents appear on the welcome screen
+2. **Pick an agent** — choose any auto-detected CLI, or the Built-in Agent
+3. **Start a conversation** — pick a project (working directory), type a message, send
+4. **Approve permissions** — when an agent requests file/tool access, AionUi shows an approval prompt (one-time or persistent)
+5. **Switch any time** — each conversation is bound to its own agent; spin up multiple in parallel
 
-1. **Select Agent**
-   - Choose the external agent to use on the welcome interface
-   - System will display detected available agents (integrated via ACP protocol)
+![ACP conversation creation screenshot — agent selection and conversation creation](assets/Images/acp.jpg)
 
-2. **Create Conversation**
-   - Enter message content
-   - Select working directory (optional)
-   - Click send to start conversation
+### Adding a Custom Agent
 
-![ACP conversation creation screenshot - showing agent selection and conversation creation](assets/Images/acp.jpg)
+If your CLI supports ACP but isn't auto-detected:
 
-### Conversation Features
-
-1. **Real-time Connection Status**
-   - Shows agent connection status
-   - Automatic reconnection mechanism
-   - Connection error prompts
-
-2. **Permission Management**
-   - CLI tools will request file operation permissions
-   - Confirm or deny permission requests in AionUi
-   - Supports one-time or permanent authorization
-
-
-3. **Tool Calling**
-   - Supports CLI tool's native functionality
-   - File read/write operations
-   - Code execution and debugging
+1. Open **Settings → Agent Management → Custom Agents**
+2. Click **Add Custom Agent**, fill in display name, command, and arguments
+3. Save — it now appears alongside the built-in detections
 
 ---
 
+## ❓ FAQ
 
+### Q: Do I need any external CLI to use AionUi?
+**A:** No. The Built-in Agent (Aion CLI / `aionrs`) ships inside AionUi and works out of the box. External CLIs are purely additive.
 
-## ❓ Common Questions
+### Q: When should I pick Multi-Agent Mode?
+**A:** Choose it when you already pay for / log into a specific CLI agent (e.g. Claude Code or Cursor), and want to drive it from AionUi's GUI alongside other agents. For everything else, the Built-in Agent gives you the most integrated experience.
 
-### Q: What's the difference between Multi-Agent Mode and Built-in Agent mode?
-**A**: Main differences:
-- **Built-in Agent Mode**: AionUi's built-in core functionality, users get it by default after installation, supports image generation, tool scheduling and other complete features - no CLI tools to install
-- **Multi-Agent Mode**: If you already have external CLI tools installed, AionUi auto-detects and integrates them through ACP protocol, currently relatively simple functionality, will develop MCP settings functionality to enhance integration in the future
+### Q: How do I know detection worked?
+**A:** Open AionUi — the welcome screen lists every detected agent. If one is missing, run `which <command>` (or `where` on Windows) in a terminal launched from the same login shell to confirm it's on `PATH`, then restart AionUi.
 
-### Q: When to choose Multi-Agent Mode?
-**A**: Selection recommendations:
-- **Daily Use**: Recommend Built-in Agent mode, most complete functionality, ready to use out of the box - no setup required
-- **Professional Needs**: If you already have specific CLI tools installed (like Claude Code, Qwen Code, etc.), you can use Multi-Agent Mode to integrate them
-- **Future Planning**: MCP functionality will let Multi-Agent Mode enjoy more unified features
+### Q: An agent is installed but not showing up.
+**A:** Common causes:
 
-### Q: How to know if Multi-Agent Mode is working properly?
-**A**: Check methods:
-- Can see agent options on welcome interface
-- Can connect normally when creating conversations
-- Can receive replies when sending messages
-- Permission requests display normally
+1. The CLI is installed in a shell-only path (`~/.local/bin`, nvm, asdf) that AionUi did not inherit — restart AionUi from a fresh terminal, or move the binary to a system-wide location
+2. The CLI requires a one-time login before it speaks ACP — run it manually once and complete auth
+3. Older CLI versions may not implement ACP — upgrade to the latest
 
-### Q: What features does Multi-Agent Mode support?
-**A**: Current features:
-- Basic conversation functionality
-- File operation permission management
-- CLI tool's native functionality
-- Working directory management
+### Q: My agent connects but immediately disconnects.
+**A:** Check the CLI's own logs and confirm authentication succeeded outside AionUi (run the agent in a terminal first). Network restrictions, expired tokens, and outdated versions are the usual culprits.
 
----
-
-## 🔧 Troubleshooting
-
-### Q: Multi-Agent Mode not detected?
-**A**: Check steps:
-
-1. **Confirm CLI tool is properly installed**
-   ```bash
-   # macOS/Linux
-   which claude
-   which qwen
-   which iflow
-   which goose
-   which auggie
-   which kimi
-   which opencode
-   which droid
-   which codebuddy
-   which copilot
-   which qodercli
-   which vibe-acp
-   which nanobot
-   which openclaw
-   
-   # Windows
-   where claude
-   where qwen
-   where iflow
-   where goose
-   where auggie
-   where kimi
-   where opencode
-   where droid
-   where codebuddy
-   where copilot
-   where qodercli
-   where vibe-acp
-   where nanobot
-   where openclaw
-   ```
-
-2. **Verify CLI is in system PATH**
-   - Ensure CLI tools are in system environment variable PATH
-   - Restart terminal or command line window
-
-3. **Check CLI tool version**
-   ```bash
-   claude --version
-   qwen --version
-   iflow --version
-   goose --version
-   auggie --version
-   kimi --version
-   opencode --version
-   droid --version
-   codebuddy --version
-   copilot --version
-   qodercli --version
-   vibe-acp --version
-   nanobot --version
-   openclaw --version
-   ```
-
-4. **Restart AionUi to re-detect**
-   - AionUi automatically scans system PATH on startup
-   - Detects installed external CLI tools
-   - Shows available Multi-Agent options on welcome interface
-
-### Q: Authentication failed?
-**A**: Solutions:
-1. Run `claude login` or `qwen login` in terminal
-2. Complete CLI tool authentication process
-3. Restart AionUi to reconnect
-
-### Q: Connection timeout?
-**A**: Possible reasons:
-1. Network connection issues
-2. CLI tool service unavailable
-3. Firewall blocking connection
-4. CLI tool version too old
-
-### Q: Permission requests not showing?
-**A**: Check configuration:
-1. Confirm Multi-Agent Mode is properly connected
-2. Check AionUi permission settings
-3. Restart conversation to re-establish connection
+### Q: What features still apply in Multi-Agent Mode?
+**A:** AionUi provides: conversation history, project (working directory) management, permission gating, file preview, and Cowork orchestration. AionUi-specific features like image generation and built-in MCP tooling are part of the Built-in Agent, not external CLIs.
 
 ---
 
 ## 📚 Related Documentation
 
-- **Quick Start**: [Getting Started](Getting-Started)
-- **LLM Configuration**: [LLM Configuration](LLM-Configuration)
-- **Image Generation Configuration**: [Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
-- **Common Questions**: [FAQ](FAQ)
+- [Quick Start](Getting-Started)
+- [LLM Configuration](LLM-Configuration)
+- [Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
+- [Assistant Configuration](Assistant-Configuration-Guide)
+- [FAQ](FAQ)
 
 ---
 
@@ -569,4 +150,4 @@ Before configuring Multi-Agent Mode, you need to install the corresponding CLI t
 - 💬 [Community Discussions](https://github.com/iOfficeAI/AionUi/discussions)
 - 📖 [Complete Documentation](Home)
 
-*Multi-Agent Mode lets you enjoy the powerful functionality of multiple AI tools in AionUi!*
+*Multi-Agent Mode lets you drive every CLI agent you own from one Cowork window.*
