@@ -1,132 +1,146 @@
-# AionUi 图像处理工具模型配置指南
+# 🎨 AionUi 图像生成工具 —— 模型配置指南
 
-> 本指南将帮助您配置多种图像生成模型：
-> 1) Gemini 官方 2.5 Flash Image Preview 模型配置
-> 2) OpenRouter 平台付费图像模型配置
-> 3) 模型选择与使用建议
+本指南介绍如何启用 AionUi 的图像生成工具并选择后端模型。AionUi 支持多个平台来驱动图像生成 —— 既支持 **Chat Completion 风格**（Gemini、OpenRouter），也支持 **专用 Images API**（OpenAI、Stability AI、DashScope、Together AI）。
 
 [English](AionUi-Image-Generation-Tool-Model-Configuration-Guide) | **[简体中文](AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese)**
 
 ---
 
-## 一、Gemini 官方图像模型配置（推荐）
+## 🎯 工作原理
 
-### 1.1 获取 Gemini API Key
+AionUi 的图像工具支持两种 API 形态，会自动把每个平台路由到正确的适配器：
 
-1. 访问 Google AI Studio：`https://aistudio.google.com/`
-2. 使用 Google 账号登录。
-3. 在 API Keys 页面创建新的 API Key。
+| 形态 | 使用平台 | 接口 |
+|------|----------|------|
+| **Chat Completion（多模态）** | Gemini、Gemini (Vertex AI)、OpenRouter、AntigravityTools | OpenAI 兼容的 `/v1/chat/completions`，返回图片片段 |
+| **专用 Images API** | OpenAI、Stability AI、阿里 DashScope、Together AI | `/v1/images/*`，返回 `b64_json` |
 
+只有 AionUi **允许列表（allowlist）**认可的模型才会出现在选择器里 —— 这避免不小心选到纯文本模型。允许列表会同时校验平台（或 base URL）和模型名模式（`image`、`dall-e`、`flux`、`stable`、`sd<n>`、`wanx`、`imagen`、`banana`、`imagine` 等）。
 
-### 1.2 在 AionUi 绑定 Gemini
+> 💡 如果你的平台还没有任何允许列表里的图像模型，AionUi 会自动注入一个合理的默认模型（详见下方），让功能开箱即用。
 
-1. 打开 AionUi → 设置 → 大模型设置。
-2. 新增模型，平台选择「Gemini」。
-3. 输入 Gemini API Key 并保存。
+---
+
+## 🚀 推荐路径：Gemini
+
+最快、最便宜、最简单。
+
+### 1. 获取 Gemini API Key
+
+1. 访问 <https://aistudio.google.com/>
+2. 用 Google 账号登录
+3. 创建新的 API Key
+
+### 2. 在 AionUi 添加 Gemini
+
+1. **设置 → 模型 → 添加模型**
+2. 选择 **Gemini**
+3. 粘贴 API Key，保存
 
 ![配置大模型示例](assets/Images/configure%20llm.png)
 
-### 1.3 配置 Gemini 图像模型
+### 3. 启用图像工具
 
-1. 打开 AionUi → 设置 → 工具配置 → 生图工具。
-2. 从 Gemini 平台中选择支持图像生成的模型（如 `gemini-2.5-flash-image-preview`）。
-3. 如果 Gemini 平台没有图像模型，系统会自动添加 `gemini-2.5-flash-image-preview` 作为默认选项。
-4. 确认模型支持图像生成功能后保存配置。
+1. **设置 → 工具 → 图像生成**
+2. 打开开关
+3. 在模型下拉里选 `gemini-2.5-flash-image-preview`（如果 Gemini 没配其他图像模型，会自动注入这个）
+4. 保存
 
 ![设置工具大模型示例](assets/Images/set%20tool%20llm.png)
 
 ---
 
-## 二、OpenRouter 平台图像模型配置
+## 🌐 OpenRouter
 
-### 2.1 获取 OpenRouter API Key
+OpenRouter 聚合了多家图像生成模型。大部分需要付费；AionUi 会自动加上一个免费的 Gemini 选项作为兜底。
 
-1. 访问 `https://openrouter.ai/`，使用 Google / GitHub / 邮箱注册并登录。
-2. 打开 Keys 页面：`https://openrouter.ai/keys`。
-3. 点击「Create Key」，给密钥起名（如「AionUi」），创建后复制保存（只显示一次）。
+### 1. 获取 OpenRouter Key
 
-![创建 API Key 示例](assets/Images/open%20router%20create%20key.jpeg)
+1. 在 <https://openrouter.ai/> 登录
+2. 在 <https://openrouter.ai/keys> 创建 Key，复制保存（只显示一次）
 
-**重要提示**：OpenRouter 平台上的大部分图像模型需要购买积分使用。不过，系统会自动为您添加 `google/gemini-2.5-flash-image-preview` 作为免费选项（如果平台中没有其他图像模型）。
+![创建 OpenRouter API Key 示例](assets/Images/open%20router%20create%20key.jpeg)
 
-### 2.2 在 AionUi 绑定 OpenRouter
+### 2. 在 AionUi 添加 OpenRouter
 
-1. 打开 AionUi → 设置 → 大模型设置。
-2. 新增模型，平台选择「OpenRouter」。
-3. 将上一步复制的 API Key 粘贴进密钥输入框，保存。
+1. **设置 → 模型 → 添加模型**
+2. 选 **OpenRouter**，粘 Key，保存
 
-### 2.3 配置图像模型
+### 3. 选图像模型
 
-1. 打开 AionUi → 设置 → 工具配置 → 生图工具。
-2. 在模型选择处，从 OpenRouter 平台中选择带有图像生成能力的模型：
-   - 查找包含 `image`、`dall-e`、`midjourney`、`stable-diffusion`、`flux`、`diffusion`、`imagen` 等关键词的模型
-   - 如果 OpenRouter 平台没有图像模型，系统会自动添加 `google/gemini-2.5-flash-image-preview` 作为免费选项
-   - 选择适合您需求的图像生成模型
-   - 注意查看模型的价格和使用限制
+1. **设置 → 工具 → 图像生成**
+2. 在下拉里选任意允许列表中的 OpenRouter 模型
+3. 默认兜底：`google/gemini-2.5-flash-image-preview`（免费）
+
+> 💸 OpenRouter 上除 Gemini 外的图像模型大都付费，下单前请在 OpenRouter 上确认价格。
 
 ---
 
-## 三、验证配置成功
+## 🔌 其他支持的平台
 
-1. 回到聊天，选择支持工具调用的大模型开启新会话。
-2. 输入「你有哪些工具？」应能看到包含 `image-generation` 的工具列表。
+操作方式一样：先在 **设置 → 模型** 添加平台，再到 **设置 → 工具 → 图像生成** 选模型。
+
+| 平台 | API 形态 | 模型名识别模式 | 备注 |
+|------|----------|----------------|------|
+| **Gemini** | Chat | `*-image-*`、`gemini-*image*` | 默认：`gemini-2.5-flash-image-preview` |
+| **Gemini (Vertex AI)** | Chat | 同 Gemini | 企业版 |
+| **OpenRouter** | Chat | `image`、`dall-e`、`flux`、`stable` 等 | 默认：`google/gemini-2.5-flash-image-preview` |
+| **AntigravityTools** | Chat | 支持图像的模型 | 默认：`gemini-3-pro-image-1x1` |
+| **OpenAI** | Images API | `gpt-image-*`、`dall-e-*` | 需 Images API 权限 |
+| **Stability AI** | Images API | `stable-*`、`sd<n>`、`ultra`、`core` | 需 Stability Key |
+| **阿里 DashScope** | Images API | `wanx-*`、`image-*` | 需 DashScope Key |
+| **Together AI** | Images API | `flux-*` | 需 Together Key |
+
+---
+
+## ✅ 验证配置
+
+1. 用任意支持工具调用的模型开一个会话
+2. 输入"你有哪些工具？" —— 工具列表中应出现 `image-generation`
+
    ![工具列表示例](assets/Images/tool%20check.png)
-3. 尝试下发生图指令，例如：「生成一张 1024×1024 的蓝色霓虹赛博朋克城市夜景」以验证。
+
+3. 试一句生图指令，例如：
+
+   > 生成一张 1024×1024 的蓝色霓虹赛博朋克城市夜景
+
    ![生图测试示例](assets/Images/image%20generation%20test.png)
 
 ---
 
-## 四、常见问题
+## ❓ 常见问题
 
-### 4.1 模型选择建议
+### Q：哪个模型免费体验最好？
+**A**：`gemini-2.5-flash-image-preview` —— 速度快，有 Gemini API Key 即可免费用，质量也不错。
 
-在生图工具设置中，您需要选择一个图像模型。根据您的需求选择合适的模型：
+### Q：我加了模型但选择器里没看到？
+**A**：AionUi 只列出允许列表里的图像模型。可能是模型名不匹配模式（`image`、`flux`、`dall-e`、`stable`、`sd<n>`、`wanx` 等），或者平台/base URL 不在识别范围。可以把模型名改得带上识别关键词，或换用上方支持的平台。
 
-**按质量选择**：
-- **高质量**：推荐 `gemini-2.5-flash-image-preview`（Gemini 官方，免费）
-- **专业级**：选择 DALL-E 系列、Midjourney 等商业模型（需付费）
-- **开源模型**：选择 Stable Diffusion、Flux 系列等开源模型
+### Q：工具列表里没有 `image-generation`？
+**A**：检查（1）**设置 → 工具** 里图像生成开关是否打开，（2）模型是否已选并保存，（3）保存后是否新开了一个会话。
 
-**按速度选择**：
-- **快速生成**：选择 Gemini 图像模型、Flux 系列等
-- **标准速度**：大多数商业图像生成模型
+### Q：API Key 无效？
+**A**：检查 Key 是否完整复制（无空格），平台账号是否有效，必要的额度/付费设置是否开通。
 
-**按成本选择**：
-- **免费选项**：`gemini-2.5-flash-image-preview`（Gemini 官方）或 `google/gemini-2.5-flash-image-preview`（OpenRouter）
-- **预算充足**：选择商业图像生成模型获得最佳质量（DALL-E、Midjourney 等）
-- **平衡性价比**：选择性价比高的图像生成模型（Flux、Stable Diffusion 等）
+### Q：生成中途失败？
+**A**：通常是网络超时、token 过期或上游平台配额不足。去对应平台后台看一下。
 
-### 4.2 配置问题
-- **API Key 无效**：检查密钥是否正确复制，是否已激活
-- **模型不可用**：确认模型名称正确，平台配置无误
-- **生成失败**：检查网络连接，确认账户余额充足
-
-### 4.3 使用问题
-- **工具不显示**：确认已正确配置图像模型，重启 AionUi 后重试
-- **生成质量差**：尝试调整提示词描述，或更换其他图像模型
-- **生成速度慢**：选择生成速度较快的模型，或检查网络连接
-
-### 4.4 平台支持说明
-
-**当前支持的平台**：
-- **Gemini**：官方 Gemini 平台，支持 `gemini-2.5-flash-image-preview` 等图像模型
-- **OpenRouter**：支持多种图像生成模型（DALL-E、Midjourney、Flux、Stable Diffusion 等）
-- **New API**：如果 New API 网关提供的模型中有图像生成模型，也可以使用
-- **自定义平台**：任何通过自定义平台配置的、模型名称包含图像生成关键词的模型都可以使用
-
-**支持的图像模型关键词**：
-系统会自动识别包含以下关键词的模型名称：`flux`、`diffusion`、`stabilityai`、`sd-`、`dall`、`cogview`、`janus`、`midjourney`、`mj-`、`imagen`、`image` 等。
-
-**自动添加机制**：
-- Gemini 平台：如果没有图像模型，系统会自动添加 `gemini-2.5-flash-image-preview`
-- OpenRouter 平台：如果没有图像模型，系统会自动添加 `google/gemini-2.5-flash-image-preview` 作为免费选项
-
-我们正在持续开发更多平台的支持，包括 ModelScope、Hugging Face 等开源模型平台，敬请期待！
+### Q：怎么换图像生成的模型？
+**A**：**设置 → 工具 → 图像生成 → 模型** —— 下拉会列出所有已配置平台中的允许列表模型。
 
 ---
 
-## 五、参考链接
+## 🔗 参考链接
 
-- **OpenRouter**：`https://openrouter.ai/` | `https://openrouter.ai/models`
-- **Google AI Studio**：`https://aistudio.google.com/`
-- **AionUi 官方文档**：查看最新配置说明
+- OpenRouter：<https://openrouter.ai/> · 模型列表 <https://openrouter.ai/models>
+- Google AI Studio：<https://aistudio.google.com/>
+- Stability AI：<https://platform.stability.ai/>
+- 阿里 DashScope：<https://dashscope.console.aliyun.com/>
+- Together AI：<https://www.together.ai/>
+
+---
+
+**需要帮助？**
+- 🐛 [报告问题](https://github.com/iOfficeAI/AionUi/issues)
+- 💬 [社区讨论](https://github.com/iOfficeAI/AionUi/discussions)
+- 📖 [完整文档](Home-Chinese)
