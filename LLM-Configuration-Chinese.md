@@ -1,18 +1,18 @@
 # ⚙️ AionUi 大模型配置教程
 
-本教程将详细介绍如何在 AionUi 中配置各种大语言模型，包括 Gemini、OpenAI、ModelScope、OpenRouter 等平台，以及多 API Key 轮换等高级功能。
+本教程详细介绍如何在 AionUi 中配置各种大语言模型 —— Gemini、OpenAI、Anthropic、ModelScope、OpenRouter 等平台，以及多 API Key 轮换等高级功能。
 
 [English](LLM-Configuration) | **[简体中文](LLM-Configuration-Chinese)**
 
 ## 🎯 配置概览
 
-AionUi 支持 **25+ 大模型平台**，包括官方平台、云服务提供商、中国平台和国际平台。每种平台都有不同的配置方式：
+AionUi 支持 **28+ 大模型平台**，包括官方平台、云服务提供商、中国平台和国际平台。所有平台通过统一入口配置：**设置 → 模型 → 添加模型**。
 
 ### 平台分类
 
 **官方平台**
-- **Gemini** - API Key / Google 登录 | ✅ 多 Key 支持 | 图像生成、工具调用
-- **Gemini (Vertex AI)** - API Key | ✅ 多 Key 支持 | 企业级 AI 服务
+- **Gemini** - API Key | ✅ 多 Key 支持 | 图像生成、工具调用
+- **Gemini (Vertex AI)** - API Key + Project ID | ✅ 多 Key 支持 | 企业级 AI 服务
 - **OpenAI** - API Key | ✅ 多 Key 支持 | 函数调用、图像生成
 - **Anthropic** - API Key | ✅ 多 Key 支持 | Claude 系列模型
 
@@ -22,6 +22,7 @@ AionUi 支持 **25+ 大模型平台**，包括官方平台、云服务提供商�
 
 **中国平台**
 - **Dashscope (Qwen)** - API Key | ✅ 多 Key 支持 | 通义千问系列
+- **Dashscope Coding Plan** - API Key | ✅ 多 Key 支持 | 通义灵码订阅版
 - **Zhipu** - API Key | ✅ 多 Key 支持 | 智谱 AI
 - **Moonshot (China)** - API Key | ✅ 多 Key 支持 | 月之暗面（中国）
 - **Moonshot (Global)** - API Key | ✅ 多 Key 支持 | 月之暗面（全球）
@@ -29,14 +30,16 @@ AionUi 支持 **25+ 大模型平台**，包括官方平台、云服务提供商�
 - **Hunyuan** - API Key | ✅ 多 Key 支持 | 腾讯混元
 - **Lingyi** - API Key | ✅ 多 Key 支持 | 零一万物
 - **ModelScope** - API Key | ✅ 多 Key 支持 | 魔搭社区
-- **InfiniAI** - API Key | ✅ 多 Key 支持 | 无限 AI
+- **InfiniAI** - API Key | ✅ 多 Key 支持 | 无问芯穹
 - **Ctyun** - API Key | ✅ 多 Key 支持 | 天翼云
 - **StepFun** - API Key | ✅ 多 Key 支持 | 阶跃星辰
 
 **国际平台**
 - **DeepSeek** - API Key | ✅ 多 Key 支持 | DeepSeek 模型
 - **MiniMax** - API Key | ✅ 多 Key 支持 | MiniMax AI
+- **Novita** - API Key | ✅ 多 Key 支持 | Novita AI 网关
 - **OpenRouter** - API Key | ✅ 多 Key 支持 | 多模型聚合网关
+- **PPIO** - API Key | ✅ 多 Key 支持 | PPIO 推理网关
 - **SiliconFlow-CN** - API Key | ✅ 多 Key 支持 | SiliconFlow（中国）
 - **SiliconFlow** - API Key | ✅ 多 Key 支持 | SiliconFlow（全球）
 - **xAI** - API Key | ✅ 多 Key 支持 | xAI Grok 模型
@@ -48,48 +51,7 @@ AionUi 支持 **25+ 大模型平台**，包括官方平台、云服务提供商�
 
 ---
 
-## 🌟 方式一：Google 账号登录（推荐）
-
-### 优势
-- **无需 API Key**: 直接使用 Google 账号登录
-- **自动更新**: Token 自动刷新，无需手动维护
-- **安全可靠**: 使用 OAuth 2.0 标准认证
-- **功能完整**: 支持所有 Gemini 功能
-
-### 配置步骤
-
-1. **进入 Gemini 设置**
-   - 点击左侧边栏的 "设置" 图标
-   - 选择 "Gemini 设置"
-
-2. **Google 登录**
-   - 点击 "Google 登录" 按钮
-   - 在弹出的浏览器窗口中完成 Google 账号登录
-   - 授权 AionUi 访问你的 Google 账号
-
-![Google 登录配置截图位置 - 显示登录按钮和授权页面](assets/Images/login%20before.png)
-
-3. **验证登录状态**
-   - 登录成功后，界面会显示你的 Google 账号信息
-   - 可以点击 "退出登录" 按钮切换账号
-
-![Google 账号状态截图位置 - 显示已登录的账号信息](assets/Images/login%20setting.png)
-
-### 常见登录问题
-
-如果 Google 登录遇到问题，请尝试以下解决方案：
-
-#### 1. 网络问题
-- **VPN 设置**：建议将 VPN 挂在美国地区
-- **代理配置**：在 Gemini 设置中填写代理地址
-- **网络检查**：确保网络连接稳定，可以正常访问 Google 服务
-
-#### 2. Cloud Project ID 问题
-- **解决方案**：需要创建 Google Cloud Project，详细步骤请参考 [快速开始指南](Getting-Started-Chinese) 中的 "📋 Google Cloud Project ID 创建详细教程" 章节
-
----
-
-## 🔑 方式二：API Key 配置
+## 🔑 配置：添加模型
 
 ![LLM 配置界面截图位置 - 显示模型配置和平台选择](assets/Images/model%20setting.png)
 
@@ -166,55 +128,36 @@ AWS Bedrock 是 AWS 的企业级 AI 服务平台，支持多种认证方式。
 Vertex AI 是 Google Cloud 的企业级 AI 服务平台。
 
 1. **获取 Vertex AI 凭证**
-   - 在 Google Cloud Console 中创建项目
-   - 启用 Vertex AI API
-   - 创建服务账号并下载 JSON 密钥文件
-   - 或使用 Application Default Credentials (ADC)
+   - 访问 [Google Cloud Console](https://console.cloud.google.com/) 创建项目
+   - 在 **API 和服务 → 库** 中启用 Vertex AI API
+   - 记下你的 **Project ID**（格式如 `my-project-123456`）
+   - 生成 Vertex AI API Key
 
 2. **在 AionUi 中配置**
    - 选择平台：**Gemini (Vertex AI)**
    - 输入 Google Cloud Project ID
-   - 输入 API Key（或配置服务账号）
+   - 输入 API Key
    - 系统会自动获取可用的 Vertex AI 模型列表
 
 ### 自定义平台配置
 
-自定义平台允许您配置任何支持 OpenAI 兼容接口的模型服务，包括本地部署的模型。
+自定义平台允许你配置任何支持 OpenAI 兼容接口的模型服务 —— 通常用于本地部署的模型，或不在预设列表中的供应商。
 
 1. **获取 API Key**
-   - 访问对应平台的 API Key 管理页面
-   - 登录账号并创建新的 API Key
-   - 复制 API Key 备用
+   - 访问平台的 API Key 管理页面（本地模型可跳过）
+   - 创建 API Key 并复制
 
 2. **在 AionUi 中配置**
    - 选择平台：**Custom**
-   - 输入对应的 Base URL
-   - 输入 API Key
-   - 选择要使用的模型
+   - 输入平台的 Base URL
+   - 输入 API Key（无认证的本地模型可填任意非空占位符）
+   - 输入要使用的模型名称
 
-**常用平台 Base URL**：
-- **OpenAI**: `https://api.openai.com/v1`
-- **Anthropic**: `https://api.anthropic.com/v1`
-- **xAI**: `https://api.x.ai/v1`
-- **DeepSeek**: `https://api.deepseek.com/v1`
-- **Moonshot (China)**: `https://api.moonshot.cn/v1`
-- **Moonshot (Global)**: `https://api.moonshot.ai/v1`
-- **Zhipu**: `https://open.bigmodel.cn/api/paas/v4`
-- **Dashscope**: `https://dashscope.aliyuncs.com/compatible-mode/v1`
-- **SiliconFlow-CN**: `https://api.siliconflow.cn/v1`
-- **SiliconFlow**: `https://api.siliconflow.com/v1`
-- **Ark**: `https://ark.cn-beijing.volces.com/api/v3`
-- **Qianfan**: `https://qianfan.baidubce.com/v2`
-- **Hunyuan**: `https://api.hunyuan.cloud.tencent.com/v1`
-- **Lingyi**: `https://api.lingyiwanwu.com/v1`
-- **Poe**: `https://api.poe.com/v1`
-- **InfiniAI**: `https://cloud.infini-ai.com/maas/v1`
-- **Ctyun**: `https://wishub-x1.ctyun.cn/v1`
-- **StepFun**: `https://api.stepfun.com/v1`
-
-**本地模型支持**：
+**本地模型示例**：
 - **Ollama**: `http://localhost:11434/v1`（本地部署）
 - **LM Studio**: `http://localhost:1234/v1`（本地部署）
+
+> 💡 已经在预设列表中的平台（OpenAI、Anthropic、DeepSeek、xAI、Moonshot、Zhipu、Dashscope、SiliconFlow、Ark、Qianfan、Hunyuan、Lingyi、Poe、InfiniAI、Ctyun、StepFun、Novita、PPIO、MiniMax、OpenRouter、ModelScope）可直接选择 —— Base URL 会自动填充，你只需粘贴 API Key 即可。
 
 
 ### 预设平台快速配置
@@ -343,9 +286,9 @@ AionUi 支持多 API Key 自动轮换，提高服务可靠性和可用性：
 
 ### Q: 如何切换不同的模型？
 **A**: 切换方法：
-- 在开始新对话时选择不同的模型
-- 当前对话过程中暂时不支持切换模型
-- 系统会记住你的选择偏好
+- 在任意会话中使用**输入框左下角的模型选择器**切换
+- 每个 Agent（内置、Claude Code、Codex、Qwen Code 等）都有自己独立的可用模型列表
+- 系统会按会话记住你的选择偏好
 
 ### Q: 配置的模型在对话中看不到？
 **A**: 检查配置：

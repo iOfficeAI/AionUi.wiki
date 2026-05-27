@@ -1,18 +1,18 @@
 # ⚙️ AionUi LLM Configuration Tutorial
 
-This tutorial will detail how to configure various large language models in AionUi, including Gemini, OpenAI, ModelScope, OpenRouter and other platforms, as well as advanced features like multi-API key rotation.
+This tutorial details how to configure various large language models in AionUi, including Gemini, OpenAI, Anthropic, ModelScope, OpenRouter, and other platforms — plus advanced features like multi-API key rotation.
 
 **[English](LLM-Configuration)** | [简体中文](LLM-Configuration-Chinese)
 
 ## 🎯 Configuration Overview
 
-AionUi supports **25+ LLM platforms**, including official platforms, cloud providers, Chinese platforms, and international platforms. Each platform has different configuration methods:
+AionUi supports **28+ LLM platforms**, including official platforms, cloud providers, Chinese platforms, and international platforms. All platforms are configured through a single flow: **Settings → Models → Add Model**.
 
 ### Platform Categories
 
 **Official Platforms**
-- **Gemini** - API Key / Google Login | ✅ Multi-Key Support | Image generation, tool calling
-- **Gemini (Vertex AI)** - API Key | ✅ Multi-Key Support | Enterprise-grade AI services
+- **Gemini** - API Key | ✅ Multi-Key Support | Image generation, tool calling
+- **Gemini (Vertex AI)** - API Key + Project ID | ✅ Multi-Key Support | Enterprise-grade AI services
 - **OpenAI** - API Key | ✅ Multi-Key Support | Function calling, image generation
 - **Anthropic** - API Key | ✅ Multi-Key Support | Claude series models
 
@@ -22,6 +22,7 @@ AionUi supports **25+ LLM platforms**, including official platforms, cloud provi
 
 **Chinese Platforms**
 - **Dashscope (Qwen)** - API Key | ✅ Multi-Key Support | Qwen series
+- **Dashscope Coding Plan** - API Key | ✅ Multi-Key Support | Dashscope coding subscription
 - **Zhipu** - API Key | ✅ Multi-Key Support | Zhipu AI
 - **Moonshot (China)** - API Key | ✅ Multi-Key Support | Moonshot (China)
 - **Moonshot (Global)** - API Key | ✅ Multi-Key Support | Moonshot (Global)
@@ -36,7 +37,9 @@ AionUi supports **25+ LLM platforms**, including official platforms, cloud provi
 **International Platforms**
 - **DeepSeek** - API Key | ✅ Multi-Key Support | DeepSeek models
 - **MiniMax** - API Key | ✅ Multi-Key Support | MiniMax AI
+- **Novita** - API Key | ✅ Multi-Key Support | Novita AI gateway
 - **OpenRouter** - API Key | ✅ Multi-Key Support | Multi-model aggregation gateway
+- **PPIO** - API Key | ✅ Multi-Key Support | PPIO inference gateway
 - **SiliconFlow-CN** - API Key | ✅ Multi-Key Support | SiliconFlow (China)
 - **SiliconFlow** - API Key | ✅ Multi-Key Support | SiliconFlow (Global)
 - **xAI** - API Key | ✅ Multi-Key Support | xAI Grok models
@@ -48,48 +51,7 @@ AionUi supports **25+ LLM platforms**, including official platforms, cloud provi
 
 ---
 
-## 🌟 Method 1: Google Account Login (Recommended)
-
-### Advantages
-- **No API Key Required**: Direct Google account login
-- **Auto Update**: Token automatically refreshes, no manual maintenance
-- **Secure & Reliable**: Uses OAuth 2.0 standard authentication
-- **Complete Features**: Supports all Gemini functionality
-
-### Configuration Steps
-
-1. **Enter Gemini Settings**
-   - Click the "Settings" icon in the left sidebar
-   - Select "Gemini Settings"
-
-2. **Google Login**
-   - Click the "Google Login" button
-   - Complete Google account login in the popup browser window
-   - Authorize AionUi to access your Google account
-
-![Google login configuration screenshot - showing login button and authorization page](assets/Images/login%20before.png)
-
-3. **Verify Login Status**
-   - After successful login, the interface will display your Google account information
-   - You can click "Logout" button to switch accounts
-
-![Google account status screenshot - showing logged-in account info](assets/Images/login%20setting.png)
-
-### Common Login Issues
-
-If you encounter problems with Google login, try the following solutions:
-
-#### 1. Network Issues
-- **VPN Setup**: It's recommended to set VPN to US region
-- **Proxy Configuration**: Fill in proxy address in Gemini settings
-- **Network Check**: Ensure stable network connection and normal access to Google services
-
-#### 2. Cloud Project ID Issues
-- **Solution**: Need to create Google Cloud Project, detailed steps please refer to the "📋 Google Cloud Project ID Creation Detailed Tutorial" section in [Getting Started Guide](Getting-Started)
-
----
-
-## 🔑 Method 2: API Key Configuration
+## 🔑 Configuration: Add Model
 
 ![LLM configuration interface screenshot - showing model configuration and platform selection](assets/Images/model%20setting.png)
 
@@ -166,55 +128,36 @@ AWS Bedrock is AWS's enterprise AI service platform, supporting multiple authent
 Vertex AI is Google Cloud's enterprise AI service platform.
 
 1. **Get Vertex AI Credentials**
-   - Create a project in Google Cloud Console
-   - Enable Vertex AI API
-   - Create a service account and download JSON key file
-   - Or use Application Default Credentials (ADC)
+   - Visit [Google Cloud Console](https://console.cloud.google.com/) and create a project
+   - Enable Vertex AI API in **APIs & Services → Library**
+   - Note your **Project ID** (format like `my-project-123456`)
+   - Generate a Vertex AI API Key
 
 2. **Configure in AionUi**
    - Select platform: **Gemini (Vertex AI)**
-   - Enter Google Cloud Project ID
-   - Enter API Key (or configure service account)
+   - Enter your Google Cloud Project ID
+   - Enter API Key
    - System will automatically fetch available Vertex AI model list
 
 ### Custom Platform Configuration
 
-Custom platform allows you to configure any model service that supports OpenAI-compatible interface, including locally deployed models.
+Custom platform allows you to configure any model service that supports an OpenAI-compatible interface — typically locally deployed models or providers not included in the preset list.
 
 1. **Get API Key**
-   - Visit the corresponding platform's API Key management page
-   - Login to account and create new API Key
-   - Copy API Key for later use
+   - Visit the platform's API Key management page (or skip if using a local model)
+   - Create an API Key and copy it
 
 2. **Configure in AionUi**
    - Select platform: **Custom**
-   - Enter corresponding Base URL
-   - Enter API Key
-   - Select models to use
+   - Enter the platform's Base URL
+   - Enter API Key (use any non-empty placeholder for local models without auth)
+   - Enter the model names you want to use
 
-**Common Platform Base URLs**:
-- **OpenAI**: `https://api.openai.com/v1`
-- **Anthropic**: `https://api.anthropic.com/v1`
-- **xAI**: `https://api.x.ai/v1`
-- **DeepSeek**: `https://api.deepseek.com/v1`
-- **Moonshot (China)**: `https://api.moonshot.cn/v1`
-- **Moonshot (Global)**: `https://api.moonshot.ai/v1`
-- **Zhipu**: `https://open.bigmodel.cn/api/paas/v4`
-- **Dashscope**: `https://dashscope.aliyuncs.com/compatible-mode/v1`
-- **SiliconFlow-CN**: `https://api.siliconflow.cn/v1`
-- **SiliconFlow**: `https://api.siliconflow.com/v1`
-- **Ark**: `https://ark.cn-beijing.volces.com/api/v3`
-- **Qianfan**: `https://qianfan.baidubce.com/v2`
-- **Hunyuan**: `https://api.hunyuan.cloud.tencent.com/v1`
-- **Lingyi**: `https://api.lingyiwanwu.com/v1`
-- **Poe**: `https://api.poe.com/v1`
-- **InfiniAI**: `https://cloud.infini-ai.com/maas/v1`
-- **Ctyun**: `https://wishub-x1.ctyun.cn/v1`
-- **StepFun**: `https://api.stepfun.com/v1`
-
-**Local Model Support**:
+**Local Model Examples**:
 - **Ollama**: `http://localhost:11434/v1` (local deployment)
 - **LM Studio**: `http://localhost:1234/v1` (local deployment)
+
+> 💡 For platforms that already appear in the preset list (OpenAI, Anthropic, DeepSeek, xAI, Moonshot, Zhipu, Dashscope, SiliconFlow, Ark, Qianfan, Hunyuan, Lingyi, Poe, InfiniAI, Ctyun, StepFun, Novita, PPIO, MiniMax, OpenRouter, ModelScope), select them directly — the Base URL is filled in automatically and you only need to paste your API Key.
 
 
 ### Preset Platform Quick Configuration
@@ -343,9 +286,9 @@ AionUi supports automatic multi-API key rotation to improve service reliability 
 
 ### Q: How to switch between different models?
 **A**: Switching methods:
-- Select different models when starting a new conversation
-- Model switching during current conversation is not currently supported
-- System will remember your selection preferences
+- Use the **model selector at the bottom-left of the input box** in any conversation
+- Each agent (built-in, Claude Code, Codex, Qwen Code, etc.) exposes its own list of available models
+- System will remember your selection preferences per conversation
 
 ### Q: Configured models not visible in conversation?
 **A**: Check configuration:
