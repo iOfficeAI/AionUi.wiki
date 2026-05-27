@@ -1,367 +1,245 @@
-# 🤖 AionUi 助手配置指南
+# 🤖 AionUi 助手（Assistant）配置指南
 
-本指南将详细介绍如何在 AionUi 中创建和配置自定义助手，包括 Rules（规则）和 Skills（技能）的设置。
+本指南说明 AionUi 中助手的工作原理 —— 如何使用 20+ 内置助手、如何用 Rules 和 Skills 定制它们，以及如何创建自己的助手。
 
 [English](Assistant-Configuration-Guide) | **[简体中文](Assistant-Configuration-Guide-Chinese)**
 
 ## 🎯 什么是助手？
 
-助手（Assistant）是**专注于做某件事情的智能体**。你可以把它想象成你的专属 AI 员工，每个助手都有自己擅长的领域。
+助手是**构建在某个 Agent 后端之上的专注型 AI 角色**。一个助手包含：
 
-### 简单理解
+- **后端 Agent** —— 真正执行任务的引擎（内置 Aion CLI、Claude Code、Codex、Gemini、Qwen、Cursor 等）
+- **提示词（Rules）** —— Markdown 格式，告诉 Agent 怎么做事
+- 一组 **技能（Skills）** —— 给 Agent 额外能力（PPT、Word、Excel、图表、MCP 工具等）
+- 展示元数据：名称、头像（emoji 或内置图标）、描述
 
-- **默认助手**：AionUi 内置的 Gemini CLI，可以处理各种通用任务
-- **自定义助手**：你可以创建专门做某件事的助手，比如：
-  - 📁 **文件管理助手**：专门帮你整理文件、批量重命名
-  - 📊 **Excel 处理助手**：专门处理表格数据、生成报表
-  - 💻 **代码审查助手**：专门检查代码质量、优化性能
+AionUi 内置 **21+ 助手**，常用的包括 `Cowork`、`PPT Creator`、`Word Creator`、`Excel Creator`、`Morph PPT 3D`、`Pitch Deck Creator`、`Dashboard Creator`、`Academic Paper Writer`、`Financial Model Creator`、`UI/UX Pro Max`、`3D Game`、`OpenClaw Setup`、`Beautiful Mermaid`、`Moltbook`、`Story Roleplay` 等。
 
-### 助手的特点
+### 核心特性
 
-- **基于本地运行**：所有助手都在你的电脑上运行，数据不会上传
-- **可定制规则**：通过编写 Rules（规则）告诉助手"应该怎么做"
-- **可扩展能力**：通过添加 Skills（技能）给助手增加新功能
-- **选择 AI 模型**：可以选择使用 Gemini、Claude 或 Codex 作为底层 AI
-
----
-
-## 🚀 创建新助手
-
-### 步骤 1：进入助手管理
-
-1. 打开 AionUi 应用
-2. 点击左侧边栏的 **"设置"** 图标（⚙️）
-3. 在设置页面中找到 **"Assistants"**（助手）部分
-4. 点击 **"Create"**（创建）按钮
-
-![助手管理入口截图位置 - 显示设置页面和创建按钮](assets/Images/assistant-setting-entrance.png)
-
-### 步骤 2：配置基本信息
-
-在助手编辑界面中，配置以下基本信息：
-
-- **名称和头像**（必填）：
-  - 输入助手的名称
-  - 选择或输入一个 emoji 作为头像
-
-- **描述**（可选）：
-  - 简要描述这个助手的用途和功能
-
-- **主 Agent**：
-  - 选择助手使用的主要 AI 模型
-  - 可选：Gemini、Claude、Codex
-
-![助手基本信息配置截图位置 - 显示名称、头像、描述和主 Agent 选择](assets/Images/assistant-basic-info.png)
+- **本地优先** —— 助手在你本机运行，Rules 以 Markdown 文件保存在数据目录里
+- **后端可换** —— 同一份 Rules/Skills 可以挂在不同的 Agent 后端上
+- **可定制** —— 内置助手可以改后端、Rules、Skills；自定义助手可以从零开始
+- **Skills 可叠加** —— 同时启用多个 Skills；Skills 可以是内置、用户导入或扩展提供
 
 ---
 
-## 📝 配置 Rules（规则）
+## 🚀 创建一个新助手
 
-Rules 是助手的核心配置，用于定义 AI 的行为准则和工作方式。Rules 使用 **Markdown 格式**编写。
+1. 点击左侧边栏的 **设置**（⚙️）
+2. 切换到 **助手** 标签
+3. 点击 **创建**
 
-### Rules 的作用
+![助手管理入口 - 设置页与创建按钮](assets/Images/assistant-setting-entrance.png)
 
-- **定义工作流程**：告诉 AI 如何执行任务
-- **设置约束条件**：限制 AI 的行为范围
-- **提供上下文信息**：让 AI 了解特定领域知识
-- **规范输出格式**：统一 AI 的回复风格
+### 配置基本信息
 
-### 如何编写 Rules
+| 字段 | 必填 | 说明 |
+|------|------|------|
+| **名称** | ✅ | 助手列表中显示的名字 |
+| **头像** | — | 选 emoji（默认 🤖）|
+| **描述** | — | 一句话介绍这个助手做什么 |
+| **后端 Agent** | ✅ | 从已检测到的 Agent 中选择 —— 内置 Aion CLI、Claude Code、Codex、Gemini、Qwen、Cursor、OpenCode、Snow CLI 等 |
 
-1. **进入 Rules 编辑区**
-   - 在助手编辑界面中找到 **"Rules"** 部分
-   - 点击 **"Edit"**（编辑）标签切换到编辑模式
+![助手基本信息 - 名称、头像、描述、后端 Agent 选择](assets/Images/assistant-basic-info.png)
 
-2. **编写 Markdown 规则**
-   - 使用 Markdown 语法编写规则内容
-   - 支持标题、列表、代码块等格式
+> 💡 可选的后端列表与你本机检测到的 Agent 一致（参见 [多 Agent 模式](ACP-Setup-Chinese)）。内置 Aion CLI 始终可用，无需安装。
 
-3. **预览效果**
-   - 点击 **"Preview"**（预览）标签查看渲染效果
+---
 
-![Rules 编辑界面截图位置 - 显示编辑和预览模式切换](assets/Images/assistant-rules-edit.png)
+## 📝 配置 Rules（提示词）
 
-### Rules 编写示例
+Rules 就是助手的系统提示词 —— Markdown 格式，作为普通 `.md` 文件保存在数据目录里（`assistant-rules/<id>.<locale>.md`）。助手运行时，AionUi 会把 Rules 作为系统指令喂给后端 Agent。
+
+### Rules 适合写什么
+
+- **工作流** —— "用户问 X 时，先 A 再 B 然后 C"
+- **约束** —— "不要修改项目根目录之外的文件"
+- **领域上下文** —— "这个代码库用 Bun + Vite，测试是 Vitest"
+- **输出风格** —— "始终用 Markdown 回答，开头先给一个 TL;DR"
+
+### 编辑流程
+
+1. 打开助手 → 找到 **Rules** 区块
+2. 在 **编辑** 标签页写 Markdown
+3. 在 **预览** 标签页看渲染效果
+4. 保存 —— 下次会话生效
+
+![Rules 编辑 - 编辑/预览标签](assets/Images/assistant-rules-edit.png)
+
+### 示例：文件管理助手
 
 ```markdown
-# 文件管理助手规则
+# 文件管理助手
 
-## 文件路径规则
+## 路径约定
+- 用户提到的文件默认在当前项目目录下，除非明确说明
+- 只给文件名时用 Glob 查找 —— 不要反问"文件在哪儿"
+- 能改现有文件就不要新建文件
 
-**关键**：当用户提到文件时，遵循以下规则：
-
-1. **默认在工作空间**：用户提到的所有文件都假定在当前工作空间目录中
-2. **使用 Glob 查找**：如果给出了确切文件名但路径不明确，使用 Glob 工具在工作空间中搜索
-3. **不要询问路径**：永远不要问"文件在哪里？"——主动搜索它
-
-## 核心执行原则
-
-- 将复杂任务分解为可执行步骤
-- 独立执行，做出明智决策
-- 清晰地向用户报告进度
-
-## 约束
-
-- 除非任务需要，否则不要创建文件
-- 优先编辑现有文件而不是创建新文件
-- 保持解决方案简单和专注
+## 执行原则
+- 复杂任务拆成步骤并汇报进度
+- 删除/覆盖等破坏性操作前先确认
+- 解决方案保持最小和聚焦
 ```
 
-### Rules 最佳实践
+### 最佳实践
 
-- ✅ **清晰明确**：使用简洁的语言描述规则
-- ✅ **结构化**：使用标题和列表组织内容
-- ✅ **具体化**：提供具体的示例和场景
-- ✅ **可执行**：确保规则可以被 AI 理解和执行
+- ✅ 写明确 —— 短的祈使句最好用
+- ✅ 用标题和列表 —— Agent 会注意结构
+- ✅ 对最关心的场景提供具体示例
+- ❌ 别把大块参考资料堆在 Rules 里 —— 那是 Skills 的职责
 
 ---
 
 ## 🛠️ 配置 Skills（技能）
 
-Skills 是扩展助手功能的模块，可以为助手添加特定的能力和工具。
+Skills 给助手扩展打包好的能力 —— 文件格式处理器、文档生成器、MCP 工具集、领域参考资料包等。Skills 是 Markdown 文档（`SKILL.md`），Agent 按需加载。
 
-### Skills 的类型
+### 三种来源
 
-AionUi 支持两种类型的 Skills：
+1. **内置（Built-in）** —— 随 AionUi 发布（PPT、Word、Excel、Morph PPT、Mermaid 图表等）—— 勾选启用
+2. **自定义（Custom）** —— 你自己的 Skills，从指定文件夹导入
+3. **扩展（Extension）** —— 由外部 Agent 扩展提供
 
-1. **内置 Skills（Builtin Skills）**
-   - AionUi 自带的技能模块
-   - 包括：PDF 处理、Excel 处理、PPT 生成等
-   - 可以直接勾选启用
+![Skills 配置 - 内置和自定义 Skills 列表](assets/Images/assistant-skills-config.png)
 
-2. **自定义 Skills（Custom Skills）**
-   - 用户自己开发的技能模块
-   - 通过扫描文件夹路径导入
-   - 支持本地和远程技能库
+### 添加内置 Skill
 
-![Skills 配置界面截图位置 - 显示内置技能和自定义技能列表](assets/Images/assistant-skills-config.png)
+1. 在助手编辑页打开 **Skills** 区块
+2. 展开 **内置 Skills** 面板
+3. 勾选要启用的 Skills（可多选）
 
-### 添加内置 Skills
+### 添加自定义 Skill
 
-1. **展开 Skills 部分**
-   - 在助手编辑界面中找到 **"Skills"** 部分
-   - 展开 **"Builtin Skills"**（内置技能）折叠面板
+**方式一：扫描常用路径**
 
-2. **选择技能**
-   - 勾选需要启用的技能
-   - 可以同时启用多个技能
+1. 点击 **添加 Skills**
+2. 选择 AionUi 自动检测到的常用路径（如 `~/.claude/skills`、`~/skills`）
+3. 确认
 
-3. **查看技能描述**
-   - 每个技能都有简短的描述说明其功能
+![添加 Skills 对话框 - 常用路径](assets/Images/assistant-add-skills.png)
 
-### 添加自定义 Skills
+**方式二：手动输入路径**
 
-#### 方法一：快速扫描常见路径
+1. 点击 **添加 Skills**
+2. 粘贴绝对路径，或多个路径用逗号分隔：`/path/to/skills, /another/path`
+3. 确认 —— AionUi 会扫描该文件夹下的 `SKILL.md`
 
-1. **点击 "Add Skills" 按钮**
-   - 在 Skills 部分点击 **"Add Skills"**（添加技能）按钮
+### 管理 Skills
 
-2. **选择常见路径**
-   - 系统会自动检测常见的技能路径
-   - 点击路径按钮快速添加
+- **启用/禁用** —— 勾选/取消勾选
+- **删除自定义 Skill** —— 鼠标悬停在条目上，点击 🗑️
+- **内置 Skill** —— 可以禁用，但无法移除
 
-![添加 Skills 对话框截图位置 - 显示快速扫描路径](assets/Images/assistant-add-skills.png)
-
-#### 方法二：手动输入路径
-
-1. **打开添加对话框**
-   - 点击 **"Add Skills"** 按钮
-
-2. **输入技能路径**
-   - 在输入框中输入技能文件夹的路径
-   - 支持多个路径，用逗号分隔
-   - 例如：`/path/to/skills, /another/path/to/skills`
-
-3. **确认添加**
-   - 点击 **"Confirm"**（确认）按钮
-   - 系统会自动扫描路径下的技能并导入
-
-### Skills 管理
-
-#### 查看已添加的 Skills
-
-- **Imported Skills（已导入技能）**：
-  - 显示通过 "Add Skills" 添加的所有技能
-  - 包括待导入（Pending）和已导入（Imported）的技能
-
-- **Builtin Skills（内置技能）**：
-  - 显示所有可用的内置技能
-  - 可以直接勾选启用
-
-#### 启用/禁用 Skills
-
-- 勾选技能名称前的复选框来启用技能
-- 取消勾选来禁用技能
-- 可以随时修改技能的启用状态
-
-#### 移除 Skills
-
-- **移除自定义技能**：
-  - 将鼠标悬停在技能项上
-  - 点击右侧的删除图标（🗑️）
-  - 确认移除操作
-
-- **移除内置技能**：
-  - 取消勾选即可禁用
-  - 内置技能无法完全移除，只能禁用
-
-![Skills 管理界面截图位置 - 显示技能列表和删除按钮](assets/Images/assistant-skills-manage.png)
+![Skills 管理 - 列表与删除按钮](assets/Images/assistant-skills-manage.png)
 
 ---
 
-## 💾 保存和启用助手
+## 💾 保存与使用
 
-### 保存配置
+1. 点击编辑器底部的 **保存**
+2. 助手出现在欢迎页的助手列表里
+3. 创建新会话时选择该助手
 
-1. **检查配置**
-   - 确认名称、描述、Rules 和 Skills 都已正确配置
-
-2. **保存助手**
-   - 点击底部的 **"Save"**（保存）或 **"Create"**（创建）按钮
-   - 助手配置会立即保存
-
-### 启用/禁用助手
-
-1. **在助手列表中**
-   - 找到要管理的助手
-   - 切换右侧的开关来启用或禁用助手
-
-2. **使用助手**
-   - 启用的助手会出现在欢迎页面的助手列表中
-   - 创建新对话时可以选择使用该助手
-
-![助手列表截图位置 - 显示启用/禁用开关](assets/Images/assistant-list.png)
+![助手列表 - 启用/禁用开关](assets/Images/assistant-list.png)
 
 ---
 
-## 🔧 编辑现有助手
+## 🔧 编辑与删除
 
-### 编辑助手配置
+### 编辑
+- 在列表里打开助手，编辑任意字段
+- 保存生效
 
-1. **进入编辑模式**
-   - 在助手列表中点击助手项
-   - 或点击右侧的设置图标（⚙️）
+### 内置助手可以改的
+- ✅ 后端 Agent
+- ✅ Rules
+- ✅ Skills
+- ✅ 描述
+- ❌ 名称和头像（锁定，保持辨识度）
+- ❌ 不能删除
 
-2. **修改配置**
-   - 可以修改名称、描述、Rules 和 Skills
-   - 内置助手（Builtin）的名称和头像不可修改
-
-3. **保存更改**
-   - 点击 **"Save"**（保存）按钮保存修改
-
-### 删除助手
-
-1. **打开删除确认**
-   - 在助手编辑界面底部点击 **"Delete"**（删除）按钮
-   - 内置助手无法删除
-
-2. **确认删除**
-   - 在确认对话框中确认删除操作
-   - 删除后无法恢复
+### 自定义助手
+- 完全可编辑，包括名称和头像
+- 编辑器底部点 **删除** 移除（不可恢复）
 
 ---
 
 ## 📚 使用案例
 
-### 案例 1：文件管理助手
+### 文件管理助手
 
-**目标**：创建一个专门用于文件整理和管理的助手
+**后端**：内置 Aion CLI
 
-**Rules 配置**：
+**Rules**：
 ```markdown
 # 文件管理助手
 
-## 核心功能
-- 批量重命名文件
-- 智能分类整理
-- 查找重复文件
-- 文件格式转换
+## 核心职责
+- 批量重命名、智能分类、查找重复、格式转换
 
 ## 工作原则
-- 操作前先确认文件位置
-- 保留文件备份
-- 使用 Glob 模式查找文件
+- 任何操作前先用 Glob 验证文件位置
+- 破坏性操作前先做备份
+- 用简洁的要点汇报进度
 ```
 
-**Skills 配置**：
-- ✅ 启用内置文件处理技能
-- ✅ 添加自定义文件操作技能
+**Skills**：内置文件工具 + 你自己的文件操作 Skills
 
-### 案例 2：代码审查助手
+### 代码审查助手
 
-**目标**：创建一个专门用于代码审查和优化的助手
+**后端**：Claude Code 或内置 Aion CLI
 
-**Rules 配置**：
+**Rules**：
 ```markdown
 # 代码审查助手
 
 ## 审查重点
-- 代码质量和可读性
-- 性能优化建议
-- 安全漏洞检查
-- 最佳实践遵循
+- 正确性、可读性、性能、安全、项目规范
 
 ## 输出格式
-- 使用 Markdown 格式
-- 提供具体代码示例
-- 标注优先级（高/中/低）
+- Markdown，按严重程度分组（高 / 中 / 低）
+- 引用具体位置：`path:line`
+- 每个高优先级问题都给修复建议
 ```
 
-**Skills 配置**：
-- ✅ 启用代码分析技能
-- ✅ 添加代码格式化技能
+**Skills**：代码分析 Skills + 你仓库的 style guide
 
 ---
 
 ## ❓ 常见问题
 
-### Q: Rules 和 Skills 有什么区别？
+### Q：Rules 和 Skills 有什么区别？
+**A**：Rules 告诉 Agent **怎么做事**（系统提示词）；Skills 给 Agent **额外能力**（文件处理器、文档生成器、工具集）。Rules 始终加载；Skills 按需加载。
 
-**A**: 
-- **Rules（规则）**：定义 AI 的行为准则和工作方式，使用 Markdown 格式编写，告诉 AI "如何工作"
-- **Skills（技能）**：扩展 AI 的功能模块，提供具体的工具和能力，告诉 AI "能做什么"
+### Q：一个助手能同时用多个 Skills 吗？
+**A**：可以，按需开多少都行。
 
-### Q: 可以为一个助手配置多个 Skills 吗？
+### Q：自定义 Skill 是什么格式？
+**A**：一个文件夹，包含 `SKILL.md`（Markdown，带 YAML frontmatter 写 `name`、`description`）。AionUi 扫描你指定的文件夹。
 
-**A**: 可以！一个助手可以同时启用多个 Skills，包括内置技能和自定义技能。
+### Q：怎么知道哪些 Skills 已经启用？
+**A**：勾选 = 启用，取消勾选 = 禁用。状态按助手保存。
 
-### Q: 自定义 Skills 的路径格式是什么？
+### Q：能修改内置助手吗？
+**A**：可以改描述、Rules、Skills、后端 Agent；名称和头像锁定；内置助手不能删除（只能禁用）。
 
-**A**: 
-- 支持绝对路径：`/Users/username/skills`
-- 支持相对路径：`./skills` 或 `../skills`
-- 支持多个路径：用逗号分隔，如 `/path1, /path2`
+### Q：Rules 支持哪些 Markdown 语法？
+**A**：标准 CommonMark —— 标题、列表、代码块、粗体/斜体、链接、图片。
 
-### Q: 如何知道一个 Skill 是否已启用？
-
-**A**: 
-- 已启用的技能：复选框为勾选状态（✓）
-- 未启用的技能：复选框为空
-
-### Q: 内置助手可以修改吗？
-
-**A**: 
-- 内置助手的名称和头像不可修改
-- 可以修改描述、Rules 和 Skills 配置
-- 内置助手无法删除
-
-### Q: Rules 支持哪些 Markdown 语法？
-
-**A**: 支持标准 Markdown 语法，包括：
-- 标题（# ## ###）
-- 列表（有序和无序）
-- 代码块（```）
-- 粗体、斜体
-- 链接和图片
+### Q：我的 Rules 存在哪里？
+**A**：以 `.md` 文件保存在 AionUi 数据目录里：`assistant-rules/<assistant-id>.<locale>.md`，可以像普通文本文件一样备份。
 
 ---
 
 ## 🔗 相关文档
 
-- **快速入门**: [快速入门指南](Getting-Started-Chinese)
-- **多Agent模式**: [多Agent模式配置](ACP-Setup-Chinese)
-- **MCP配置**: [MCP配置指南](MCP-Configuration-Guide-Chinese)
-- **常见问题**: [常见问题解答](FAQ-Chinese)
+- [快速入门](Getting-Started-Chinese)
+- [多 Agent 模式配置](ACP-Setup-Chinese)
+- [MCP 配置](MCP-Configuration-Guide-Chinese)
+- [AI 助手与 Skills 生态](AI-Assistants-Ecosystem-Guide-Chinese)
+- [常见问题](FAQ-Chinese)
 
 ---
 
@@ -370,4 +248,4 @@ AionUi 支持两种类型的 Skills：
 - 💬 [社区讨论](https://github.com/iOfficeAI/AionUi/discussions)
 - 📖 [完整文档](Home-Chinese)
 
-*通过配置 Rules 和 Skills，打造属于你的专属 AI 助手！*
+*打造你自己的 AI 专家 —— 选后端、写 Rules、装 Skills。*

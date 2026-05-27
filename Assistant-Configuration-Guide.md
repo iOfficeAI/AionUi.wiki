@@ -1,367 +1,245 @@
 # 🤖 AionUi Assistant Configuration Guide
 
-This guide details how to create and configure custom assistants in AionUi, including Rules and Skills setup.
+This guide explains how Assistants work in AionUi — how to use the 20+ built-in assistants, how to customize them with Rules and Skills, and how to create your own.
 
 **[English](Assistant-Configuration-Guide)** | [简体中文](Assistant-Configuration-Guide-Chinese)
 
 ## 🎯 What is an Assistant?
 
-An Assistant is **an intelligent agent focused on doing specific tasks**. Think of it as your dedicated AI employee, where each assistant has its own area of expertise.
+An Assistant is **a focused AI persona built on top of an agent backend**. It bundles together:
 
-### Simple Understanding
+- A **backend agent** that runs the work (Built-in Aion CLI, Claude Code, Codex, Gemini, Qwen, Cursor, etc.)
+- A **prompt (Rules)** in Markdown that tells the agent how to behave
+- A set of **Skills** that give the agent extra capabilities (PPT, Word, Excel, charts, MCP tools, etc.)
+- Display metadata: name, avatar (emoji or built-in icon), description
 
-- **Default Assistant**: AionUi's built-in Gemini CLI that can handle various general tasks
-- **Custom Assistants**: You can create assistants specialized for specific tasks, such as:
-  - 📁 **File Management Assistant**: Specialized in organizing files and batch renaming
-  - 📊 **Excel Processing Assistant**: Specialized in processing spreadsheet data and generating reports
-  - 💻 **Code Review Assistant**: Specialized in checking code quality and optimizing performance
+AionUi ships with **21+ built-in assistants** — the headline ones include `Cowork`, `PPT Creator`, `Word Creator`, `Excel Creator`, `Morph PPT 3D`, `Pitch Deck Creator`, `Dashboard Creator`, `Academic Paper Writer`, `Financial Model Creator`, `UI/UX Pro Max`, `3D Game`, `OpenClaw Setup`, `Beautiful Mermaid`, `Moltbook`, `Story Roleplay`, and more.
 
-### Assistant Features
+### Key properties
 
-- **Runs Locally**: All assistants run on your computer, data is never uploaded
-- **Customizable Rules**: Tell assistants "how to work" by writing Rules
-- **Extensible Capabilities**: Add new features to assistants by adding Skills
-- **Choose AI Model**: Select Gemini, Claude, or Codex as the underlying AI
+- **Local-first** — assistants run on your machine; rules are stored as Markdown files under your data directory
+- **Pluggable backend** — every assistant can pick its own agent (the same Rules/Skills can run on a different model)
+- **Customizable** — built-in assistants let you tweak the backend, rules and skills; custom assistants let you build from scratch
+- **Stackable Skills** — multiple Skills can be enabled at once; a Skill can be built-in, user-imported, or contributed by an extension
 
 ---
 
 ## 🚀 Creating a New Assistant
 
-### Step 1: Access Assistant Management
+1. Click the **Settings** icon (⚙️) in the left sidebar
+2. Open the **Assistants** tab
+3. Click **Create**
 
-1. Open AionUi application
-2. Click the **"Settings"** icon (⚙️) in the left sidebar
-3. Find the **"Assistants"** section in the settings page
-4. Click the **"Create"** button
+![Assistant management entrance — settings page and create button](assets/Images/assistant-setting-entrance.png)
 
-![Assistant management entrance screenshot - showing settings page and create button](assets/Images/assistant-setting-entrance.png)
+### Configure basic info
 
-### Step 2: Configure Basic Information
+| Field | Required | Notes |
+|-------|----------|-------|
+| **Name** | ✅ | Display name shown in the assistant list |
+| **Avatar** | — | Pick an emoji (default 🤖) |
+| **Description** | — | One-liner describing what the assistant does |
+| **Backend Agent** | ✅ | Pick from auto-detected agents — Built-in Aion CLI, Claude Code, Codex, Gemini, Qwen, Cursor, OpenCode, Snow CLI, etc. |
 
-In the assistant editing interface, configure the following basic information:
+![Assistant basic info — name, avatar, description, backend agent selection](assets/Images/assistant-basic-info.png)
 
-- **Name & Avatar** (Required):
-  - Enter the assistant's name
-  - Select or enter an emoji as the avatar
-
-- **Description** (Optional):
-  - Briefly describe the purpose and functionality of this assistant
-
-- **Main Agent**:
-  - Select the primary AI model for the assistant
-  - Options: Gemini, Claude, Codex
-
-![Assistant basic info configuration screenshot - showing name, avatar, description, and main agent selection](assets/Images/assistant-basic-info.png)
+> 💡 The list of available backends matches what's detected on your machine ([Multi-Agent Mode](ACP-Setup)). The Built-in Aion CLI is always available with no install required.
 
 ---
 
 ## 📝 Configuring Rules
 
-Rules are the core configuration of an assistant, used to define AI behavior guidelines and working methods. Rules are written in **Markdown format**.
+Rules are the assistant's system prompt — written in Markdown, stored as a regular `.md` file inside your data directory (`assistant-rules/<id>.<locale>.md`). When the assistant runs, AionUi feeds the rules to the backend agent as the system instruction.
 
-### Purpose of Rules
+### What Rules are good for
 
-- **Define Workflows**: Tell AI how to execute tasks
-- **Set Constraints**: Limit AI's behavior scope
-- **Provide Context**: Let AI understand domain-specific knowledge
-- **Standardize Output Format**: Unify AI's response style
+- **Workflows** — "When the user asks for X, do A, then B, then C"
+- **Constraints** — "Never modify files outside the project root"
+- **Domain context** — "This codebase uses Bun + Vite; tests are Vitest"
+- **Output style** — "Always answer in Markdown with a TL;DR at the top"
 
-### How to Write Rules
+### Editing flow
 
-1. **Enter Rules Editing Area**
-   - Find the **"Rules"** section in the assistant editing interface
-   - Click the **"Edit"** tab to switch to edit mode
+1. Open the assistant → find the **Rules** section
+2. Use the **Edit** tab to write Markdown
+3. Use the **Preview** tab to see the rendered output
+4. Save — the change applies on the next conversation
 
-2. **Write Markdown Rules**
-   - Use Markdown syntax to write rule content
-   - Supports headings, lists, code blocks, etc.
+![Rules editing — Edit / Preview tabs](assets/Images/assistant-rules-edit.png)
 
-3. **Preview Effect**
-   - Click the **"Preview"** tab to view the rendered effect
-
-![Rules editing interface screenshot - showing edit and preview mode switching](assets/Images/assistant-rules-edit.png)
-
-### Rules Writing Example
+### Example: a File Management assistant
 
 ```markdown
-# File Management Assistant Rules
+# File Management Assistant
 
-## File Path Rules
+## Path conventions
+- All files mentioned by the user live under the current project directory unless explicitly stated
+- Use `Glob` to locate files when only the name is given — never ask "where is the file?"
+- Avoid creating new files when an existing one can be edited
 
-**Critical**: When users mention files, follow these rules:
-
-1. **Default to workspace**: All files mentioned by users are assumed to be in the current workspace directory
-2. **Use Glob to find**: If an exact filename is given but path is unclear, use Glob tool to search in workspace
-3. **Don't ask for path**: Never ask "where is the file?" - proactively search for it
-
-## Core Execution Principles
-
-- Break complex tasks into executable steps
-- Execute independently, make wise decisions
-- Report progress clearly to users
-
-## Constraints
-
-- Don't create files unless task requires
-- Prioritize editing existing files over creating new ones
-- Keep solutions simple and focused
+## Execution principles
+- Break complex tasks into steps and report progress
+- Confirm destructive operations (delete, overwrite) before executing
+- Keep solutions minimal and focused
 ```
 
-### Rules Best Practices
+### Best practices
 
-- ✅ **Clear and Explicit**: Use concise language to describe rules
-- ✅ **Structured**: Use headings and lists to organize content
-- ✅ **Specific**: Provide concrete examples and scenarios
-- ✅ **Executable**: Ensure rules can be understood and executed by AI
+- ✅ Be explicit — short imperative sentences work best
+- ✅ Use headings and bullet lists; agents pay attention to structure
+- ✅ Provide concrete examples for the cases you most care about
+- ❌ Don't dump large reference docs — use Skills for that
 
 ---
 
 ## 🛠️ Configuring Skills
 
-Skills are modules that extend assistant functionality, adding specific capabilities and tools to assistants.
+Skills extend an assistant with packaged capabilities — file format processors, document generators, MCP tool bundles, domain-specific reference packs. Skills are Markdown documents (`SKILL.md`) that the agent loads on demand.
 
-### Types of Skills
+### Three sources
 
-AionUi supports two types of Skills:
+1. **Built-in** — bundled with AionUi (PPT, Word, Excel, Morph PPT, Mermaid charts, etc.) — toggle on/off
+2. **Custom** — your own Skills, imported from a folder you point AionUi at
+3. **Extension** — contributed by external agent extensions
 
-1. **Builtin Skills**
-   - Skill modules built into AionUi
-   - Includes: PDF processing, Excel processing, PPT generation, etc.
-   - Can be enabled directly by checking
+![Skills configuration — built-in and custom skills lists](assets/Images/assistant-skills-config.png)
 
-2. **Custom Skills**
-   - Skill modules developed by users
-   - Imported by scanning folder paths
-   - Supports local and remote skill libraries
+### Add a built-in Skill
 
-![Skills configuration interface screenshot - showing builtin and custom skills lists](assets/Images/assistant-skills-config.png)
+1. Open the **Skills** section in the assistant editor
+2. Expand the **Built-in Skills** panel
+3. Tick the Skills you want — multiple are allowed
 
-### Adding Builtin Skills
+### Add a custom Skill
 
-1. **Expand Skills Section**
-   - Find the **"Skills"** section in the assistant editing interface
-   - Expand the **"Builtin Skills"** collapse panel
+**Option A — Quick scan**
 
-2. **Select Skills**
-   - Check the skills you want to enable
-   - Multiple skills can be enabled simultaneously
+1. Click **Add Skills**
+2. Pick a common path that AionUi auto-detects (e.g., `~/.claude/skills`, `~/skills`)
+3. Confirm
 
-3. **View Skill Descriptions**
-   - Each skill has a brief description explaining its functionality
+![Add Skills dialog — common paths](assets/Images/assistant-add-skills.png)
 
-### Adding Custom Skills
+**Option B — Manual path**
 
-#### Method 1: Quick Scan Common Paths
+1. Click **Add Skills**
+2. Paste an absolute path, or multiple paths separated by commas: `/path/to/skills, /another/path`
+3. Confirm — AionUi scans the folder for `SKILL.md` files
 
-1. **Click "Add Skills" Button**
-   - Click the **"Add Skills"** button in the Skills section
+### Manage Skills
 
-2. **Select Common Paths**
-   - System automatically detects common skill paths
-   - Click path buttons to quickly add
+- **Toggle** — check/uncheck to enable/disable
+- **Remove a custom Skill** — hover the row and click 🗑️
+- **Built-in Skills** — can be disabled but not removed
 
-![Add Skills dialog screenshot - showing quick scan paths](assets/Images/assistant-add-skills.png)
-
-#### Method 2: Manual Path Input
-
-1. **Open Add Dialog**
-   - Click the **"Add Skills"** button
-
-2. **Enter Skill Path**
-   - Enter the skill folder path in the input box
-   - Supports multiple paths, separated by commas
-   - Example: `/path/to/skills, /another/path/to/skills`
-
-3. **Confirm Addition**
-   - Click the **"Confirm"** button
-   - System will automatically scan and import skills from the path
-
-### Skills Management
-
-#### View Added Skills
-
-- **Imported Skills**:
-  - Shows all skills added via "Add Skills"
-  - Includes pending and imported skills
-
-- **Builtin Skills**:
-  - Shows all available builtin skills
-  - Can be enabled directly by checking
-
-#### Enable/Disable Skills
-
-- Check the checkbox before the skill name to enable
-- Uncheck to disable
-- Can modify skill enable status at any time
-
-#### Remove Skills
-
-- **Remove Custom Skills**:
-  - Hover over the skill item
-  - Click the delete icon (🗑️) on the right
-  - Confirm removal operation
-
-- **Remove Builtin Skills**:
-  - Uncheck to disable
-  - Builtin skills cannot be completely removed, only disabled
-
-![Skills management interface screenshot - showing skills list and delete button](assets/Images/assistant-skills-manage.png)
+![Skills management — list and delete button](assets/Images/assistant-skills-manage.png)
 
 ---
 
-## 💾 Saving and Enabling Assistants
+## 💾 Save & Use
 
-### Save Configuration
+1. Click **Save** at the bottom of the editor
+2. The assistant appears in the welcome screen's assistant list
+3. Pick the assistant when starting a new conversation
 
-1. **Check Configuration**
-   - Confirm name, description, Rules, and Skills are correctly configured
-
-2. **Save Assistant**
-   - Click the **"Save"** or **"Create"** button at the bottom
-   - Assistant configuration will be saved immediately
-
-### Enable/Disable Assistants
-
-1. **In Assistant List**
-   - Find the assistant to manage
-   - Toggle the switch on the right to enable or disable
-
-2. **Use Assistant**
-   - Enabled assistants appear in the assistant list on the welcome page
-   - Can select the assistant when creating new conversations
-
-![Assistant list screenshot - showing enable/disable switch](assets/Images/assistant-list.png)
+![Assistant list — enable / disable toggle](assets/Images/assistant-list.png)
 
 ---
 
-## 🔧 Editing Existing Assistants
+## 🔧 Editing & Deleting
 
-### Edit Assistant Configuration
+### Edit
+- Open the assistant from the list and edit any field
+- Save to apply
 
-1. **Enter Edit Mode**
-   - Click the assistant item in the assistant list
-   - Or click the settings icon (⚙️) on the right
+### What you can change on built-in assistants
+- ✅ Backend agent
+- ✅ Rules
+- ✅ Skills
+- ✅ Description
+- ❌ Name and avatar (locked to keep them recognizable)
+- ❌ Cannot be deleted
 
-2. **Modify Configuration**
-   - Can modify name, description, Rules, and Skills
-   - Builtin assistants' names and avatars cannot be modified
-
-3. **Save Changes**
-   - Click the **"Save"** button to save changes
-
-### Delete Assistant
-
-1. **Open Delete Confirmation**
-   - Click the **"Delete"** button at the bottom of the assistant editing interface
-   - Builtin assistants cannot be deleted
-
-2. **Confirm Deletion**
-   - Confirm deletion in the confirmation dialog
-   - Cannot be recovered after deletion
+### Custom assistants
+- Fully editable, including name and avatar
+- Click **Delete** at the bottom of the editor to remove (cannot be undone)
 
 ---
 
 ## 📚 Use Cases
 
-### Case 1: File Management Assistant
+### File Management Assistant
 
-**Goal**: Create an assistant specifically for file organization and management
+**Backend**: Built-in Aion CLI
 
-**Rules Configuration**:
+**Rules**:
 ```markdown
 # File Management Assistant
 
-## Core Functions
-- Batch rename files
-- Smart classification and organization
-- Find duplicate files
-- File format conversion
+## Core duties
+- Batch rename, smart classification, find duplicates, format conversion
 
-## Working Principles
-- Confirm file location before operations
-- Keep file backups
-- Use Glob patterns to find files
+## Working principles
+- Verify file location with `Glob` before any operation
+- Always make a backup before destructive operations
+- Report progress in concise bullet points
 ```
 
-**Skills Configuration**:
-- ✅ Enable builtin file processing skills
-- ✅ Add custom file operation skills
+**Skills**: built-in file utilities + your custom file-ops Skills
 
-### Case 2: Code Review Assistant
+### Code Review Assistant
 
-**Goal**: Create an assistant specifically for code review and optimization
+**Backend**: Claude Code or Built-in Aion CLI
 
-**Rules Configuration**:
+**Rules**:
 ```markdown
 # Code Review Assistant
 
-## Review Focus
-- Code quality and readability
-- Performance optimization suggestions
-- Security vulnerability checks
-- Best practice compliance
+## Review focus
+- Correctness, readability, performance, security, project conventions
 
-## Output Format
-- Use Markdown format
-- Provide specific code examples
-- Mark priority (High/Medium/Low)
+## Output format
+- Markdown, grouped by severity (High / Medium / Low)
+- Quote concrete code locations: `path:line`
+- Suggest a fix for every High finding
 ```
 
-**Skills Configuration**:
-- ✅ Enable code analysis skills
-- ✅ Add code formatting skills
+**Skills**: code-analysis Skills + your repo's style guide
 
 ---
 
-## ❓ Common Questions
+## ❓ FAQ
 
-### Q: What's the difference between Rules and Skills?
+### Q: Difference between Rules and Skills?
+**A:** Rules tell the agent **how to behave** (a system prompt). Skills give the agent **extra capabilities** (file processors, document generators, tool bundles). Rules are always loaded; Skills are loaded on demand.
 
-**A**: 
-- **Rules**: Define AI behavior guidelines and working methods, written in Markdown format, telling AI "how to work"
-- **Skills**: Extend AI functionality modules, providing specific tools and capabilities, telling AI "what can be done"
+### Q: Can one assistant use multiple Skills at once?
+**A:** Yes — enable as many as you need.
 
-### Q: Can I configure multiple Skills for one assistant?
+### Q: What format does a custom Skill use?
+**A:** A folder containing `SKILL.md` (Markdown with YAML frontmatter for `name`, `description`). AionUi scans the folder you point it at.
 
-**A**: Yes! An assistant can enable multiple Skills simultaneously, including both builtin and custom skills.
+### Q: Can I tell which Skills are enabled?
+**A:** Yes — checked = enabled, unchecked = disabled. The state is per assistant.
 
-### Q: What format should custom Skills paths be?
+### Q: Can I edit built-in assistants?
+**A:** You can edit description, Rules, Skills, and the backend agent. Name and avatar are locked, and built-in assistants can't be deleted (only disabled).
 
-**A**: 
-- Supports absolute paths: `/Users/username/skills`
-- Supports relative paths: `./skills` or `../skills`
-- Supports multiple paths: separated by commas, e.g., `/path1, /path2`
+### Q: What Markdown features do Rules support?
+**A:** Standard CommonMark — headings, lists, code blocks, bold/italic, links, images.
 
-### Q: How do I know if a Skill is enabled?
-
-**A**: 
-- Enabled skills: Checkbox is checked (✓)
-- Disabled skills: Checkbox is empty
-
-### Q: Can builtin assistants be modified?
-
-**A**: 
-- Builtin assistants' names and avatars cannot be modified
-- Can modify description, Rules, and Skills configuration
-- Builtin assistants cannot be deleted
-
-### Q: What Markdown syntax does Rules support?
-
-**A**: Supports standard Markdown syntax, including:
-- Headings (# ## ###)
-- Lists (ordered and unordered)
-- Code blocks (```)
-- Bold, italic
-- Links and images
+### Q: Where are my Rules stored?
+**A:** As `.md` files under your AionUi data directory: `assistant-rules/<assistant-id>.<locale>.md`. You can back them up like any text file.
 
 ---
 
 ## 🔗 Related Documentation
 
-- **Quick Start**: [Quick Start Guide](Getting-Started)
-- **Multi-Agent Mode**: [Multi-Agent Mode Setup](ACP-Setup)
-- **MCP Configuration**: [MCP Configuration Guide](MCP-Configuration-Guide)
-- **FAQ**: [Frequently Asked Questions](FAQ)
+- [Quick Start](Getting-Started)
+- [Multi-Agent Mode Setup](ACP-Setup)
+- [MCP Configuration](MCP-Configuration-Guide)
+- [AI Assistants & Skills Ecosystem](AI-Assistants-Ecosystem-Guide)
+- [FAQ](FAQ)
 
 ---
 
@@ -370,5 +248,4 @@ AionUi supports two types of Skills:
 - 💬 [Community Discussions](https://github.com/iOfficeAI/AionUi/discussions)
 - 📖 [Complete Documentation](Home)
 
-*Create your exclusive AI assistant by configuring Rules and Skills!*
-
+*Build your own AI specialist — pick a backend, write the Rules, plug in the Skills.*
