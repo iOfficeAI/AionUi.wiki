@@ -59,8 +59,8 @@
 ### Q: AionUi 是什么？
 
 **A:** AionUi 是一个**免费开源的 Cowork 应用，内置 AI Agent** - 一个让 AI Agent 在您电脑上与您协同工作的桌面应用。AionUi 内置完整的 AI Agent 引擎，安装即可使用。主要特性包括：
-- **内置 Agent | 零配置** - 内置完整的 AI Agent 引擎，无需安装 CLI 工具
-- **多 Agent 协作** - 如果您已安装 CLI Agent（Claude Code、Qwen Code、Codex 等 15+ 工具），AionUi 会自动检测并集成它们
+- **内置 Aion CLI | 零配置** - 完整的 AI Agent 引擎随 AionUi 一同发布，无需另外安装
+- **多 Agent 模式** - 自动检测本机已安装的 CLI Agent（Claude Code、Codex、Qwen Code、Gemini CLI、Cursor Agent、Snow CLI、Kiro、Hermes Agent 等），可作为后端使用
 - **自动化任务执行** - AI Agent 可独立执行任务、运行脚本、读写文件、操作工具，自动完成任务
 - **工作流自动化** - 完整的工作流自动化能力，支持文件系统操作和任务自动完成
 - **跨平台支持** - 支持 macOS、Windows 和 Linux
@@ -69,21 +69,22 @@
 ### Q: 内置 Agent 和多Agent模式有什么区别？
 
 **A:** 主要区别：
-- **内置 Agent 模式**: AionUi 内置的核心功能，安装后默认使用，支持图像生成、工具调度等完整功能 - 无需安装 CLI 工具
-- **多Agent模式**: 如果您已安装外部 CLI 工具，AionUi 会自动检测并通过 ACP 协议集成它们，目前功能相对简单，未来将开发 MCP 设置功能来增强集成
+- **内置 Aion CLI**: AionUi 默认带的引擎，无需安装即可使用。支持完整功能（图像生成、MCP 工具、定时任务、助手与 Skills）。
+- **多 Agent 模式**: 当本机已安装其他 CLI Agent（Claude Code、Codex、Qwen Code、Gemini CLI、Cursor Agent、Snow CLI、Kiro、Hermes Agent 等），AionUi 会自动检测，你可以把它们作为会话或助手的后端来用。
 
 ### Q: 我应该选择哪个代理？
 
 **A:** 选择建议：
-- **日常使用**: 推荐内置 Agent 模式，功能最完整，开箱即用 - 无需配置
-- **专业需求**: 如果您已安装特定 CLI 工具（如 Claude Code、Qwen Code 等），可以使用多Agent模式集成它们
-- **未来规划**: MCP 功能将让多Agent模式享受更多统一功能
+- **日常使用**: 内置 Aion CLI 开箱即用，功能最全。
+- **已经在用其他 CLI**: 如果你已经配置好了 Claude Code、Codex、Qwen Code、Cursor 等，可以按助手或会话切换后端，原有的 CLI 鉴权直接复用。
+- **混搭使用**: 不同助手可以挂在不同后端上 —— 例如代码相关的助手用 Claude Code，通用助手用内置 Aion CLI。
 
 ### Q: 如何在不同的 AI 模型之间切换？
 
-**A:** 暂不支持模型切换，切换到各个 Agent 会自动使用它的默认模型：
-- 内置 Agent 模式：使用配置的默认模型
-- 多Agent模式：在欢迎页面选择不同的代理，每个代理使用其默认模型
+**A:** 三个地方都可以切换：
+- **会话内**：点击会话顶部的 Agent / 模型标签，可以即时切到任何已配置的模型。
+- **按助手**：在 **设置 → 助手** 里编辑助手，挑一个不同的后端 Agent + 模型。下次用这个助手开新会话时生效。
+- **按定时任务**：创建任务时可以选模型，详情页里也能随时改。
 
 ### Q: 为什么我看不到图像生成工具？
 

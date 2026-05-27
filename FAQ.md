@@ -59,8 +59,8 @@ This FAQ covers the most common questions and issues users encounter when using 
 ### Q: What is AionUi?
 
 **A:** AionUi is a **free, open-source, Cowork app with AI Agents** - a desktop application where AI agents work alongside you on your computer. AionUi ships with a complete AI agent engine built in, so it works the moment you install it. Key features include:
-- **Built-in Agent | Zero Setup** - Complete AI agent engine built in, no CLI tools to install
-- **Multi-Agent Collaboration** - If you already have CLI agents (Claude Code, Qwen Code, Codex, and 15+ more), AionUi auto-detects and integrates them
+- **Built-in Aion CLI | Zero Setup** - Complete AI agent engine bundled with AionUi, no CLI to install
+- **Multi-Agent Mode** - Auto-detects existing CLI agents on your machine (Claude Code, Codex, Qwen Code, Gemini CLI, Cursor Agent, Snow CLI, Kiro, Hermes Agent, and more) so you can use them as backends
 - **Automated Task Execution** - AI agents can independently execute tasks, run scripts, read/write files, and operate tools automatically
 - **Workflow Automation** - Complete workflow automation capabilities with file system operations and task completion
 - **Cross-Platform Support** - Available on macOS, Windows, and Linux
@@ -69,22 +69,22 @@ This FAQ covers the most common questions and issues users encounter when using 
 ### Q: What's the difference between Built-in Agent and Multi-Agent Mode?
 
 **A:** Main differences:
-- **Built-in Agent Mode**: AionUi's built-in core functionality, used by default after installation, supports image generation, tool scheduling and other complete features - no CLI tools to install
-- **Multi-Agent Mode**: If you already have external CLI tools installed, AionUi auto-detects and integrates them through ACP protocol, currently has relatively simple functionality, future MCP settings will enhance integration
+- **Built-in Aion CLI**: Ships with AionUi by default — no installation needed. Supports the full feature set (image generation, MCP tools, scheduled tasks, assistants/skills).
+- **Multi-Agent Mode**: When you have other CLI agents installed (Claude Code, Codex, Qwen Code, Gemini CLI, Cursor Agent, Snow CLI, Kiro, Hermes Agent, etc.), AionUi auto-detects them and lets you pick any of them as the backend for a conversation or assistant.
 
 ### Q: Which agent should I choose?
 
 **A:** Selection recommendations:
-- **Daily use**: Recommend Built-in Agent mode, most complete functionality, ready to use out of the box - no setup required
-- **Professional needs**: If you already have specific CLI tools installed (like Claude Code, Qwen Code, etc.), you can use Multi-Agent Mode to integrate them
-- **Future planning**: MCP functionality will allow Multi-Agent Mode to enjoy more unified features
+- **Daily use**: Built-in Aion CLI works out of the box and supports every AionUi feature.
+- **Already invested in another CLI**: If you've already configured Claude Code, Codex, Qwen Code, Cursor, etc., switch the backend per-assistant or per-conversation — your existing CLI authentication keeps working.
+- **Mix and match**: Different assistants can run on different backends. For example, keep code-heavy assistants on Claude Code while letting general assistants run on the built-in Aion CLI.
 
 ### Q: How do I switch between different AI models?
 
-**A:** Model switching is not currently supported. Switching to different agents will automatically use their default models:
-- Built-in Agent Mode: Uses configured default models
-- Multi-Agent Mode: Choose different agents on the welcome page, each agent uses its default model
-- **Note**: Model switching during current conversation is not currently supported
+**A:** Model switching is supported in two places:
+- **In a conversation** — click the agent/model chip in the conversation header to switch to any configured model on the fly.
+- **Per assistant** — open **Settings → Assistants**, edit the assistant, and pick a different backend Agent + model. The change applies the next time you open a conversation with that assistant.
+- **Per scheduled task** — pick a model when creating the task; edit it any time from the task detail page.
 
 ### Q: Why can't I see image generation tools?
 
