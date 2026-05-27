@@ -40,12 +40,14 @@ MCP 作为中间层，让 AI 助手能够：
 
 ### 支持的传输方式
 
-AionUi 目前支持以下 MCP 传输方式：
+AionUi 目前支持以下 MCP 传输类型：
 
-1. **stdio**：标准输入输出（最常用）
-2. **sse**：服务器发送事件
-3. **http**：HTTP 请求
-4. **streamable-http**：可流式 HTTP
+1. **`stdio`** —— 标准输入输出（最常用，用于本地 CLI 形态的 MCP 服务）
+2. **`sse`** —— Server-Sent Events（远程，需要 `url`）
+3. **`http`** —— 普通 HTTP（远程，需要 `url`）
+4. **`streamable_http`** —— 可流式 HTTP（远程，需要 `url`）
+
+> 💡 `stdio` 用 `command` + `args` + `env`；远程传输（`sse` / `http` / `streamable_http`）用 `url` + 可选 `headers`。
 
 ---
 
@@ -81,17 +83,36 @@ AionUi 目前支持以下 MCP 传输方式：
 
 #### 步骤 1：准备 JSON 配置
 
-MCP 服务的 JSON 配置格式如下：
+MCP 服务的 JSON 配置遵循[标准 `mcpServers` 协议](https://modelcontextprotocol.io/)。示例：
+
+**stdio（本地 CLI 服务）**
 
 ```json
 {
   "mcpServers": {
-    "服务名称": {
-      "description": "服务描述",
-      "command": "命令",
-      "args": ["参数1", "参数2"],
+    "filesystem": {
+      "description": "本地文件系统访问",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/me/Documents"],
       "env": {
-        "环境变量名": "环境变量值"
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}
+```
+
+**远程（sse / http / streamable_http）**
+
+```json
+{
+  "mcpServers": {
+    "my-remote-server": {
+      "description": "远程 MCP 服务",
+      "type": "streamable_http",
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN"
       }
     }
   }
@@ -125,8 +146,7 @@ MCP 服务的 JSON 配置格式如下：
    - 选择 "从 CLI 导入"
 
 2. **选择 CLI**
-   - 在下拉菜单中选择已配置 MCP 的 CLI 工具
-   - 支持的 Agent：内置 Agent（Gemini CLI）、Claude Code、Qwen Code 等
+   - 在下拉菜单中选择想从哪个 CLI Agent 导入 MCP 配置 —— 下拉列出所有 AionUi 已检测到的 Agent（内置 Aion CLI、Claude Code、Qwen Code、Codex、Gemini CLI、Cursor 等）
 
 #### 步骤 2：导入配置
 
@@ -162,11 +182,10 @@ MCP 服务的 JSON 配置格式如下：
 
 1. **切换开关**
    - 点击服务右侧的开关按钮
-   - 启用后会自动同步到所有 CLI 工具
+   - 启用后，AionUi 会把该服务同步到本机已检测到的所有 CLI Agent
 
 2. **查看同步状态**
-   - 启用成功后，服务名称旁会显示 CLI 图标
-   - 表示该服务已同步到对应的 CLI 工具
+   - 启用成功后，已成功同步的 CLI Agent 图标会显示在服务名称旁
 
 #### 测试连接
 

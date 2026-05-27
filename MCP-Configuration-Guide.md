@@ -40,12 +40,14 @@ MCP acts as a middleware layer, allowing AI assistants to:
 
 ### Supported Transport Methods
 
-AionUi currently supports the following MCP transport methods:
+AionUi currently supports the following MCP transport types:
 
-1. **stdio**: Standard input/output (most common)
-2. **sse**: Server-sent events
-3. **http**: HTTP requests
-4. **streamable-http**: Streamable HTTP
+1. **`stdio`** — Standard input/output (most common, used for locally-installed CLI MCP servers)
+2. **`sse`** — Server-Sent Events (remote, requires `url`)
+3. **`http`** — Plain HTTP (remote, requires `url`)
+4. **`streamable_http`** — Streamable HTTP (remote, requires `url`)
+
+> 💡 The `stdio` transport uses `command` + `args` + `env`. The remote transports (`sse` / `http` / `streamable_http`) use `url` + optional `headers` instead.
 
 ---
 
@@ -81,17 +83,36 @@ This is the most flexible configuration method, suitable for experienced users:
 
 #### Step 1: Prepare JSON Configuration
 
-The JSON configuration format for MCP services is as follows:
+The JSON configuration format for MCP services follows the [standard `mcpServers` schema](https://modelcontextprotocol.io/). Examples:
+
+**stdio (local CLI server)**
 
 ```json
 {
   "mcpServers": {
-    "service-name": {
-      "description": "Service description",
-      "command": "command",
-      "args": ["arg1", "arg2"],
+    "filesystem": {
+      "description": "Local filesystem access",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/me/Documents"],
       "env": {
-        "ENV_VAR_NAME": "env_var_value"
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}
+```
+
+**Remote (sse / http / streamable_http)**
+
+```json
+{
+  "mcpServers": {
+    "my-remote-server": {
+      "description": "Remote MCP server",
+      "type": "streamable_http",
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN"
       }
     }
   }
@@ -125,8 +146,7 @@ If you have already configured MCP in CLI tools, you can use the one-click impor
    - Select "Import from CLI"
 
 2. **Choose CLI**
-   - Select the CLI tool with configured MCP from the dropdown
-   - Supported agents: Built-in Agent, Claude Code, Qwen Code, etc.
+   - Select the CLI agent whose MCP config you want to import — the dropdown lists every agent AionUi has detected on your machine (Built-in Aion CLI, Claude Code, Qwen Code, Codex, Gemini CLI, Cursor, etc.)
 
 #### Step 2: Import Configuration
 
@@ -162,11 +182,10 @@ In the MCP management interface, each service displays:
 
 1. **Toggle Switch**
    - Click the switch button on the right side of the service
-   - After enabling, it will automatically sync to all CLI tools
+   - After enabling, AionUi syncs the server to every CLI agent it has detected on your machine
 
 2. **View Sync Status**
-   - After successful enabling, CLI icons will appear next to the service name
-   - Indicates the service has been synced to corresponding CLI tools
+   - After successful enabling, the icons of the CLI agents that received the sync appear next to the service name
 
 #### Test Connection
 
