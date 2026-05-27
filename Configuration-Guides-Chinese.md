@@ -17,7 +17,6 @@
 
 ### [大模型配置](LLM-Configuration-Chinese)
 **配置您的 AI 模型和平台**
-- Google 账号登录设置
 - 多平台 API Key 配置
 - 多 API Key 轮换
 - 模型能力配置
@@ -25,11 +24,10 @@
 
 ### [多Agent模式配置](ACP-Setup-Chinese)
 **连接外部 CLI 工具**
-- Claude Code 安装和配置
-- CodeX 安装和配置
-- Qwen Code 设置
-- iFlow CLI 集成
-- 多Agent模式管理
+- 内置 Aion CLI（无需安装）
+- Claude Code、Codex、Qwen Code、Gemini CLI
+- Cursor Agent、Snow CLI、Kiro、Hermes Agent
+- 自动检测与手动路径覆盖
 - 故障排除指南
 
 ### [图像生成配置](AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese)
@@ -70,7 +68,7 @@
 
 ### [AI 助手与技能生态](AI-Assistants-Ecosystem-Guide-Chinese)
 **助手和技能全面指南**
-- 11 个内置专业助手
+- 21+ 个内置专业助手
 - 内置技能概览
 - 自定义技能创建
 - 助手配置和使用
@@ -104,7 +102,7 @@
 
 ## 💡 专业提示
 
-1. **从简单开始**: 从 Google 登录 Gemini 开始 - 这是最简单的入门方式
+1. **从简单开始**: 在 [AI Studio](https://aistudio.google.com/) 申请一个免费的 Gemini API Key —— 这是最简单的入门方式
 2. **阅读前置条件**: 每个教程都列出了开始前需要准备的内容
 3. **查看故障排除**: 如果遇到问题，先查看常见问题
 4. **加入社区**: 在 GitHub 讨论中从其他用户那里获得帮助

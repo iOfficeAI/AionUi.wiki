@@ -17,7 +17,6 @@ Welcome to AionUi's comprehensive configuration and usage guides! This section p
 
 ### [LLM Configuration](LLM-Configuration)
 **Configure your AI models and platforms**
-- Google account login setup
 - API key configuration for multiple platforms
 - Multi-API key rotation
 - Model capability configuration
@@ -25,11 +24,10 @@ Welcome to AionUi's comprehensive configuration and usage guides! This section p
 
 ### [Multi-Agent Mode Setup](ACP-Setup)
 **Connect external CLI tools**
-- Claude Code installation and configuration
-- CodeX installation and configuration
-- Qwen Code setup
-- iFlow CLI integration
-- Multi-Agent mode management
+- Built-in Aion CLI (no install required)
+- Claude Code, Codex, Qwen Code, Gemini CLI
+- Cursor Agent, Snow CLI, Kiro, Hermes Agent
+- Auto-detection and manual path overrides
 - Troubleshooting guide
 
 ### [Image Generation Setup](AionUi-Image-Generation-Tool-Model-Configuration-Guide)
@@ -70,7 +68,7 @@ Welcome to AionUi's comprehensive configuration and usage guides! This section p
 
 ### [AI Assistants & Skills Ecosystem](AI-Assistants-Ecosystem-Guide)
 **Comprehensive guide to assistants and skills**
-- 11 built-in professional assistants
+- 21+ built-in professional assistants
 - Built-in skills overview
 - Custom skill creation
 - Assistant configuration and usage
@@ -104,7 +102,7 @@ Welcome to AionUi's comprehensive configuration and usage guides! This section p
 
 ## 💡 Pro Tips
 
-1. **Start Simple**: Begin with Google login for Gemini - it's the easiest way to get started
+1. **Start Simple**: Begin with a free Gemini API key from [AI Studio](https://aistudio.google.com/) — it's the easiest way to get started
 2. **Read the Prerequisites**: Each guide lists what you need before starting
 3. **Check Troubleshooting**: If something doesn't work, check the FAQ first
 4. **Join the Community**: Get help from other users in GitHub Discussions
