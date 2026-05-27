@@ -1,287 +1,147 @@
 # ⏰ AionUi Scheduled Tasks Guide
 
-This guide explains how to use AionUi's scheduled tasks feature to automate your work and achieve true 7×24 hours unattended operation.
+This guide explains how to use AionUi's **Scheduled Tasks** page to run AI tasks on a schedule — daily check-ins, weekly reports, periodic data pulls, recurring reminders.
 
 **[English](Scheduled-Tasks-Guide)** | [简体中文](Scheduled-Tasks-Guide-Chinese)
 
-## 🎯 What are Scheduled Tasks?
+---
 
-Scheduled tasks allow you to set up automatic operations that run at specified times. After configuration, the AI assistant will automatically execute according to your set schedule, truly achieving 7×24 hours unattended operation.
+## 🎯 What it does
 
-### Key Features
+A scheduled task fires a predefined prompt against a chosen Agent + assistant on a cron schedule. When it fires, AionUi can either:
 
-- **Natural Language Setup** - Tell AI what to do using natural language, just like chatting normally
-- **Flexible Scheduling** - Support cron expressions for complex schedules (daily, weekly, monthly, custom intervals)
-- **Easy Management** - Create, modify, enable/disable, delete, and view scheduled tasks anytime
-- **Conversation-Bound** - Each scheduled task is bound to a conversation, maintaining context and history
-- **Automatic Execution** - Tasks run automatically at scheduled times, sending messages to the conversation
+- **Open a new conversation** with the result, or
+- **Append the result into an existing conversation** so context keeps building.
+
+You manage tasks from the **Scheduled** page in the left sidebar — no chat command needed.
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Create a task
 
-### Step 1: Create a Conversation
+1. Click the **Scheduled** entry in the left sidebar (or press the keep-awake/list page entry)
+2. Click **Create Task**
+3. Fill in the form:
 
-1. Open AionUi application
-2. Create a new conversation or use an existing one
-3. Make sure the conversation has a working directory associated (optional but recommended)
+| Field | Description |
+|-------|-------------|
+| **Task name** | Display name shown in the list |
+| **Agent + model** | Which backend Agent and model to run (Built-in Aion CLI, Claude Code, Codex, …) |
+| **Assistant** | Which assistant persona to use |
+| **Workspace folder** | Optional working directory |
+| **Frequency** | Manual / Hourly / Daily / Weekdays / Weekly / Custom (cron) |
+| **Time** | When to run (for daily/weekly/weekdays) |
+| **Weekday** | For weekly tasks |
+| **Cron expression** | Direct cron when frequency = Custom |
+| **Execution mode** | `new_conversation` (start fresh each run) or `existing` (continue an existing conversation) |
+| **Prompt** | The message to send to the assistant when triggered |
 
-### Step 2: Request a Scheduled Task
+4. Click **Save**. The task appears in the list with a status tag and the next-run time.
 
-Simply tell the AI assistant what you want to schedule using natural language:
-
-**Example 1: Daily Reminder**
-```
-Please remind me every day at 9:00 AM to check my email
-```
-
-**Example 2: Weekly Report**
-```
-Create a task to generate a weekly summary every Monday at 8:00 AM
-```
-
-**Example 3: Regular Data Collection**
-```
-Set up a task to collect data every 30 minutes
-```
-
-### Step 3: Confirm the Task
-
-The AI will:
-1. Query existing tasks in the conversation
-2. If a task exists, ask if you want to replace it
-3. Create the scheduled task with the appropriate cron expression
-4. Confirm the task details
+> 💡 You can edit any task later by clicking it to open the detail page.
 
 ---
 
-## 📋 How It Works
+## ⏰ Cron expression reference
 
-### Task Creation Process
-
-When you request a scheduled task, the AI assistant follows this workflow:
-
-1. **Query Existing Tasks** - Checks if the conversation already has a scheduled task
-2. **Ask for Confirmation** - If a task exists, asks whether to replace it or keep it
-3. **Create Task** - Generates the cron expression and creates the task
-4. **Confirm Details** - Shows the task name, schedule, and message
-
-### Important Rules
-
-- **One Task Per Conversation** - Each conversation can only have ONE scheduled task
-- **Conversation Binding** - Tasks are bound to specific conversations, maintaining context
-- **Automatic Execution** - When triggered, the task sends a message to the bound conversation
-- **Context Preservation** - The conversation maintains its full history and context
-
----
-
-## ⏰ Cron Expression Guide
-
-### Basic Cron Format
-
-Cron expressions use the following format:
+AionUi uses **standard 5-field cron** (no seconds field):
 
 ```
-┌───────────── minute (0-59)
-│ ┌───────────── hour (0-23)
-│ │ ┌───────────── day of month (1-31)
-│ │ │ ┌───────────── month (1-12)
-│ │ │ │ ┌───────────── day of week (0-6, SUN-SAT)
+┌───────── minute (0–59)
+│ ┌─────── hour (0–23)
+│ │ ┌───── day of month (1–31)
+│ │ │ ┌─── month (1–12)
+│ │ │ │ ┌─ day of week (0–6 or SUN–SAT)
 │ │ │ │ │
 * * * * *
 ```
 
-### Common Examples
+### Common examples
 
 | Expression | Meaning |
 |------------|---------|
-| `0 9 * * *` | Every day at 9:00 AM |
-| `0 9 * * MON` | Every Monday at 9:00 AM |
-| `0 9 * * MON-FRI` | Weekdays at 9:00 AM |
+| `0 9 * * *` | Every day at 09:00 |
+| `0 9 * * MON` | Every Monday at 09:00 |
+| `0 9 * * MON-FRI` | Weekdays at 09:00 |
+| `0 * * * *` | Every hour on the hour |
 | `*/30 * * * *` | Every 30 minutes |
 | `0 */2 * * *` | Every 2 hours |
 | `0 0 1 * *` | 1st of every month at midnight |
-| `0 18 * * FRI` | Every Friday at 6:00 PM |
-| `0 9,18 * * *` | Every day at 9:00 AM and 6:00 PM |
+| `0 18 * * FRI` | Every Friday at 18:00 |
 
-### Special Characters
+### Special characters
 
-- `*` - Any value (matches all)
-- `,` - List separator (e.g., `1,3,5` for specific values)
-- `-` - Range (e.g., `MON-FRI` for weekdays)
-- `/` - Step (e.g., `*/15` for every 15 minutes)
+- `*` — any value
+- `,` — list (e.g., `1,3,5`)
+- `-` — range (e.g., `MON-FRI`)
+- `/` — step (e.g., `*/15`)
 
-### Natural Language Examples
-
-You don't need to know cron syntax! Just describe what you want:
-
-| What You Say | Cron Expression Generated |
-|--------------|--------------------------|
-| "Every day at 9 AM" | `0 9 * * *` |
-| "Every Monday at 9 AM" | `0 9 * * MON` |
-| "Weekdays at 9 AM" | `0 9 * * MON-FRI` |
-| "Every 30 minutes" | `*/30 * * * *` |
-| "Every 2 hours" | `0 */2 * * *` |
-| "First day of month at midnight" | `0 0 1 * *` |
-| "Every Friday at 6 PM" | `0 18 * * FRI` |
+For most schedules you don't need to write cron — pick a frequency preset and AionUi generates it for you.
 
 ---
 
-## 💡 Use Cases
+## 🔧 Managing tasks
 
-### 1. Scheduled Data Aggregation
+In the Scheduled list:
 
-**Scenario**: Collect and summarize data regularly
+- **Enable / Disable** — toggle the switch on the task card
+- **Edit** — click the task to open detail and change schedule, prompt, or model
+- **Delete** — from the detail page
+- **Run now** — manually trigger from the detail page
 
-**Example**:
-```
-Create a task to summarize today's sales data every day at 6:00 PM
-```
+### Keep your machine awake
 
-**Cron**: `0 18 * * *`
-
-### 2. Regular Report Generation
-
-**Scenario**: Generate reports on a schedule
-
-**Example**:
-```
-Generate a weekly progress report every Monday at 8:00 AM
-```
-
-**Cron**: `0 8 * * MON`
-
-### 3. Automatic File Organization
-
-**Scenario**: Organize files automatically
-
-**Example**:
-```
-Organize the download folder every day at midnight
-```
-
-**Cron**: `0 0 * * *`
-
-### 4. Scheduled Reminders
-
-**Scenario**: Get reminders for important tasks
-
-**Example**:
-```
-Remind me to review my tasks every weekday at 9:00 AM
-```
-
-**Cron**: `0 9 * * MON-FRI`
-
-### 5. Periodic Data Backup
-
-**Scenario**: Backup important data regularly
-
-**Example**:
-```
-Backup my project files every Sunday at 2:00 AM
-```
-
-**Cron**: `0 2 * * SUN`
+Scheduled tasks only fire while AionUi is running. The list page has a **Keep Awake** toggle that prevents your system from sleeping while AionUi is open — useful for overnight runs.
 
 ---
 
-## 🔧 Managing Scheduled Tasks
+## 💡 Use cases
 
-### View Current Task
+### Daily summary
 
-Simply ask the AI:
-```
-What scheduled tasks do I have?
-```
+- **Frequency**: Daily 18:00
+- **Mode**: `new_conversation`
+- **Prompt**: "Summarize today's commits across the repos in my workspace and post the highlights as a Markdown brief."
 
-or
+### Weekly report
 
-```
-Show me my scheduled tasks
-```
+- **Frequency**: Weekly, Monday 08:00
+- **Mode**: `existing` (continues last week's thread)
+- **Prompt**: "Draft this week's progress report following last week's structure, and flag anything blocked."
 
-### Modify a Task
+### Periodic reminder
 
-To modify an existing task:
+- **Frequency**: Weekdays 09:00
+- **Mode**: `new_conversation`
+- **Prompt**: "Remind me of the top 3 things on my plate today and ask one question that helps me prioritize."
 
-1. Ask the AI to delete the current task
-2. Create a new task with updated schedule
+### Recurring data pull
 
-**Example**:
-```
-I want to change my daily reminder from 9 AM to 10 AM
-```
-
-The AI will:
-1. Query the existing task
-2. Ask for confirmation to replace it
-3. Create a new task with the updated schedule
-
-### Enable/Disable Task
-
-Tasks can be enabled or disabled through the conversation interface. When disabled, the task won't execute but remains in the conversation.
-
-### Delete Task
-
-Ask the AI to delete the task:
-
-```
-Delete my scheduled task
-```
-
-or
-
-```
-Remove the scheduled reminder
-```
+- **Frequency**: Hourly
+- **Mode**: `existing`
+- **Prompt**: "Fetch the latest metrics from the dashboard MCP and append the deltas to this conversation."
 
 ---
 
-## ⚠️ Important Notes
+## ⚠️ Notes
 
-### Task Limitations
-
-- **One Task Per Conversation** - Each conversation can only have one scheduled task
-- **Conversation Required** - Tasks must be bound to a conversation
-- **Context Preservation** - Tasks execute within the conversation's context
-
-### Best Practices
-
-1. **Use Descriptive Names** - Give your tasks clear, descriptive names
-2. **Test First** - Test your task with a short interval before setting long schedules
-3. **Monitor Execution** - Check the conversation to see task execution results
-4. **Keep Context** - Maintain relevant context in the conversation for better task execution
-
-### Troubleshooting
-
-**Task Not Executing?**
-- Check if the task is enabled
-- Verify the cron expression is correct
-- Ensure AionUi is running
-- Check the conversation for error messages
-
-**Want to Change Schedule?**
-- Delete the existing task
-- Create a new task with the updated schedule
-
-**Task Executing Too Often?**
-- Review your cron expression
-- Make sure the interval is appropriate for your needs
+- **AionUi must be running** for tasks to fire. The Keep Awake toggle helps but isn't a service replacement.
+- **Multiple tasks per conversation** are allowed — but if you reuse one conversation for many tasks, the context can grow noisy. Prefer separate conversations per recurring job.
+- **Prompts have full assistant + tools access** — which means destructive prompts will run unsupervised. Test once in a manual conversation before scheduling.
 
 ---
 
-## 🔗 Related Resources
+## 🔗 Related
 
-- [🤖 Assistant Configuration Guide](Assistant-Configuration-Guide) - Learn about assistants and skills
-- [📁 File Management](file-management) - File organization use cases
-- [❓ FAQ](FAQ) - Common questions and troubleshooting
+- [🤖 Assistant Configuration Guide](Assistant-Configuration-Guide)
+- [🔌 MCP Configuration Guide](MCP-Configuration-Guide)
+- [❓ FAQ](FAQ)
 
 ---
 
-**Need Help?**
-- 🐛 [Report Issues](https://github.com/iOfficeAI/AionUi/issues)
-- 💬 [Community Discussions](https://github.com/iOfficeAI/AionUi/discussions)
-- 📖 [Complete Documentation](Home)
+**Need help?**
+- 🐛 [Report issues](https://github.com/iOfficeAI/AionUi/issues)
+- 💬 [Community discussions](https://github.com/iOfficeAI/AionUi/discussions)
+- 📖 [Full documentation](Home)
 
-*Automate your work and let AionUi handle repetitive tasks for you!* ⏰
+*Set it once, let it run.* ⏰
