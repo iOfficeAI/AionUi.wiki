@@ -93,7 +93,14 @@ AionUi --resetpass                  # 重置管理员密码(桌面内置)
 
 ### 跨网络访问
 
-如果要从完全不同的网络访问(家 → 办公室、移动数据等),推荐使用 **Tailscale**:
+> 💡 **最省事的方式:直接问你的 AionUi Agent。** 在会话里描述你的情况("我想从
+> 手机用流量访问家里的 AionUi"、"我有公网 IP 的 VPS,想绑域名暴露出去"、"我
+> 在 CGNAT 大内网下"等),Agent 可以挑一个合适的方案 —— Tailscale、ZeroTier、
+> Cloudflare Tunnel、FRP、ngrok、VPS 上的反向代理等等 —— 并带你完成(或直接
+> 替你执行)安装与配置。Tailscale 是个不错的默认选项,但不一定适合所有人。
+
+如果你想自己选,下面是手动用 Tailscale 的路径(对家 → 办公室、手机流量访问等
+场景是个友好的默认选项):
 
 1. 在主机和客户端设备上都安装 [Tailscale](https://tailscale.com)。
 2. 用同一个账号登录两边。

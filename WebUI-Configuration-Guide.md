@@ -101,8 +101,16 @@ flag listed in the quick command reference.
 
 ### Cross-network access
 
-For accessing from a totally different network (home → office, mobile data,
-etc.) we recommend **Tailscale**:
+> 💡 **Easiest path: just ask your AionUi Agent.** Open a conversation, describe
+> your situation ("I want to access AionUi at home from my phone on cellular",
+> "I have a public-IP VPS and want to expose it through a domain", "I'm behind
+> CGNAT", etc.), and the agent can pick a fitting solution — Tailscale, ZeroTier,
+> Cloudflare Tunnel, FRP, ngrok, a reverse proxy on your VPS, and so on — and
+> walk you through (or run) the install + configuration. Tailscale is a great
+> default but it's not always the right one.
+
+If you'd rather pick yourself, here's the manual Tailscale path (a friendly
+default for home → office or cellular access):
 
 1. Install [Tailscale](https://tailscale.com) on the host machine and on the
    device you'll connect from.

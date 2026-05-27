@@ -49,6 +49,17 @@ AionUi supports three remote connection methods. Choose based on your use case:
 > - Access from office to home, or mobile using cellular data → Choose **Remote Software (Tailscale)**
 > - Need 24/7 operation or public internet access → Choose **Server Deployment**
 
+> 🤖 **Or just ask your AionUi Agent.** Tailscale is the easiest path for most
+> people, but it isn't the only one — and it has trade-offs (account required,
+> derp routing, exit-node bandwidth, corporate networks blocking it, etc.).
+> Open a conversation in AionUi and describe your environment ("I'm on a home
+> network behind CGNAT", "I have a VPS with a public IP and a domain", "I want
+> a private link with no third-party account", "I need HTTPS"). The agent can
+> evaluate the options — Tailscale, ZeroTier, Cloudflare Tunnel, FRP, ngrok,
+> reverse-proxy on a VPS, OpenVPN/WireGuard, SSH tunnel — and help you set up
+> whichever one actually fits your situation. The walkthroughs below stay as
+> reference.
+
 > ⚠️ **Note**: WebUI currently supports single user (admin) only. Multiple people can access using the same admin account, but separate user accounts are not supported yet.
 
 ---
