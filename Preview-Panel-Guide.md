@@ -78,8 +78,7 @@ Supports **30+ programming languages** with syntax highlighting:
 #### **Markdown** (`.md`, `.markdown`)
 - Full Markdown rendering
 - Live preview
-- Split-screen editing
-- WYSIWYG editing support
+- Split-screen editing (source ↔ preview toggle)
 
 #### **HTML** (`.html`, `.htm`)
 - HTML rendering
@@ -136,16 +135,16 @@ Files are automatically opened in the preview panel when:
 - **Smart Tab Reuse** - Same file won't be opened multiple times
 - **Tab Overflow** - Automatically shows fade effect and scroll support
 - **Context Menu** - Right-click tabs for:
-  - Close current tab
+  - Close tabs to the left
+  - Close tabs to the right
   - Close other tabs
   - Close all tabs
 
 ### Keyboard Shortcuts
 
 - **`Cmd/Ctrl + S`** - Save current file
-- **`Cmd/Ctrl + W`** - Close current tab
-- **`Cmd/Ctrl + K, Cmd/Ctrl + W`** - Close all tabs
-- **`Cmd/Ctrl + Tab`** - Switch between tabs
+
+> Tab close/switch shortcuts are not yet implemented — use the right-click context menu instead.
 
 ---
 
@@ -169,11 +168,10 @@ Files are automatically opened in the preview panel when:
 ### Code Editor
 
 **Features**:
-- Monaco Editor integration
-- Syntax highlighting
-- Code completion
-- Error detection
+- CodeMirror 6 editor
+- Syntax highlighting (powered by `react-syntax-highlighter`, 100+ languages)
 - Multi-cursor editing
+- Line numbers and code folding
 
 **Usage**:
 1. Open a code file
@@ -218,10 +216,9 @@ View and restore historical versions:
 4. **Compare Versions** - Compare different versions
 
 **Accessing Version History**:
-- Right-click on file in preview
-- Select "View History"
-- Browse through versions
-- Restore desired version
+- Click the **History** button in the preview toolbar
+- Browse through saved snapshots
+- Restore any previous version
 
 ---
 
@@ -268,7 +265,7 @@ For Markdown and HTML files:
 ### File Operations
 
 - **Save** - `Cmd/Ctrl + S`
-- **Close** - `Cmd/Ctrl + W`
+- **Close** - Right-click tab menu
 - **Reopen** - Reopen recently closed files
 - **Reload** - Reload file from disk
 
