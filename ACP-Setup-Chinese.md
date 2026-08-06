@@ -6,30 +6,30 @@
 
 ## 🎯 多 Agent 模式概览
 
-多 Agent 模式是**可选**的。AionUi 已经内置了一个完整的内置 Agent（由 **Aion CLI / `aionrs`** 提供）—— 不安装任何 CLI 也能用。多 Agent 模式适合那些已经在使用外部 CLI Agent，希望在 AionUi 的 GUI 里和内置 Agent 一起统一驱动的用户。
+多 Agent 模式是**可选**的。AionUi 已内置由嵌入式 [aionrs](https://github.com/iOfficeAI/aionrs) Agent 引擎驱动的完整 Agent，无需另装其他 Agent CLI。多 Agent 模式适合已经在使用外部 CLI Agent，希望在 AionUi 的 GUI 中统一使用它们的用户。
 
 核心特性：
 
 - **自动检测** —— AionUi 启动时扫描你的 `PATH`，已安装的 Agent 会自动出现
 - **统一界面** —— 一个 Cowork 窗口管理所有 Agent，不用在多个终端间切换
-- **ACP 协议标准化** —— 所有外部 Agent 通过 [Agent Client Protocol](https://github.com/modelcontextprotocol/agent-client-protocol) 与 AionUi 通信
+- **ACP 协议标准化** —— 支持的外部 Agent 通过 [Agent Client Protocol](https://github.com/agentclientprotocol/agent-client-protocol) 或 AionUi 兼容适配器连接
 - **独立能力** —— 每个外部 Agent 保留自己的模型、认证、工具和行为
 - **自定义 Agent** —— 任何符合 ACP 协议的 CLI 都可以在 设置 → Agent 管理 → 自定义 Agent 中添加
 
 ### 支持的 Agent
 
-内置 Agent（Aion CLI / `aionrs`）始终可用，无需任何安装。下表中的 Agent 在其 CLI 位于 `PATH` 时会被自动检测到：
+内置 Agent 始终可用，无需另装外部 Agent。以下为代表性 Agent；其 CLI 位于 `PATH` 时会被自动检测：
 
 | Agent | CLI 命令 | 备注 |
 |-------|----------|------|
-| **内置 Agent（Aion CLI）** | 已内置 | ✅ 默认启用，无需安装 |
+| **内置 Agent（aionrs）** | 已内置 | ✅ 默认启用，无需另装外部 Agent |
 | **Claude Code** | `claude` | Anthropic |
 | **Codex** | `codex` | OpenAI |
 | **Qwen Code** | `qwen` | 阿里通义 |
 | **Gemini CLI** | `gemini` | Google |
 | **Cursor Agent** | `cursor-agent` | Cursor |
 | **Snow CLI** | `snow` | Snow |
-| **Kiro** | `kiro` | Kiro |
+| **Kiro** | `kiro-cli-chat` | Kiro |
 | **Hermes Agent** | `hermes` | Nous Research |
 | **Goose** | `goose` | Block |
 | **OpenCode** | `opencode` | OpenCode |
@@ -39,9 +39,13 @@
 | **Kimi CLI** | `kimi` | 月之暗面 |
 | **Factory Droid** | `droid` | Factory |
 | **GitHub Copilot CLI** | `copilot` | GitHub |
-| **Qoder CLI** | `qoder` | Qoder |
+| **Qoder CLI** | `qodercli` | Qoder |
 | **Mistral Vibe** | `vibe-acp` | Mistral |
 | **Nanobot** | `nanobot` | Nanobot |
+| **Pi** | `pi` | Pi coding agent |
+| **MiMo Code** | 托管安装 / 官方 CLI | 小米 MiMo |
+| **omp** | 托管安装 / 官方 CLI | Oh My Pi |
+| **Antigravity** | `agy` | Antigravity CLI |
 
 > 💡 新的 ACP 兼容 CLI 在持续接入中，每次 AionUi 发布都可能扩展支持范围 —— 以欢迎页实际显示的列表为准；也可以在 **设置 → Agent 管理 → 自定义 Agent** 自己添加。
 
@@ -50,8 +54,8 @@
 | 维度 | 内置 Agent 模式 | 多 Agent 模式 |
 |------|------------------|----------------|
 | **安装要求** | 无 —— 随 AionUi 一起安装 | 你自己安装外部 CLI，AionUi 自动检测 |
-| **架构** | AionUi 内置的 Aion CLI 引擎 + ACP | 外部 CLI 进程，通过 ACP 协议通信 |
-| **功能集成** | 完整集成：图像生成、MCP 工具、多 Key 轮换、定时任务等 | 仅 Agent 自身功能，AionUi 只提供对话/文件 UI |
+| **架构** | 嵌入式 aionrs Agent 引擎 | 外部 CLI 进程，通过 ACP 或兼容适配器连接 |
+| **功能集成** | 可结合已配置的模型、助手、Skills、MCP、图像工具和定时任务深度使用 | 因 Agent 而异；AionUi 提供统一 UI，只桥接该 Agent 支持的能力 |
 | **配置方式** | 一份 AionUi 配置全部覆盖 | 每个外部 CLI 自管认证与配置 |
 | **适用场景** | 日常使用，享受完整 AionUi 功能 | 已经深度使用某款 CLI 的高级用户 |
 
@@ -112,7 +116,7 @@ AionUi 不会帮你安装外部 CLI —— 想用哪个就照着**官方文档**
 ## ❓ 常见问题
 
 ### Q：用 AionUi 必须装外部 CLI 吗？
-**A**：不用。内置 Agent（Aion CLI / `aionrs`）已经在 AionUi 里，开箱即用。外部 CLI 只是锦上添花。
+**A**：不用。内置 Agent 由嵌入式 aionrs 引擎驱动并随 AionUi 提供，外部 CLI 是可选项。
 
 ### Q：什么时候选多 Agent 模式？
 **A**：当你已经付费/已登录某个特定的 CLI Agent（比如 Claude Code、Cursor），希望在 AionUi 的 GUI 里统一驱动它们时使用。其他场景下内置 Agent 才能享受最完整的集成体验。
@@ -131,7 +135,7 @@ AionUi 不会帮你安装外部 CLI —— 想用哪个就照着**官方文档**
 **A**：先看 CLI 自己的日志，并在 AionUi 之外（即终端里）确认它能正常运行。常见原因：网络限制、token 过期、版本太旧。
 
 ### Q：多 Agent 模式还能用 AionUi 哪些功能？
-**A**：AionUi 始终提供：会话历史、项目（工作目录）管理、权限审批、文件预览、Cowork 协调。图像生成、内置 MCP 工具等 AionUi 自有能力只属于内置 Agent，不会自动套用到外部 CLI 上。
+**A**：AionUi 提供统一的会话、项目、权限、预览与 Cowork 界面。模型、工具、MCP 传输、权限行为和无人值守模式因 Agent 而异，请以所选 Agent 实际显示的选项为准，不要假设所有 Agent 能力一致。
 
 ---
 
@@ -150,4 +154,4 @@ AionUi 不会帮你安装外部 CLI —— 想用哪个就照着**官方文档**
 - 💬 [社区讨论](https://github.com/iOfficeAI/AionUi/discussions)
 - 📖 [完整文档](Home-Chinese)
 
-*多 Agent 模式让你在一个 Cowork 窗口里驱动所有 CLI Agent。*
+*多 Agent 模式把受支持的 CLI Agent 汇集到一个 Cowork 窗口。*

@@ -19,19 +19,19 @@ AionUi 是一个**免费开源的 Cowork 应用，内置 AI Agent** —— 一�
 
 **🚀 内置 Agent —— 安装即用，零配置**
 - **无需安装 CLI 工具** —— Agent 引擎已内置
-- **无需复杂配置** —— 粘贴任何 API Key 即可开始
+- **无需复杂配置** —— 添加受支持的模型服务后即可开始
 - **完整的 Agent 能力** —— 文件读写、网络搜索、图像生成、MCP（Model Context Protocol）工具
-- **20+ 开箱即用的助手** —— Cowork、PPT Creator、Word Creator、Excel Creator、Morph PPT 3D、Pitch Deck Creator、Dashboard Creator、Academic Paper Writer、Financial Model Creator、UI/UX Pro Max、3D Game 等
+- **21 个开箱即用的助手** —— Cowork、PPT Creator、Word Creator、Excel Creator、Morph PPT 3D、Pitch Deck Creator、Dashboard Creator、Academic Paper、Financial Model Creator、UI/UX Pro Max、AionUi Butler 等
 
 **📄 OfficeCLI 集成 —— PPT、Word、Excel**
-- AionUi 内置的 [**OfficeCLI**](https://github.com/iOfficeAI/OfficeCli) 驱动办公助手
+- AionUi 内置的 [**OfficeCLI**](https://github.com/iOfficeAI/OfficeCLI) 驱动办公助手
 - **PPT** —— 可编辑的 Morph `.pptx`，幻灯片间平滑过渡
 - **Word** —— 生产可用的 `.docx`，适合论文、报告和可编辑文档
 - **Excel** —— `.xlsx` / `.xlsm` / `.csv`，支持公式与图表
 
 **🤝 多 Agent 模式 —— 已有 CLI Agent？接进来**
-- AionUi 自动检测已安装的 CLI Agent，通过 ACP（Agent Client Protocol）接入，与内置 Agent 一起协作
-- 已支持：**Claude Code、Codex、Qwen Code、Kiro、Hermes Agent、Snow CLI、Cursor Agent、OpenClaw、OpenCode、Factory Droid、GitHub Copilot、Qoder、Mistral Vibe、Nano Bot、CodeBuddy、iFlow CLI、Goose、Augment Code、Kimi CLI、Gemini CLI** 等
+- AionUi 自动检测已安装且受支持的 CLI Agent，通过 ACP（Agent Client Protocol）或兼容适配器接入，与内置 Agent 一起协作
+- 代表性支持包括：**Claude Code、Codex、Qwen Code、Gemini CLI、Goose、OpenClaw、Augment Code、CodeBuddy、Kimi CLI、OpenCode、Factory Droid、GitHub Copilot、Qoder、Mistral Vibe、Nanobot、Snow、Hermes、Cursor Agent、Pi、MiMo Code、omp、Antigravity** 等
 - **统一界面** —— 一个 Cowork 平台管理所有 AI Agent
 
 **🌐 WebUI 模式与远程访问**
@@ -42,7 +42,7 @@ AionUi 是一个**免费开源的 Cowork 应用，内置 AI Agent** —— 一�
 - 连接 **Telegram、Lark（飞书）、钉钉、微信、企业微信**，从聊天软件直接和 AionUi 助手对话
 
 **🎨 AI 图像生成与编辑**
-- 由 Gemini 2.5 Flash Image Preview（以及其他兼容模型）驱动的图像生成、编辑和识别
+- 通过已配置的兼容模型进行图像生成、编辑和识别；实际能力取决于所选服务商与模型
 
 **⏰ 定时任务（Cron）**
 - 定时重复执行任务，支持 24/7 无人值守自动化

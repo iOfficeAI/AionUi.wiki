@@ -19,19 +19,19 @@ AionUi is a **free, open-source Cowork app with AI Agents** — a desktop applic
 
 **🚀 Built-in Agent — Install & Go, Zero Configuration**
 - **No CLI tools to install** — the agent engine is built in
-- **No complex setup** — paste any API key and start
+- **No complex setup** — add a supported model provider and start
 - **Full agent capabilities** — file read/write, web search, image generation, MCP (Model Context Protocol) tools
-- **20+ ready-to-use assistants** — Cowork, PPT Creator, Word Creator, Excel Creator, Morph PPT 3D, Pitch Deck Creator, Dashboard Creator, Academic Paper Writer, Financial Model Creator, UI/UX Pro Max, 3D Game, and more
+- **21 ready-to-use assistants** — Cowork, PPT Creator, Word Creator, Excel Creator, Morph PPT 3D, Pitch Deck Creator, Dashboard Creator, Academic Paper, Financial Model Creator, UI/UX Pro Max, AionUi Butler, and more
 
 **📄 OfficeCLI Integration — PPT, Word, Excel**
-- AionUi's built-in [**OfficeCLI**](https://github.com/iOfficeAI/OfficeCli) drives the office assistants
+- AionUi's built-in [**OfficeCLI**](https://github.com/iOfficeAI/OfficeCLI) drives the office assistants
 - **PPT** — editable Morph `.pptx` with smooth slide-to-slide transitions
 - **Word** — production-ready `.docx` for papers, reports, and editable documents
 - **Excel** — `.xlsx` / `.xlsm` / `.csv` with formulas and charts
 
 **🤝 Multi-Agent Mode — Already Have CLI Agents? Bring Them In**
-- AionUi auto-detects installed CLI agents and lets you Cowork with all of them via ACP (Agent Client Protocol) — alongside the built-in agent
-- Supported: **Claude Code, Codex, Qwen Code, Kiro, Hermes Agent, Snow CLI, Cursor Agent, OpenClaw, OpenCode, Factory Droid, GitHub Copilot, Qoder, Mistral Vibe, Nano Bot, CodeBuddy, iFlow CLI, Goose, Augment Code, Kimi CLI, Gemini CLI** and more
+- AionUi auto-detects supported installed CLI agents and connects them through ACP (Agent Client Protocol) or a compatibility adapter — alongside the Built-in Agent
+- Supported examples: **Claude Code, Codex, Qwen Code, Gemini CLI, Goose, OpenClaw, Augment Code, CodeBuddy, Kimi CLI, OpenCode, Factory Droid, GitHub Copilot, Qoder, Mistral Vibe, Nanobot, Snow, Hermes, Cursor Agent, Pi, MiMo Code, omp, and Antigravity**
 - **Unified Interface** — one Cowork platform for all your AI agents
 
 **🌐 WebUI Mode & Remote Access**
@@ -42,7 +42,7 @@ AionUi is a **free, open-source Cowork app with AI Agents** — a desktop applic
 - Connect to **Telegram, Lark, DingTalk, WeChat, and WeCom** to chat with your AionUi assistants from messaging apps
 
 **🎨 AI Image Generation & Editing**
-- Image generation, editing, and recognition powered by Gemini 2.5 Flash Image Preview (and other compatible models)
+- Image generation, editing, and recognition through configured compatible models; availability depends on the selected provider and model
 
 **⏰ Scheduled Tasks (Cron)**
 - Schedule recurring tasks for 24/7 unattended automation

@@ -9,7 +9,7 @@ Real-world scenarios where AionUi shines. More are added as the community shares
 | [File Management](file-management) | Smart file organization, batch processing, duplicate cleanup | Daily file management |
 
 > 💡 More scenarios are in active development. Until they ship, the best places to see AionUi in action are:
-> - **[Built-in Assistants](AI-Assistants-Ecosystem-Guide)** — 21+ ready-to-use personas (PPT Creator, Excel Creator, Academic Paper Writer, …)
+> - **[Built-in Assistants](AI-Assistants-Ecosystem-Guide)** — 21 ready-to-use assistants (PPT Creator, Excel Creator, Academic Paper, AionUi Butler, …)
 > - **[Demo videos on aionui.com](https://aionui.com/)**
 > - **[Community discussions](https://github.com/iOfficeAI/AionUi/discussions)** — users share their workflows
 

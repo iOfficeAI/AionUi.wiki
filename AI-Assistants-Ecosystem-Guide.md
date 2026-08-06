@@ -1,6 +1,6 @@
 # 🛠️ AionUi AI Assistants & Skills Ecosystem
 
-This guide is an overview of AionUi's assistants and skills system. AionUi ships **21+ built-in professional assistants**, and you can extend any of them with **Skills** (Markdown packs that add new capabilities).
+This guide is an overview of AionUi's assistants and skills system. AionUi currently ships **21 built-in professional assistants**, and you can extend them with **Skills** (Markdown packs that add focused instructions and workflows).
 
 **[English](AI-Assistants-Ecosystem-Guide)** | [简体中文](AI-Assistants-Ecosystem-Guide-Chinese)
 
@@ -11,20 +11,20 @@ This guide is an overview of AionUi's assistants and skills system. AionUi ships
 ## 🎯 Concepts at a glance
 
 - **Assistant** — A focused AI persona built on top of a backend Agent. Has a name, avatar, description, Rules (Markdown system prompt), and a set of enabled Skills.
-- **Backend Agent** — The engine that actually runs (Built-in Aion CLI, Claude Code, Codex, Gemini, Qwen, Cursor, etc.). Same Rules/Skills can run on different backends.
+- **Backend Agent** — The engine that actually runs (the embedded aionrs Built-in Agent, Claude Code, Codex, Gemini, Qwen, Cursor, etc.). Backend support for Rules, Skills, tools, and permissions varies by agent.
 - **Skill** — A Markdown pack (`SKILL.md`) that gives the assistant extra capabilities (file format handlers, document generators, MCP tool packs, domain references). Built-in skills include `pptx`, `docx`, `xlsx`, `pdf`, `mermaid`, and more.
 
 Skills come from three sources:
 
 1. **Built-in** — shipped with AionUi
-2. **Custom** — your own Skills folders, scanned from a path you configure
+2. **Custom** — Skills you import or create from **Settings → Skills**
 3. **Extension** — provided by external Agent extensions
 
 ---
 
 ## 🤝 Built-in Assistants
 
-These are the presets that ship with AionUi today (the canonical list comes from `PRESET_ID_WHITELIST` in `migrateAssistants.ts`):
+These are the presets that ship with AionUi today. The canonical catalog is maintained in [AionCore](https://github.com/iOfficeAI/AionCore/blob/main/crates/aionui-app/assets/builtin-assistants/assistants.json):
 
 ### Office & Documents
 - **📊 PPT Creator** — Generate `.pptx` presentations
@@ -34,9 +34,8 @@ These are the presets that ship with AionUi today (the canonical list comes from
 - **📝 Word Creator** — Production-ready `.docx` documents
 - **📋 Word Form Creator** — Form-style Word documents
 - **📗 Excel Creator** — Spreadsheets with analysis, charts, auto-formatting
-- **🎓 Academic Paper Writer** — Structured academic papers
+- **🎓 Academic Paper** — Structured academic papers
 - **💰 Financial Model Creator** — Financial models and projections
-- **⭐ Star Office Helper** — Office productivity assistant
 
 ### Generic Coworker
 - **🤝 Cowork** — Autonomous task execution: file ops, document processing, workflow planning
@@ -53,6 +52,7 @@ These are the presets that ship with AionUi today (the canonical list comes from
 - **📣 Social Job Publisher** — Expand a hiring brief into a JD + images and publish to social platforms
 - **🦞 moltbook** — Zero-deployment social network for AI agents
 - **🔧 OpenClaw Setup** — Setup helper for OpenClaw integration
+- **🧭 AionUi Butler** — Product guidance, configuration help, and troubleshooting inside AionUi
 
 > 💡 The list grows over time. Open **Settings → Assistants** to see exactly what's available in your build.
 
@@ -72,7 +72,7 @@ These are the presets that ship with AionUi today (the canonical list comes from
 | `moltbook` | Agent-social-network helpers |
 | `openclaw-setup` | OpenClaw connection wizard |
 
-Plus more — open **Settings → Assistants → Skills** to see the full list.
+Plus more — open **Settings → Skills** to see the catalog available in your build.
 
 ---
 
@@ -84,10 +84,10 @@ Plus more — open **Settings → Assistants → Skills** to see the full list.
 
 ### Configure (optional)
 Open **Settings → Assistants** to:
-- Switch the **backend Agent** (Built-in Aion CLI, Claude Code, Codex, Gemini, Qwen, Cursor, OpenCode, Snow CLI, …)
+- Switch the **backend Agent** (Built-in Agent, Claude Code, Codex, Gemini, Qwen, Cursor, OpenCode, Snow, …)
 - Edit **Rules** (Markdown system prompt)
 - Toggle **Skills** on or off
-- Add **Custom Skill** folders from your machine
+- Attach Skills already available in the Skills catalog
 
 ### Built-in vs custom
 - **Built-in assistants**: name + avatar locked, but you can change description, Rules, Skills, and backend. Cannot be deleted (only disabled).
@@ -111,18 +111,18 @@ Long-form usage instructions go here. Markdown only — no code execution unless
 the Skill explicitly invokes a tool.
 ```
 
-To register your folder:
+To add and use one:
 
-1. **Settings → Assistants** → open an assistant
-2. **Skills → Add Skills**
-3. Pick a detected common path (`~/.claude/skills`, `~/skills`) or paste an absolute path
-4. AionUi scans for `SKILL.md` files and lists them as toggleable Skills
+1. Open **Settings → Skills**
+2. Import an existing Skill folder or create a new Skill
+3. Open **Settings → Assistants** and select the target assistant
+4. Attach the Skill, then save the assistant
 
 ---
 
 ## 💡 Best practices
 
-- **Pick the right backend** — Claude Code is great for code; Built-in Aion CLI is great as a default; Codex/Cursor have their own strengths.
+- **Pick the right backend** — the Built-in Agent is the most integrated starting point; external agents have their own strengths and capability boundaries.
 - **Keep Rules tight** — short imperative prompts, headings + lists, concrete examples.
 - **Don't over-enable Skills** — only turn on what the task actually needs.
 - **Custom Skills should be focused** — one folder, one purpose.

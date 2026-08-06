@@ -59,8 +59,8 @@
 ### Q: AionUi 是什么？
 
 **A:** AionUi 是一个**免费开源的 Cowork 应用，内置 AI Agent** - 一个让 AI Agent 在您电脑上与您协同工作的桌面应用。AionUi 内置完整的 AI Agent 引擎，安装即可使用。主要特性包括：
-- **内置 Aion CLI | 零配置** - 完整的 AI Agent 引擎随 AionUi 一同发布，无需另外安装
-- **多 Agent 模式** - 自动检测本机已安装的 CLI Agent（Claude Code、Codex、Qwen Code、Gemini CLI、Cursor Agent、Snow CLI、Kiro、Hermes Agent 等），可作为后端使用
+- **内置 Agent | 零配置** - 完整的 AI Agent 引擎随 AionUi 一同发布，无需另外安装
+- **多 Agent 模式** - 自动检测本机已安装且受支持的 CLI Agent（Claude Code、Codex、Qwen Code、Gemini CLI、Cursor Agent、Hermes、Pi 等），并作为后端使用
 - **自动化任务执行** - AI Agent 可独立执行任务、运行脚本、读写文件、操作工具，自动完成任务
 - **工作流自动化** - 完整的工作流自动化能力，支持文件系统操作和任务自动完成
 - **跨平台支持** - 支持 macOS、Windows 和 Linux
@@ -69,15 +69,15 @@
 ### Q: 内置 Agent 和多Agent模式有什么区别？
 
 **A:** 主要区别：
-- **内置 Aion CLI**: AionUi 默认带的引擎，无需安装即可使用。支持完整功能（图像生成、MCP 工具、定时任务、助手与 Skills）。
-- **多 Agent 模式**: 当本机已安装其他 CLI Agent（Claude Code、Codex、Qwen Code、Gemini CLI、Cursor Agent、Snow CLI、Kiro、Hermes Agent 等），AionUi 会自动检测，你可以把它们作为会话或助手的后端来用。
+- **内置 Agent**：由嵌入式 [aionrs](https://github.com/iOfficeAI/aionrs) 引擎驱动，随 AionUi 提供，无需另装外部 CLI；可结合已配置的模型、助手、Skills、MCP、图像工具和定时任务使用。
+- **多 Agent 模式**：本机安装了受支持的 CLI Agent 后，AionUi 可以自动检测，并将其作为会话或助手的后端。可用模型、工具、权限、MCP 集成和无人值守模式仍取决于所选 Agent。
 
 ### Q: 我应该选择哪个代理？
 
 **A:** 选择建议：
-- **日常使用**: 内置 Aion CLI 开箱即用，功能最全。
+- **日常使用**：内置 Agent 无需另装外部 CLI，是集成度最高的起点。
 - **已经在用其他 CLI**: 如果你已经配置好了 Claude Code、Codex、Qwen Code、Cursor 等，可以按助手或会话切换后端，原有的 CLI 鉴权直接复用。
-- **混搭使用**: 不同助手可以挂在不同后端上 —— 例如代码相关的助手用 Claude Code，通用助手用内置 Aion CLI。
+- **混搭使用**: 不同助手可以挂在不同后端上 —— 例如代码相关的助手用 Claude Code，通用助手用内置 Agent。
 
 ### Q: 如何在不同的 AI 模型之间切换？
 
@@ -99,7 +99,7 @@
 
 ### Q: 哪些图像生成模型推荐使用？
 
-**A:** 推荐使用 Gemini 2.5 Flash Image Preview，它提供高质量的图像生成。具体费用请查看 Google AI Studio 的最新定价政策。
+**A:** 请选择 AionUi 当前标记为支持图像生成的模型。模型名称、可用性和价格变化较快，请以所选服务商的最新文档为准。
 
 ### Q: 如何配置图像生成？
 

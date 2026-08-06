@@ -24,9 +24,9 @@
 
 ### [多Agent模式配置](ACP-Setup-Chinese)
 **连接外部 CLI 工具**
-- 内置 Aion CLI（无需安装）
+- 由嵌入式 aionrs 引擎驱动的内置 Agent（无需安装）
 - Claude Code、Codex、Qwen Code、Gemini CLI
-- Cursor Agent、Snow CLI、Kiro、Hermes Agent
+- Cursor Agent、Snow、Hermes、Pi、MiMo Code、omp、Antigravity 等
 - 自动检测与手动路径覆盖
 - 故障排除指南
 
@@ -68,7 +68,7 @@
 
 ### [AI 助手与技能生态](AI-Assistants-Ecosystem-Guide-Chinese)
 **助手和技能全面指南**
-- 21+ 个内置专业助手
+- 21 个内置专业助手
 - 内置技能概览
 - 自定义技能创建
 - 助手配置和使用

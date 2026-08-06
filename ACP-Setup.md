@@ -6,30 +6,30 @@ This tutorial explains how Multi-Agent Mode works in AionUi and how to bring ext
 
 ## 🎯 Multi-Agent Mode Overview
 
-Multi-Agent Mode is **optional**. AionUi already ships with a complete Built-in Agent (powered by **Aion CLI / `aionrs`**) — you can use AionUi without installing anything else. Multi-Agent Mode is for users who already use external CLI agents and want to drive them from AionUi's GUI alongside the built-in one.
+Multi-Agent Mode is **optional**. AionUi already ships with a complete Built-in Agent powered by the embedded [aionrs](https://github.com/iOfficeAI/aionrs) agent engine — you can use AionUi without installing another agent CLI. Multi-Agent Mode is for users who already use external CLI agents and want to drive them from AionUi's GUI alongside the built-in one.
 
 Key characteristics:
 
 - **Auto-detection** — AionUi scans your `PATH` on startup and lights up agents that are already installed
 - **Unified interface** — one Cowork window for all agents, instead of jumping between terminals
-- **ACP standardization** — every external agent talks to AionUi over the [Agent Client Protocol](https://github.com/modelcontextprotocol/agent-client-protocol)
+- **ACP standardization** — supported external agents connect through [Agent Client Protocol](https://github.com/agentclientprotocol/agent-client-protocol) or an AionUi compatibility adapter
 - **Independent capabilities** — each external agent keeps its own model, auth, tools, and behaviors
 - **Custom agents** — any ACP-compliant CLI can be added through Settings → Agent Management → Custom Agents
 
 ### Supported Agents
 
-The Built-in Agent (Aion CLI / `aionrs`) is always available with zero setup. The agents below are auto-detected if their CLI is on your `PATH`:
+The Built-in Agent is always available with zero external-agent setup. Representative agents below are detected when their CLI is available on your `PATH`:
 
 | Agent | CLI Command | Notes |
 |-------|-------------|-------|
-| **Built-in Agent (Aion CLI)** | bundled | ✅ Default, no install required |
+| **Built-in Agent (aionrs)** | bundled | ✅ Default, no external agent install required |
 | **Claude Code** | `claude` | Anthropic |
 | **Codex** | `codex` | OpenAI |
 | **Qwen Code** | `qwen` | Alibaba Qwen |
 | **Gemini CLI** | `gemini` | Google |
 | **Cursor Agent** | `cursor-agent` | Cursor |
 | **Snow CLI** | `snow` | Snow |
-| **Kiro** | `kiro` | Kiro |
+| **Kiro** | `kiro-cli-chat` | Kiro |
 | **Hermes Agent** | `hermes` | Nous Research |
 | **Goose** | `goose` | Block |
 | **OpenCode** | `opencode` | OpenCode |
@@ -39,9 +39,13 @@ The Built-in Agent (Aion CLI / `aionrs`) is always available with zero setup. Th
 | **Kimi CLI** | `kimi` | Moonshot |
 | **Factory Droid** | `droid` | Factory |
 | **GitHub Copilot CLI** | `copilot` | GitHub |
-| **Qoder CLI** | `qoder` | Qoder |
+| **Qoder CLI** | `qodercli` | Qoder |
 | **Mistral Vibe** | `vibe-acp` | Mistral |
 | **Nanobot** | `nanobot` | Nanobot |
+| **Pi** | `pi` | Pi coding agent |
+| **MiMo Code** | managed / vendor CLI | Xiaomi MiMo |
+| **omp** | managed / vendor CLI | Oh My Pi |
+| **Antigravity** | `agy` | Antigravity CLI |
 
 > 💡 New ACP-compatible CLIs are added regularly. The exact set may grow with each AionUi release — check the welcome screen for the up-to-date list, or define your own under **Settings → Agent Management → Custom Agents**.
 
@@ -50,8 +54,8 @@ The Built-in Agent (Aion CLI / `aionrs`) is always available with zero setup. Th
 | Aspect | Built-in Agent Mode | Multi-Agent Mode |
 |--------|---------------------|------------------|
 | **Install requirements** | None — bundled with AionUi | You install the external CLI yourself; AionUi auto-detects it |
-| **Architecture** | AionUi's Aion CLI engine + ACP | External CLI processes spoken to over ACP |
-| **Feature integration** | Full integration: image generation, MCP tools, multi-key rotation, scheduled tasks, etc. | Agent's native features only — AionUi provides the chat/file UI |
+| **Architecture** | Embedded aionrs agent engine | External CLI processes connected through ACP or a compatibility adapter |
+| **Feature integration** | Deep AionUi integration with configured models, assistants, Skills, MCP, image tools, and scheduled tasks | Varies by agent; AionUi provides the common UI and bridges only the capabilities that agent supports |
 | **Configuration** | One AionUi config covers everything | Each external CLI handles its own auth & config |
 | **Best for** | Daily use, full AionUi feature surface | Power users who already live in a specific CLI |
 
@@ -112,7 +116,7 @@ If your CLI supports ACP but isn't auto-detected:
 ## ❓ FAQ
 
 ### Q: Do I need any external CLI to use AionUi?
-**A:** No. The Built-in Agent (Aion CLI / `aionrs`) ships inside AionUi and works out of the box. External CLIs are purely additive.
+**A:** No. The Built-in Agent is powered by the embedded aionrs engine and ships inside AionUi. External CLIs are optional.
 
 ### Q: When should I pick Multi-Agent Mode?
 **A:** Choose it when you already pay for / log into a specific CLI agent (e.g. Claude Code or Cursor), and want to drive it from AionUi's GUI alongside other agents. For everything else, the Built-in Agent gives you the most integrated experience.
@@ -131,7 +135,7 @@ If your CLI supports ACP but isn't auto-detected:
 **A:** Check the CLI's own logs and confirm authentication succeeded outside AionUi (run the agent in a terminal first). Network restrictions, expired tokens, and outdated versions are the usual culprits.
 
 ### Q: What features still apply in Multi-Agent Mode?
-**A:** AionUi provides: conversation history, project (working directory) management, permission gating, file preview, and Cowork orchestration. AionUi-specific features like image generation and built-in MCP tooling are part of the Built-in Agent, not external CLIs.
+**A:** AionUi provides a common conversation, project, permission, preview, and Cowork interface. Models, tools, MCP transport, permission behavior, and unattended modes vary by agent, so use the controls shown for the selected agent rather than assuming feature parity.
 
 ---
 
@@ -150,4 +154,4 @@ If your CLI supports ACP but isn't auto-detected:
 - 💬 [Community Discussions](https://github.com/iOfficeAI/AionUi/discussions)
 - 📖 [Complete Documentation](Home)
 
-*Multi-Agent Mode lets you drive every CLI agent you own from one Cowork window.*
+*Multi-Agent Mode brings supported CLI agents into one Cowork window.*

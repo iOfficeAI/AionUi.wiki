@@ -1,6 +1,6 @@
 # 🤖 AionUi Assistant Configuration Guide
 
-This guide explains how Assistants work in AionUi — how to use the 20+ built-in assistants, how to customize them with Rules and Skills, and how to create your own.
+This guide explains how Assistants work in AionUi — how to use the 21 built-in assistants, customize them with Rules and Skills, and create your own.
 
 **[English](Assistant-Configuration-Guide)** | [简体中文](Assistant-Configuration-Guide-Chinese)
 
@@ -8,12 +8,12 @@ This guide explains how Assistants work in AionUi — how to use the 20+ built-i
 
 An Assistant is **a focused AI persona built on top of an agent backend**. It bundles together:
 
-- A **backend agent** that runs the work (Built-in Aion CLI, Claude Code, Codex, Gemini, Qwen, Cursor, etc.)
+- A **backend agent** that runs the work (Built-in Agent powered by aionrs, Claude Code, Codex, Gemini, Qwen, Cursor, etc.)
 - A **prompt (Rules)** in Markdown that tells the agent how to behave
 - A set of **Skills** that give the agent extra capabilities (PPT, Word, Excel, charts, MCP tools, etc.)
 - Display metadata: name, avatar (emoji or built-in icon), description
 
-AionUi ships with **21+ built-in assistants** — the headline ones include `Cowork`, `PPT Creator`, `Word Creator`, `Excel Creator`, `Morph PPT 3D`, `Pitch Deck Creator`, `Dashboard Creator`, `Academic Paper Writer`, `Financial Model Creator`, `UI/UX Pro Max`, `3D Game`, `OpenClaw Setup`, `Beautiful Mermaid`, `Moltbook`, `Story Roleplay`, and more.
+AionUi currently ships with **21 built-in assistants** — including `Cowork`, `PPT Creator`, `Word Creator`, `Excel Creator`, `Morph PPT 3D`, `Pitch Deck Creator`, `Dashboard Creator`, `Academic Paper`, `Financial Model Creator`, `UI/UX Pro Max`, `3D Game`, `OpenClaw Setup`, `Beautiful Mermaid`, `moltbook`, `Story Roleplay`, and `AionUi Butler`.
 
 ### Key properties
 
@@ -39,11 +39,11 @@ AionUi ships with **21+ built-in assistants** — the headline ones include `Cow
 | **Name** | ✅ | Display name shown in the assistant list |
 | **Avatar** | — | Pick an emoji (default 🤖) |
 | **Description** | — | One-liner describing what the assistant does |
-| **Backend Agent** | ✅ | Pick from auto-detected agents — Built-in Aion CLI, Claude Code, Codex, Gemini, Qwen, Cursor, OpenCode, Snow CLI, etc. |
+| **Backend Agent** | ✅ | Pick from available agents — Built-in Agent, Claude Code, Codex, Gemini, Qwen, Cursor, OpenCode, Snow, etc. |
 
 ![Assistant basic info — name, avatar, description, backend agent selection](assets/Images/assistant-basic-info.png)
 
-> 💡 The list of available backends matches what's detected on your machine ([Multi-Agent Mode](ACP-Setup)). The Built-in Aion CLI is always available with no install required.
+> 💡 The list of available backends matches what's detected on your machine ([Multi-Agent Mode](ACP-Setup)). The Built-in Agent is included and requires no external agent installation. Rules, Skills, tools, and permission behavior can vary by backend.
 
 ---
 
@@ -112,19 +112,10 @@ Skills extend an assistant with packaged capabilities — file format processors
 
 ### Add a custom Skill
 
-**Option A — Quick scan**
-
-1. Click **Add Skills**
-2. Pick a common path that AionUi auto-detects (e.g., `~/.claude/skills`, `~/skills`)
-3. Confirm
-
-![Add Skills dialog — common paths](assets/Images/assistant-add-skills.png)
-
-**Option B — Manual path**
-
-1. Click **Add Skills**
-2. Paste an absolute path, or multiple paths separated by commas: `/path/to/skills, /another/path`
-3. Confirm — AionUi scans the folder for `SKILL.md` files
+1. Open **Settings → Skills**
+2. Import an existing Skill folder or create a new Skill
+3. Return to **Settings → Assistants** and open the target assistant
+4. Attach the Skill in the **Skills** section, then save
 
 ### Manage Skills
 
@@ -170,7 +161,7 @@ Skills extend an assistant with packaged capabilities — file format processors
 
 ### File Management Assistant
 
-**Backend**: Built-in Aion CLI
+**Backend**: Built-in Agent
 
 **Rules**:
 ```markdown
@@ -189,7 +180,7 @@ Skills extend an assistant with packaged capabilities — file format processors
 
 ### Code Review Assistant
 
-**Backend**: Claude Code or Built-in Aion CLI
+**Backend**: Claude Code or Built-in Agent
 
 **Rules**:
 ```markdown
@@ -217,7 +208,7 @@ Skills extend an assistant with packaged capabilities — file format processors
 **A:** Yes — enable as many as you need.
 
 ### Q: What format does a custom Skill use?
-**A:** A folder containing `SKILL.md` (Markdown with YAML frontmatter for `name`, `description`). AionUi scans the folder you point it at.
+**A:** A folder containing `SKILL.md` (Markdown with YAML frontmatter for `name` and `description`). Import it from **Settings → Skills**, then attach it to an assistant.
 
 ### Q: Can I tell which Skills are enabled?
 **A:** Yes — checked = enabled, unchecked = disabled. The state is per assistant.

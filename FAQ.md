@@ -59,8 +59,8 @@ This FAQ covers the most common questions and issues users encounter when using 
 ### Q: What is AionUi?
 
 **A:** AionUi is a **free, open-source, Cowork app with AI Agents** - a desktop application where AI agents work alongside you on your computer. AionUi ships with a complete AI agent engine built in, so it works the moment you install it. Key features include:
-- **Built-in Aion CLI | Zero Setup** - Complete AI agent engine bundled with AionUi, no CLI to install
-- **Multi-Agent Mode** - Auto-detects existing CLI agents on your machine (Claude Code, Codex, Qwen Code, Gemini CLI, Cursor Agent, Snow CLI, Kiro, Hermes Agent, and more) so you can use them as backends
+- **Built-in Agent | Zero Setup** - Complete AI agent engine bundled with AionUi, no CLI to install
+- **Multi-Agent Mode** - Auto-detects supported CLI agents on your machine (Claude Code, Codex, Qwen Code, Gemini CLI, Cursor Agent, Hermes, Pi, and more) so you can use them as backends
 - **Automated Task Execution** - AI agents can independently execute tasks, run scripts, read/write files, and operate tools automatically
 - **Workflow Automation** - Complete workflow automation capabilities with file system operations and task completion
 - **Cross-Platform Support** - Available on macOS, Windows, and Linux
@@ -69,15 +69,15 @@ This FAQ covers the most common questions and issues users encounter when using 
 ### Q: What's the difference between Built-in Agent and Multi-Agent Mode?
 
 **A:** Main differences:
-- **Built-in Aion CLI**: Ships with AionUi by default — no installation needed. Supports the full feature set (image generation, MCP tools, scheduled tasks, assistants/skills).
-- **Multi-Agent Mode**: When you have other CLI agents installed (Claude Code, Codex, Qwen Code, Gemini CLI, Cursor Agent, Snow CLI, Kiro, Hermes Agent, etc.), AionUi auto-detects them and lets you pick any of them as the backend for a conversation or assistant.
+- **Built-in Agent**: Powered by the embedded [aionrs](https://github.com/iOfficeAI/aionrs) engine and included with AionUi — no external CLI installation needed. AionUi can pair it with configured models, assistants, Skills, MCP tools, image tools, and scheduled tasks.
+- **Multi-Agent Mode**: When a supported CLI agent is installed, AionUi can detect it and offer it as a backend for conversations or assistants. Available models, tools, permissions, MCP integration, and unattended modes still depend on that agent.
 
 ### Q: Which agent should I choose?
 
 **A:** Selection recommendations:
-- **Daily use**: Built-in Aion CLI works out of the box and supports every AionUi feature.
+- **Daily use**: The Built-in Agent is the most integrated starting point and works without installing an external CLI.
 - **Already invested in another CLI**: If you've already configured Claude Code, Codex, Qwen Code, Cursor, etc., switch the backend per-assistant or per-conversation — your existing CLI authentication keeps working.
-- **Mix and match**: Different assistants can run on different backends. For example, keep code-heavy assistants on Claude Code while letting general assistants run on the built-in Aion CLI.
+- **Mix and match**: Different assistants can run on different backends. For example, keep code-heavy assistants on Claude Code while letting general assistants run on the Built-in Agent.
 
 ### Q: How do I switch between different AI models?
 
@@ -99,7 +99,7 @@ This FAQ covers the most common questions and issues users encounter when using 
 
 ### Q: Which image generation models are recommended?
 
-**A:** We recommend Gemini 2.5 Flash Image Preview for high-quality image generation. Check Google AI Studio for current pricing policies.
+**A:** Choose a model that currently advertises image-generation support in AionUi. Model names, availability, and pricing change frequently, so check the selected provider’s latest documentation.
 
 ### Q: How do I configure image generation?
 

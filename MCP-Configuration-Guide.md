@@ -146,7 +146,7 @@ If you have already configured MCP in CLI tools, you can use the one-click impor
    - Select "Import from CLI"
 
 2. **Choose CLI**
-   - Select the CLI agent whose MCP config you want to import — the dropdown lists every agent AionUi has detected on your machine (Built-in Aion CLI, Claude Code, Qwen Code, Codex, Gemini CLI, Cursor, etc.)
+   - Select a detected CLI agent that exposes a compatible MCP configuration source (for example Claude Code, Qwen Code, Codex, Gemini CLI, or Cursor)
 
 #### Step 2: Import Configuration
 
@@ -182,10 +182,10 @@ In the MCP management interface, each service displays:
 
 1. **Toggle Switch**
    - Click the switch button on the right side of the service
-   - After enabling, AionUi syncs the server to every CLI agent it has detected on your machine
+   - After enabling, AionUi makes the server available through compatible transports supported by the selected agent
 
 2. **View Sync Status**
-   - After successful enabling, the icons of the CLI agents that received the sync appear next to the service name
+   - The interface shows which compatible agent configurations received the server
 
 #### Test Connection
 
@@ -214,8 +214,8 @@ In the MCP management interface, each service displays:
    - Click "Confirm" in the confirmation dialog
 
 2. **Clean Sync**
-   - After deletion, it will automatically remove from all CLI tools
-   - Ensures configuration consistency
+   - AionUi removes the server from central management and cleans up compatible synchronized configurations
+   - Agents that manage MCP independently may still require cleanup in their own configuration
 
 ---
 

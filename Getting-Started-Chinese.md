@@ -41,7 +41,7 @@ brew install aionui
 
 ![欢迎界面 - 主界面与 Agent 选择](assets/Images/hello%20screen.png)
 
-默认使用的是 AionUi 的**内置 Agent**，开箱即用。如果你已经安装了 CLI Agent（Claude Code、Codex、Qwen Code 等），AionUi 会自动识别并把它们一起接入，让你在统一界面中和多个 Agent 协作。详见 [多 Agent 模式配置](ACP-Setup-Chinese)。
+默认使用 AionUi 的**内置 Agent**，配置模型后即可使用。如果你已经安装了受支持的 CLI Agent（Claude Code、Codex、Qwen Code 等），AionUi 会自动识别，并将它们汇集到统一的 Cowork 界面。详见[多 Agent 模式配置](ACP-Setup-Chinese)。
 
 ---
 

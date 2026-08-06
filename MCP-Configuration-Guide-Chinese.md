@@ -146,7 +146,7 @@ MCP 服务的 JSON 配置遵循[标准 `mcpServers` 协议](https://modelcontext
    - 选择 "从 CLI 导入"
 
 2. **选择 CLI**
-   - 在下拉菜单中选择想从哪个 CLI Agent 导入 MCP 配置 —— 下拉列出所有 AionUi 已检测到的 Agent（内置 Aion CLI、Claude Code、Qwen Code、Codex、Gemini CLI、Cursor 等）
+   - 选择一个已检测到、且提供兼容 MCP 配置来源的 CLI Agent（例如 Claude Code、Qwen Code、Codex、Gemini CLI、Cursor）
 
 #### 步骤 2：导入配置
 
@@ -182,10 +182,10 @@ MCP 服务的 JSON 配置遵循[标准 `mcpServers` 协议](https://modelcontext
 
 1. **切换开关**
    - 点击服务右侧的开关按钮
-   - 启用后，AionUi 会把该服务同步到本机已检测到的所有 CLI Agent
+   - 启用后，AionUi 会按所选 Agent 支持的能力，通过兼容传输方式提供该服务
 
 2. **查看同步状态**
-   - 启用成功后，已成功同步的 CLI Agent 图标会显示在服务名称旁
+   - 界面会显示哪些兼容 Agent 配置已收到该服务
 
 #### 测试连接
 
@@ -214,8 +214,8 @@ MCP 服务的 JSON 配置遵循[标准 `mcpServers` 协议](https://modelcontext
    - 在确认对话框中点击 "确认"
 
 2. **清理同步**
-   - 删除后会自动从所有 CLI 工具中移除
-   - 确保配置的一致性
+   - AionUi 会从统一管理中删除该服务，并清理兼容的同步配置
+   - 对于自行管理 MCP 的 Agent，仍可能需要到其自身配置中清理
 
 ---
 

@@ -41,7 +41,7 @@ After installation, launch AionUi. You'll see the welcome screen on first startu
 
 ![Welcome screen — main interface and agent selection](assets/Images/hello%20screen.png)
 
-The default experience uses AionUi's **built-in Agent** — it's ready to use immediately. If you already have CLI agents installed (Claude Code, Codex, Qwen Code, etc.), AionUi auto-detects them and lets you Cowork with all of them through a unified interface. See the [Multi-Agent Mode Setup](ACP-Setup) guide for details.
+The default experience uses AionUi's **Built-in Agent** — it's ready after you configure a model. If supported CLI agents are already installed (Claude Code, Codex, Qwen Code, etc.), AionUi detects them and brings them into the same Cowork interface. See the [Multi-Agent Mode Setup](ACP-Setup) guide for details.
 
 ---
 

@@ -1,6 +1,6 @@
 # 🤖 AionUi 助手（Assistant）配置指南
 
-本指南说明 AionUi 中助手的工作原理 —— 如何使用 20+ 内置助手、如何用 Rules 和 Skills 定制它们，以及如何创建自己的助手。
+本指南说明 AionUi 中助手的工作原理 —— 如何使用 21 个内置助手、用 Rules 和 Skills 定制它们，以及创建自己的助手。
 
 [English](Assistant-Configuration-Guide) | **[简体中文](Assistant-Configuration-Guide-Chinese)**
 
@@ -8,12 +8,12 @@
 
 助手是**构建在某个 Agent 后端之上的专注型 AI 角色**。一个助手包含：
 
-- **后端 Agent** —— 真正执行任务的引擎（内置 Aion CLI、Claude Code、Codex、Gemini、Qwen、Cursor 等）
+- **后端 Agent** —— 真正执行任务的引擎（由 aionrs 驱动的内置 Agent、Claude Code、Codex、Gemini、Qwen、Cursor 等）
 - **提示词（Rules）** —— Markdown 格式，告诉 Agent 怎么做事
 - 一组 **技能（Skills）** —— 给 Agent 额外能力（PPT、Word、Excel、图表、MCP 工具等）
 - 展示元数据：名称、头像（emoji 或内置图标）、描述
 
-AionUi 内置 **21+ 助手**，常用的包括 `Cowork`、`PPT Creator`、`Word Creator`、`Excel Creator`、`Morph PPT 3D`、`Pitch Deck Creator`、`Dashboard Creator`、`Academic Paper Writer`、`Financial Model Creator`、`UI/UX Pro Max`、`3D Game`、`OpenClaw Setup`、`Beautiful Mermaid`、`Moltbook`、`Story Roleplay` 等。
+AionUi 当前内置 **21 个助手**，包括 `Cowork`、`PPT Creator`、`Word Creator`、`Excel Creator`、`Morph PPT 3D`、`Pitch Deck Creator`、`Dashboard Creator`、`Academic Paper`、`Financial Model Creator`、`UI/UX Pro Max`、`3D Game`、`OpenClaw Setup`、`Beautiful Mermaid`、`moltbook`、`Story Roleplay`、`AionUi Butler` 等。
 
 ### 核心特性
 
@@ -39,11 +39,11 @@ AionUi 内置 **21+ 助手**，常用的包括 `Cowork`、`PPT Creator`、`Word 
 | **名称** | ✅ | 助手列表中显示的名字 |
 | **头像** | — | 选 emoji（默认 🤖）|
 | **描述** | — | 一句话介绍这个助手做什么 |
-| **后端 Agent** | ✅ | 从已检测到的 Agent 中选择 —— 内置 Aion CLI、Claude Code、Codex、Gemini、Qwen、Cursor、OpenCode、Snow CLI 等 |
+| **后端 Agent** | ✅ | 从可用 Agent 中选择 —— 内置 Agent、Claude Code、Codex、Gemini、Qwen、Cursor、OpenCode、Snow 等 |
 
 ![助手基本信息 - 名称、头像、描述、后端 Agent 选择](assets/Images/assistant-basic-info.png)
 
-> 💡 可选的后端列表与你本机检测到的 Agent 一致（参见 [多 Agent 模式](ACP-Setup-Chinese)）。内置 Aion CLI 始终可用，无需安装。
+> 💡 可选后端与你本机检测到的 Agent 一致（参见[多 Agent 模式](ACP-Setup-Chinese)）。内置 Agent 随应用提供，无需另装外部 Agent。不同后端对 Rules、Skills、工具和权限的支持可能不同。
 
 ---
 
@@ -112,19 +112,10 @@ Skills 给助手扩展打包好的能力 —— 文件格式处理器、文档�
 
 ### 添加自定义 Skill
 
-**方式一：扫描常用路径**
-
-1. 点击 **添加 Skills**
-2. 选择 AionUi 自动检测到的常用路径（如 `~/.claude/skills`、`~/skills`）
-3. 确认
-
-![添加 Skills 对话框 - 常用路径](assets/Images/assistant-add-skills.png)
-
-**方式二：手动输入路径**
-
-1. 点击 **添加 Skills**
-2. 粘贴绝对路径，或多个路径用逗号分隔：`/path/to/skills, /another/path`
-3. 确认 —— AionUi 会扫描该文件夹下的 `SKILL.md`
+1. 打开 **设置 → Skills**
+2. 导入已有 Skill 文件夹，或创建新 Skill
+3. 返回 **设置 → 助手**，打开目标助手
+4. 在 **Skills** 区块绑定该 Skill，然后保存
 
 ### 管理 Skills
 
@@ -170,7 +161,7 @@ Skills 给助手扩展打包好的能力 —— 文件格式处理器、文档�
 
 ### 文件管理助手
 
-**后端**：内置 Aion CLI
+**后端**：内置 Agent
 
 **Rules**：
 ```markdown
@@ -189,7 +180,7 @@ Skills 给助手扩展打包好的能力 —— 文件格式处理器、文档�
 
 ### 代码审查助手
 
-**后端**：Claude Code 或内置 Aion CLI
+**后端**：Claude Code 或内置 Agent
 
 **Rules**：
 ```markdown
@@ -217,7 +208,7 @@ Skills 给助手扩展打包好的能力 —— 文件格式处理器、文档�
 **A**：可以，按需开多少都行。
 
 ### Q：自定义 Skill 是什么格式？
-**A**：一个文件夹，包含 `SKILL.md`（Markdown，带 YAML frontmatter 写 `name`、`description`）。AionUi 扫描你指定的文件夹。
+**A**：一个包含 `SKILL.md` 的文件夹（Markdown，YAML frontmatter 中包含 `name` 和 `description`）。在 **设置 → Skills** 中导入，再绑定到助手。
 
 ### Q：怎么知道哪些 Skills 已经启用？
 **A**：勾选 = 启用，取消勾选 = 禁用。状态按助手保存。

@@ -24,9 +24,9 @@ Welcome to AionUi's comprehensive configuration and usage guides! This section p
 
 ### [Multi-Agent Mode Setup](ACP-Setup)
 **Connect external CLI tools**
-- Built-in Aion CLI (no install required)
+- Built-in Agent powered by the embedded aionrs engine (no install required)
 - Claude Code, Codex, Qwen Code, Gemini CLI
-- Cursor Agent, Snow CLI, Kiro, Hermes Agent
+- Cursor Agent, Snow, Hermes, Pi, MiMo Code, omp, Antigravity, and more
 - Auto-detection and manual path overrides
 - Troubleshooting guide
 
@@ -68,7 +68,7 @@ Welcome to AionUi's comprehensive configuration and usage guides! This section p
 
 ### [AI Assistants & Skills Ecosystem](AI-Assistants-Ecosystem-Guide)
 **Comprehensive guide to assistants and skills**
-- 21+ built-in professional assistants
+- 21 built-in professional assistants
 - Built-in skills overview
 - Custom skill creation
 - Assistant configuration and usage

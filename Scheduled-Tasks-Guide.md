@@ -26,7 +26,7 @@ You manage tasks from the **Scheduled** page in the left sidebar — no chat com
 | Field | Description |
 |-------|-------------|
 | **Task name** | Display name shown in the list |
-| **Agent + model** | Which backend Agent and model to run (Built-in Aion CLI, Claude Code, Codex, …) |
+| **Agent + model** | Which backend Agent and model to run (Built-in Agent, Claude Code, Codex, …) |
 | **Assistant** | Which assistant persona to use |
 | **Workspace folder** | Optional working directory |
 | **Frequency** | Manual / Hourly / Daily / Weekdays / Weekly / Custom (cron) |

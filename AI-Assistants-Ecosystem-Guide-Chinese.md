@@ -1,6 +1,6 @@
 # 🛠️ AionUi AI 助手与 Skills 生态
 
-本指南是 AionUi 助手与 Skills 系统的概览。AionUi 内置 **21+ 个专业助手**，每个助手都可以通过 **Skills**（Markdown 形式的能力包）来扩展。
+本指南是 AionUi 助手与 Skills 系统的概览。AionUi 当前内置 **21 个专业助手**，可以通过 **Skills**（Markdown 形式的专用指令与工作流）扩展。
 
 [English](AI-Assistants-Ecosystem-Guide) | **[简体中文](AI-Assistants-Ecosystem-Guide-Chinese)**
 
@@ -11,20 +11,20 @@
 ## 🎯 核心概念
 
 - **助手（Assistant）** —— 构建在某个后端 Agent 之上的专注型 AI 角色。包含名称、头像、描述、Rules（Markdown 系统提示词）和一组启用的 Skills。
-- **后端 Agent** —— 真正执行任务的引擎（内置 Aion CLI、Claude Code、Codex、Gemini、Qwen、Cursor 等）。同一份 Rules/Skills 可以挂在不同后端上。
+- **后端 Agent** —— 真正执行任务的引擎（由嵌入式 aionrs 驱动的内置 Agent、Claude Code、Codex、Gemini、Qwen、Cursor 等）。不同 Agent 对 Rules、Skills、工具和权限的支持可能不同。
 - **技能（Skill）** —— Markdown 能力包（`SKILL.md`），给助手扩展额外能力（文件格式处理器、文档生成器、MCP 工具集、领域参考等）。内置 Skills 包括 `pptx`、`docx`、`xlsx`、`pdf`、`mermaid` 等。
 
 Skills 来源有三种：
 
 1. **内置（Built-in）** —— 随 AionUi 发布
-2. **自定义（Custom）** —— 你自己的 Skills 文件夹，从你指定的路径扫描
+2. **自定义（Custom）** —— 在 **设置 → Skills** 中导入或创建的 Skills
 3. **扩展（Extension）** —— 由外部 Agent 扩展提供
 
 ---
 
 ## 🤝 内置助手
 
-下面是 AionUi 当前发布的预置助手（权威列表来自 `migrateAssistants.ts` 中的 `PRESET_ID_WHITELIST`）：
+下面是 AionUi 当前发布的预置助手，权威清单维护在 [AionCore](https://github.com/iOfficeAI/AionCore/blob/main/crates/aionui-app/assets/builtin-assistants/assistants.json)：
 
 ### 办公文档
 - **📊 PPT Creator** —— 生成 `.pptx` 演示文稿
@@ -34,9 +34,8 @@ Skills 来源有三种：
 - **📝 Word Creator** —— 生产可用的 `.docx` 文档
 - **📋 Word Form Creator** —— 表单类 Word 文档
 - **📗 Excel Creator** —— 含分析、图表、自动格式化的电子表格
-- **🎓 Academic Paper Writer** —— 结构化学术论文写作
+- **🎓 Academic Paper** —— 结构化学术论文写作
 - **💰 Financial Model Creator** —— 财务模型与预测
-- **⭐ Star Office Helper** —— 通用办公助理
 
 ### 通用协作
 - **🤝 Cowork** —— 自主任务执行：文件操作、文档处理、工作流规划
@@ -53,6 +52,7 @@ Skills 来源有三种：
 - **📣 Social Job Publisher** —— 把招聘需求扩展为 JD + 配图，发布到社交平台
 - **🦞 moltbook** —— 零部署的 AI Agent 社交网络
 - **🔧 OpenClaw Setup** —— OpenClaw 接入向导
+- **🧭 AionUi Butler** —— AionUi 内的产品指导、配置帮助与故障排查
 
 > 💡 列表会随版本增长。打开 **设置 → 助手** 查看你当前版本里的实际清单。
 
@@ -72,7 +72,7 @@ Skills 来源有三种：
 | `moltbook` | Agent 社交网络助手 |
 | `openclaw-setup` | OpenClaw 接入向导 |
 
-更多内容请打开 **设置 → 助手 → Skills** 查看完整列表。
+更多内容请打开 **设置 → Skills** 查看当前版本可用的完整清单。
 
 ---
 
@@ -84,10 +84,10 @@ Skills 来源有三种：
 
 ### 配置（可选）
 在 **设置 → 助手** 中可以：
-- 切换 **后端 Agent**（内置 Aion CLI、Claude Code、Codex、Gemini、Qwen、Cursor、OpenCode、Snow CLI 等）
+- 切换 **后端 Agent**（内置 Agent、Claude Code、Codex、Gemini、Qwen、Cursor、OpenCode、Snow 等）
 - 编辑 **Rules**（Markdown 系统提示词）
 - 启用/禁用 **Skills**
-- 从本机添加 **自定义 Skill** 文件夹
+- 绑定 Skills 清单中已有的 Skill
 
 ### 内置 vs 自定义
 - **内置助手**：名称和头像锁定，但可以改描述、Rules、Skills 和后端 Agent。不能删除（只能禁用）。
@@ -110,18 +110,18 @@ description: 一句话说明这个 Skill 做什么
 完整的使用说明放这里 —— 纯 Markdown，除非 Skill 显式调用工具，否则不会执行代码。
 ```
 
-注册流程：
+添加并使用的流程：
 
-1. **设置 → 助手** → 打开某个助手
-2. **Skills → 添加 Skills**
-3. 选择已检测到的常用路径（`~/.claude/skills`、`~/skills`），或粘贴绝对路径
-4. AionUi 会扫描该文件夹下的 `SKILL.md`，列为可勾选的 Skills
+1. 打开 **设置 → Skills**
+2. 导入已有 Skill 文件夹，或创建新 Skill
+3. 打开 **设置 → 助手**，选择目标助手
+4. 绑定该 Skill 并保存助手
 
 ---
 
 ## 💡 最佳实践
 
-- **选对后端** —— 写代码用 Claude Code；默认用内置 Aion CLI；Codex / Cursor 也各有所长。
+- **选对后端** —— 内置 Agent 是集成度最高的起点；外部 Agent 各有所长，也有不同的能力边界。
 - **Rules 写紧凑** —— 短的祈使句、用标题和列表、给具体示例。
 - **不要过度启用 Skills** —— 只开任务真正需要的。
 - **自定义 Skill 要聚焦** —— 一个文件夹一个目的。
