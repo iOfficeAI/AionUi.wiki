@@ -27,6 +27,8 @@ Welcome to the comprehensive AionUi documentation! Find everything you need to c
 - [💻 WebUI Configuration](WebUI-Configuration-Guide)
 - [🌐 Remote Internet Access](Remote-Internet-Access-Guide)
 - [🤖 DingTalk Bot Setup](DingTalk-Bot-Setup-Guide)
+- [💬 Slack Bot Setup](Slack-Bot-Setup-Guide)
+- [🎮 Discord Bot Setup](Discord-Bot-Setup-Guide)
 - [⏰ Scheduled Tasks Guide](Scheduled-Tasks-Guide)
 - [🛠️ AI Assistants & Skills Ecosystem](AI-Assistants-Ecosystem-Guide)
 - [📄 Preview Panel Guide](Preview-Panel-Guide)
